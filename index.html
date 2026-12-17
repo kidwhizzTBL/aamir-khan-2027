@@ -30,10 +30,11 @@ h2{font-family:Fraunces,serif;font-size:clamp(44px,7vw,96px);line-height:.93;mar
 @media(max-width:900px){.hero,.grid,.stats{grid-template-columns:1fr}header nav{display:none}.hero img{justify-self:center}}
 </style></head><body><canvas id="gl"></canvas>
 <header><b>AAMIR KHAN</b><nav><a href="#proof">Proof</a><a href="#arc">1992→Agents</a><a href="#sim">Simulator</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
-<main>
+<div style="position:relative;z-index:3;background:#16130e;color:#f2ead8;padding:54px 4vw 18px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center"><div><b style="font-family:Fraunces,serif;font-size:34px">Aamir Khan</b><div class="mono">Data & AI Architect · Dubai · Available for CIO advisory</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn fill" href="mailto:aamir@aamir.uk.com">aamir@aamir.uk.com</a><a class="btn" style="color:#f2ead8" href="https://www.linkedin.com/in/kidwhizz">LinkedIn ↗</a><a class="btn" style="color:#f2ead8" href="https://github.com/kidwhizzTBL">GitHub ↗</a><a class="btn" style="color:#f2ead8" href="https://www.aamir.uk.com">aamir.uk.com</a></div></div><main>
 <div class="hero"><div><p class="mono">Data & AI Architect · Dubai · A poster, not a dashboard</p>
 <h1>Rent the<br><em>model.</em><br>Own the<br><span>meaning.</span></h1>
-<p class="lede">Head of Enterprise & Data Architecture at Al Tayer Group. Thirty years from frigate command systems and trade floors to governed AI agents with job descriptions, ID badges and kill switches.</p>
+<p class="lede">In 1992 I worked on the command system of a Royal Navy frigate. Then IBM RAID arrays in Austin, flight systems at British Airways, Murex trade floors for a thousand JP Morgan traders, SWIFT payments moving £50M a day, fraud systems at Lloyds, and separating a bank: 12,000 people, 300 applications, 3,000 interfaces, without dropping the business.</p>
+<p class="lede">Since 2016, Dubai: Head of Enterprise & Data Architecture at Al Tayer Group, 80+ brands and 220 stores, building the AI operating model, governed data foundations and agents that do real work in HR, pricing, logistics and document verification. I write daily about what actually works. Governance is not my brake. It is my accelerator.</p>
 <a class="btn fill" href="#arc">The full arc</a><a class="btn" href="https://www.linkedin.com/in/kidwhizz">LinkedIn ↗</a></div>
 <img src="aamir.png" alt="Aamir Khan"></div>
 
@@ -58,6 +59,25 @@ h2{font-family:Fraunces,serif;font-size:clamp(44px,7vw,96px);line-height:.93;mar
 <div class="card"><b>Regulated depth</b><p>SWIFT payments around £50M/day, Falcon fraud, AML, trade-floor HA/DR, e-invoicing UAE FTA and KSA ZATCA.</p></div>
 </div></section>
 
+
+<section class="reveal"><p class="mono">The data, visualised</p><h2>Receipts.</h2>
+<div class="grid">
+<div class="card"><b>Certifications by year</b><canvas class="chart" data-labels="1997,2002,2004,2020,2021,2022,2023,2024,2025,2026" data-values="2,1,1,6,19,5,19,28,19,20" height="220"></canvas><p>120 total. The curve bends up exactly when AI arrives.</p></div>
+<div class="card"><b>Certifications by authority</b><canvas class="chart" data-labels="SAP,AWS,LinkedIn,IBM,Google,Microsoft,UPenn,Anthropic" data-values="18,15,12,10,10,9,5,4" height="220"></canvas><p>Buyer-side depth across every vendor who wants the contract.</p></div>
+<div class="card"><b>Endorsements</b><canvas class="chart" data-labels="EA,DR,Integration,Solution,Infra,Delivery" data-values="145,138,125,94,89,89" height="220"></canvas><p>1,369 endorsements. Peers endorse the hard parts.</p></div>
+<div class="card"><b>Scale separated</b><canvas class="chart" data-labels="Users/100,Apps,Interfaces/10,Sites,Servers/10" data-values="120,300,300,41,150" height="220"></canvas><p>RBS to Direct Line Group, 2.5 years, award-winning.</p></div>
+<div class="card"><b>Writing engine</b><canvas class="chart" data-labels="Articles,Posts/10,Comments/10,Saved/100,Reactions/100" data-values="95,206,265,150,152" height="220"></canvas><p>95 articles, 2,062 posts, 14,964 saved for research.</p></div>
+<div class="card"><b>Retail estate</b><canvas class="chart" data-labels="Brands,Stores,Markets,Colleagues/100,AI components" data-values="80,220,6,80,18" height="220"></canvas><p>Al Tayer Group, governed as one architecture.</p></div>
+</div></section>
+<script>
+document.querySelectorAll('.chart').forEach(cv=>{const labels=cv.dataset.labels.split(','),vals=cv.dataset.values.split(',').map(Number),x=cv.getContext('2d');
+function draw(p){cv.width=cv.clientWidth*2;cv.height=440;const W=cv.width,H=cv.height,max=Math.max(...vals);
+vals.forEach((v,i)=>{const bw=W/vals.length,bh=(H-90)*(v/max)*p;x.fillStyle=i%2?'#1f4d3a':'#c93a22';
+x.fillRect(i*bw+12,H-55-bh,bw-24,bh);x.fillStyle='#16130e';x.font='700 24px Inter';x.textAlign='center';
+x.fillText(v,i*bw+bw/2,H-65-bh);x.font='20px Inter';x.save();x.translate(i*bw+bw/2,H-38);x.rotate(-.5);x.textAlign='right';x.fillText(labels[i],0,0);x.restore()})}
+let started=false;new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;const t0=performance.now();
+(function tick(t){const p=Math.min((t-t0)/1200,1);draw(p);if(p<1)requestAnimationFrame(tick)})(t0)}}).observe(cv);draw(0)});
+</script>
 <section id="arc" class="reveal"><p class="mono">1992 → Agents</p><h2>The full arc.</h2><div class="tl">
 <div class="job"><span class="mono">2016—now · Dubai</span><h3>Al Tayer Group</h3><p>Head of Enterprise & Data Architecture. Luxury retail, automotive, hospitality. Enterprise AI, data platforms, SAP, Salesforce, Oracle Retail.</p></div>
 <div class="job"><span class="mono">2011—2016 · UK</span><h3>RBS → Direct Line Group</h3><p>Core separation leadership: 12,000 users, 300 applications, 3,000 interfaces, 41 sites, 1,500+ servers. Financial Services Outsourcing Project of the Year 2015.</p></div>
