@@ -1,0 +1,72 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aamir Khan — The Architect's Notebook</title><meta name="description" content="Data and AI architecture, enterprise systems, and daily writing on agents, governance and meaning. Dubai.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071022;--panel:#0d1b38;--ink:#f4efe3;--mut:#a9b6d3;--amber:#ffb43a;--blue:#4d86ff;--line:#ffffff22}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui}
+a{color:inherit}.mono{font-family:"JetBrains Mono";text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--amber)}
+header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;padding:18px 4vw;background:linear-gradient(#071022ee,transparent)}
+header nav a{margin-left:20px;text-decoration:none;font-weight:600}
+.hero{min-height:100svh;padding:120px 4vw 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;background:radial-gradient(800px 500px at 90% 0,#1d3d8f,transparent),radial-gradient(600px 400px at 0 100%,#6b3d00,transparent)}
+h1{font-family:Fraunces,serif;font-size:clamp(58px,10vw,150px);line-height:.9;margin:16px 0}h1 span{color:var(--amber)}h1 em{color:var(--blue);font-style:normal}
+.lede{font-size:clamp(19px,2.4vw,29px);line-height:1.5;color:var(--mut);max-width:760px}
+.btn{display:inline-block;margin:18px 12px 0 0;padding:14px 22px;border:1px solid var(--amber);border-radius:999px;text-decoration:none;font-weight:800}.btn.fill{background:var(--amber);color:#111}
+.hero img{width:min(500px,92%);justify-self:end;filter:drop-shadow(0 40px 60px #000a)}
+section{padding:90px 4vw;border-top:1px solid var(--line)}h2{font-family:Fraunces,serif;font-size:clamp(42px,6vw,86px);line-height:.95;margin:12px 0 30px}
+.sim{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}
+.controls{display:flex;flex-wrap:wrap;gap:10px}.controls button{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}.controls button.on{background:var(--amber);color:#111;border-color:var(--amber)}
+.meter{height:16px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:10px 0 22px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--amber));transition:.6s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}.card b{font-family:Fraunces,serif;font-size:30px;display:block}.card p{color:var(--mut);line-height:1.6}
+.big{font-family:Fraunces,serif;font-size:clamp(34px,5vw,68px);line-height:1.05;max-width:1000px}
+.articles a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;font-family:Fraunces,serif;font-size:clamp(23px,3vw,38px)}
+.articles a:hover{color:var(--amber)}footer{padding:70px 4vw;background:#040a18}
+@media(max-width:850px){.hero,.grid{grid-template-columns:1fr}header nav{display:none}.hero img{justify-self:center}}
+</style></head><body>
+<header><b>AAMIR KHAN</b><nav><a href="#sim">Simulator</a><a href="#proof">Proof</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
+<main>
+<div class="hero"><div><p class="mono">The Architect's Notebook · Dubai · Est. 1992</p>
+<h1>Agents with<br><span>jobs.</span><br>Not <em>excuses.</em></h1>
+<p class="lede">I am Aamir Khan, Head of Enterprise & Data Architecture. I build the operating model behind enterprise AI: governed meaning, identity, limits, scoring and a kill switch.</p>
+<a class="btn fill" href="#sim">Try the agent simulator</a><a class="btn" href="https://www.linkedin.com/in/kidwhizz">Read on LinkedIn</a>
+</div><img src="aamir.png" alt="Aamir Khan"></div>
+
+<section id="sim"><p class="mono">Interactive · No sign-up</p><h2>Give an agent a job.<br>Watch what breaks.</h2>
+<div class="sim"><div class="controls" id="controls"></div>
+<p class="mono" style="margin-top:28px">Value</p><div class="meter"><i id="value"></i></div>
+<p class="mono">Risk</p><div class="meter"><i id="risk"></i></div>
+<p class="mono">Cost control</p><div class="meter"><i id="cost"></i></div>
+<p id="verdict" class="big"></p></div></section>
+
+<section id="proof"><p class="mono">Proof, not promises</p><h2>Thirty years of<br>systems that matter.</h2>
+<div class="grid">
+<div class="card"><b>Al Tayer Group</b><p>Since 2016. Luxury retail and automotive, 80+ brands, 220 stores, 6 markets. Enterprise AI programme, AI policy, weekly Architecture Review Board.</p></div>
+<div class="card"><b>RBS → Direct Line</b><p>Bank separation leadership at scale: 12,000 users, 300 applications, 3,000 interfaces. Award-winning delivery.</p></div>
+<div class="card"><b>Payments & trading</b><p>Lloyds payments and fraud, JP Morgan Murex trade floors, Standard Chartered, Deutsche Bank, British Airways, IBM, MoD.</p></div>
+<div class="card"><b>Data foundations</b><p>Azure Databricks, SAP Datasphere, governed definitions and context platforms agents can read.</p></div>
+<div class="card"><b>Governance</b><p>Decision gates as accelerators. Own it. Govern it. Move it. Exit tested before signature.</p></div>
+<div class="card"><b>Recognition</b><p>MSc Information Systems & Technology, City University of London. World CIO 200 UAE Legend 2023.</p></div>
+</div></section>
+
+<section><p class="mono">The thesis</p><p class="big">"You can rent the model. You cannot rent the meaning. The winners will not have the most agents. They will employ them properly."</p></section>
+
+<section id="writing"><p class="mono">Daily writing</p><h2>From the notebook.</h2>
+<div class="articles">
+<a href="https://www.linkedin.com/in/kidwhizz"><span>2027: AI Gets a Manager, a Budget and an ID Badge</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/kidwhizz"><span>You Can Rent the Model. You Cannot Rent the Meaning.</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/kidwhizz"><span>The Camera in the Drawer and the Very Expensive Robot</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/kidwhizz"><span>Your Agent Can Prepare the Payment. It Cannot Be You.</span><span>↗</span></a>
+</div></section>
+</main>
+<footer id="contact"><p class="mono">Contact</p><h2>Build it properly.</h2>
+<p><a href="mailto:aamir@aamir.uk.com">aamir@aamir.uk.com</a> · <a href="https://www.linkedin.com/in/kidwhizz">LinkedIn</a> · <a href="https://www.aamir.uk.com">aamir.uk.com</a></p>
+<p class="mono">© Aamir Khan · Dubai · Views my own</p></footer>
+<script>
+const opts=[["Job description",28,-8,10],["Governed dictionary",30,-14,16],["Agent ID + audit log",12,-30,8],["Human approval gate",10,-26,4],["Kill switch",6,-22,6],["Outcome scoring",18,-6,28],["No controls, just vibes",8,55,-35]];
+let on=new Set([0,1,2]);const box=document.getElementById('controls');
+opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);render()};box.appendChild(b)});
+function render(){let v=18,r=55,c=25;[...box.children].forEach((b,i)=>b.classList.toggle('on',on.has(i)));
+on.forEach(i=>{v+=opts[i][1];r+=opts[i][2];c+=opts[i][3]});const clamp=n=>Math.max(4,Math.min(100,n));
+value.style.width=clamp(v)+'%';risk.style.width=clamp(r)+'%';cost.style.width=clamp(c)+'%';
+verdict.textContent=r>70?"This agent is a liability with a login.":v>75&&r<35?"Employable. Managed, budgeted, identified, measured.":v>50?"Promising, but the board will ask who owns it.":"A demo. Nice in a workshop, dangerous in production."}
+render();
+</script></body></html>
