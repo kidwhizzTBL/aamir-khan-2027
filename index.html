@@ -8,18 +8,18 @@
 .mono{font-family:"JetBrains Mono";text-transform:uppercase;letter-spacing:.15em;font-size:12px;color:var(--amber)}
 header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 4vw;z-index:9;background:linear-gradient(#f2ead8dd,transparent)}
 header nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-weight:700}
-.hero{min-height:100svh;padding:130px 4vw 60px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center}
-h1{font-family:Fraunces,serif;font-size:clamp(62px,11vw,170px);line-height:.87;margin:16px 0}h1 span{color:var(--amber)}h1 em{color:var(--blue);font-style:normal}
+.hero{min-height:auto;padding:36px 4vw 20px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center}
+h1{font-family:Fraunces,serif;font-size:clamp(52px,8vw,118px);line-height:.87;margin:16px 0}h1 span{color:var(--amber)}h1 em{color:var(--blue);font-style:normal}
 .lede{font-size:clamp(19px,2.3vw,29px);line-height:1.5;color:var(--mut);max-width:780px}
 .hero img{width:min(500px,92%);justify-self:end;filter:drop-shadow(0 40px 70px #000)}
 .btn{display:inline-block;margin:20px 12px 0 0;padding:14px 22px;border:1px solid var(--amber);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800}.btn.fill{background:var(--amber);color:#fff}
-section{padding:100px 4vw;background:linear-gradient(#f2ead899,#f2ead8f2);border-top:1px solid var(--line)}
-h2{font-family:Fraunces,serif;font-size:clamp(44px,7vw,96px);line-height:.93;margin:12px 0 36px}
+section{padding:44px 4vw;background:linear-gradient(#f2ead899,#f2ead8f2);border-top:1px solid var(--line)}
+h2{font-family:Fraunces,serif;font-size:clamp(36px,5vw,64px);line-height:.95;margin:8px 0 20px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fffaf0cc}.stat b{font-family:Fraunces,serif;font-size:56px;color:var(--amber);display:block}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fffaf0cc;transition:.25s}.card:hover{transform:translateY(-6px);border-color:var(--amber)}.card b{font-family:Fraunces,serif;font-size:29px;display:block}.card p{color:var(--mut);line-height:1.65}
-.tl{border-left:2px solid var(--amber);margin-left:6px}.job{padding:0 0 36px 34px;position:relative}.job:before{content:"";position:absolute;left:-10px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--amber)}
+.tl{border-left:2px solid var(--amber);margin-left:6px}.job{padding:0 0 18px 34px;position:relative}.job:before{content:"";position:absolute;left:-10px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--amber)}
 .job h3{font-size:29px;margin:5px 0}.job p{color:var(--mut);line-height:1.65;max-width:850px}
-.articles a{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:Fraunces,serif;font-size:clamp(23px,3vw,39px)}
+.articles a{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:Fraunces,serif;font-size:clamp(23px,3vw,39px)}
 .articles a:hover{color:var(--amber)}footer{padding:80px 4vw;background:#16130e;color:#f2ead8}
 .sim{background:#fffaf0cc;border:1px solid var(--line);border-radius:24px;padding:28px}.controls{display:flex;flex-wrap:wrap;gap:10px}
 .controls button{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}.controls button.on{background:var(--amber);color:#fff}
@@ -28,7 +28,7 @@ h2{font-family:Fraunces,serif;font-size:clamp(44px,7vw,96px);line-height:.93;mar
 .card:nth-child(odd){transform:rotate(-1.2deg)}.card:nth-child(even){transform:rotate(1deg)}.stat:nth-child(odd){transform:rotate(-1deg)}.hero img{transform:rotate(2deg)}
 .reveal{opacity:0;transform:translateY(34px);transition:.9s}.reveal.on{opacity:1;transform:none}
 @media(max-width:900px){.hero,.grid,.stats{grid-template-columns:1fr}header nav{display:none}.hero img{justify-self:center}}
-</style></head><body><canvas id="gl"></canvas>
+</style><style>.card,.stat{padding:18px}.grid,.stats{gap:12px}details{margin:10px 0}summary{cursor:pointer}img{max-height:520px;object-fit:contain}.articles{columns:2;column-gap:44px}.articles a{break-inside:avoid;font-size:21px}@media(max-width:900px){.articles{columns:1}}</style></head><body><canvas id="gl"></canvas>
 <header><b>AAMIR KHAN</b><nav><a href="#proof">Proof</a><a href="#arc">1992→Agents</a><a href="#sim">Simulator</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
 <div style="position:relative;z-index:3;background:#16130e;color:#f2ead8;padding:54px 4vw 18px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center"><div><b style="font-family:Fraunces,serif;font-size:34px">Aamir Khan</b><div class="mono">Data & AI Architect · Dubai · Available for CIO advisory</div></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn fill" href="mailto:aamir@aamir.uk.com">aamir@aamir.uk.com</a><a class="btn" style="color:#f2ead8" href="https://www.linkedin.com/in/kidwhizz">LinkedIn ↗</a><a class="btn" style="color:#f2ead8" href="https://github.com/kidwhizzTBL">GitHub ↗</a><a class="btn" style="color:#f2ead8" href="https://www.aamir.uk.com">aamir.uk.com</a></div></div><main>
 <div class="hero"><div><p class="mono">Data & AI Architect · Dubai · A poster, not a dashboard</p>
