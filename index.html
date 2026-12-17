@@ -1,72 +1,147 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Aamir Khan — The Architect's Notebook</title><meta name="description" content="Data and AI architecture, enterprise systems, and daily writing on agents, governance and meaning. Dubai.">
+<title>Aamir Khan — Data & AI Architect</title><meta name="description" content="Enterprise, data and AI architecture. 1992 to agents. Dubai.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#071022;--panel:#0d1b38;--ink:#f4efe3;--mut:#a9b6d3;--amber:#ffb43a;--blue:#4d86ff;--line:#ffffff22}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui}
-a{color:inherit}.mono{font-family:"JetBrains Mono";text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:var(--amber)}
-header{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;padding:18px 4vw;background:linear-gradient(#071022ee,transparent)}
-header nav a{margin-left:20px;text-decoration:none;font-weight:600}
-.hero{min-height:100svh;padding:120px 4vw 40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;background:radial-gradient(800px 500px at 90% 0,#1d3d8f,transparent),radial-gradient(600px 400px at 0 100%,#6b3d00,transparent)}
-h1{font-family:Fraunces,serif;font-size:clamp(58px,10vw,150px);line-height:.9;margin:16px 0}h1 span{color:var(--amber)}h1 em{color:var(--blue);font-style:normal}
-.lede{font-size:clamp(19px,2.4vw,29px);line-height:1.5;color:var(--mut);max-width:760px}
-.btn{display:inline-block;margin:18px 12px 0 0;padding:14px 22px;border:1px solid var(--amber);border-radius:999px;text-decoration:none;font-weight:800}.btn.fill{background:var(--amber);color:#111}
-.hero img{width:min(500px,92%);justify-self:end;filter:drop-shadow(0 40px 60px #000a)}
-section{padding:90px 4vw;border-top:1px solid var(--line)}h2{font-family:Fraunces,serif;font-size:clamp(42px,6vw,86px);line-height:.95;margin:12px 0 30px}
-.sim{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px}
-.controls{display:flex;flex-wrap:wrap;gap:10px}.controls button{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}.controls button.on{background:var(--amber);color:#111;border-color:var(--amber)}
-.meter{height:16px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:10px 0 22px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--amber));transition:.6s}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}.card b{font-family:Fraunces,serif;font-size:30px;display:block}.card p{color:var(--mut);line-height:1.6}
-.big{font-family:Fraunces,serif;font-size:clamp(34px,5vw,68px);line-height:1.05;max-width:1000px}
-.articles a{display:flex;justify-content:space-between;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;font-family:Fraunces,serif;font-size:clamp(23px,3vw,38px)}
-.articles a:hover{color:var(--amber)}footer{padding:70px 4vw;background:#040a18}
-@media(max-width:850px){.hero,.grid{grid-template-columns:1fr}header nav{display:none}.hero img{justify-self:center}}
-</style></head><body>
-<header><b>AAMIR KHAN</b><nav><a href="#sim">Simulator</a><a href="#proof">Proof</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
+:root{--bg:#050914;--ink:#f5f0e2;--mut:#aebadd;--amber:#ffb43a;--blue:#5b8cff;--line:#ffffff20}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui;overflow-x:hidden}
+#gl{position:fixed;inset:0;z-index:0}main,header,footer{position:relative;z-index:2}
+.mono{font-family:"JetBrains Mono";text-transform:uppercase;letter-spacing:.15em;font-size:12px;color:var(--amber)}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 4vw;z-index:9;background:linear-gradient(#050914dd,transparent)}
+header nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-weight:700}
+.hero{min-height:100svh;padding:130px 4vw 60px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center}
+h1{font-family:Fraunces,serif;font-size:clamp(62px,11vw,170px);line-height:.87;margin:16px 0}h1 span{color:var(--amber)}h1 em{color:var(--blue);font-style:normal}
+.lede{font-size:clamp(19px,2.3vw,29px);line-height:1.5;color:var(--mut);max-width:780px}
+.hero img{width:min(500px,92%);justify-self:end;filter:drop-shadow(0 40px 70px #000)}
+.btn{display:inline-block;margin:20px 12px 0 0;padding:14px 22px;border:1px solid var(--amber);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:800}.btn.fill{background:var(--amber);color:#111}
+section{padding:100px 4vw;background:linear-gradient(#05091488,#050914ee);border-top:1px solid var(--line)}
+h2{font-family:Fraunces,serif;font-size:clamp(44px,7vw,96px);line-height:.93;margin:12px 0 36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{border:1px solid var(--line);border-radius:20px;padding:26px;background:#0a142bcc}.stat b{font-family:Fraunces,serif;font-size:56px;color:var(--amber);display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:#0a142bcc;transition:.25s}.card:hover{transform:translateY(-6px);border-color:var(--amber)}.card b{font-family:Fraunces,serif;font-size:29px;display:block}.card p{color:var(--mut);line-height:1.65}
+.tl{border-left:2px solid var(--amber);margin-left:6px}.job{padding:0 0 36px 34px;position:relative}.job:before{content:"";position:absolute;left:-10px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--amber)}
+.job h3{font-size:29px;margin:5px 0}.job p{color:var(--mut);line-height:1.65;max-width:850px}
+.articles a{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-family:Fraunces,serif;font-size:clamp(23px,3vw,39px)}
+.articles a:hover{color:var(--amber)}footer{padding:80px 4vw;background:#03060f}
+.sim{background:#0a142bcc;border:1px solid var(--line);border-radius:24px;padding:28px}.controls{display:flex;flex-wrap:wrap;gap:10px}
+.controls button{padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}.controls button.on{background:var(--amber);color:#111}
+.meter{height:16px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:9px 0 20px}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--amber));transition:.6s}
+.big{font-family:Fraunces,serif;font-size:clamp(32px,5vw,64px);line-height:1.05}
+.reveal{opacity:0;transform:translateY(34px);transition:.9s}.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){.hero,.grid,.stats{grid-template-columns:1fr}header nav{display:none}.hero img{justify-self:center}}
+</style></head><body><canvas id="gl"></canvas>
+<header><b>AAMIR KHAN</b><nav><a href="#proof">Proof</a><a href="#arc">1992→Agents</a><a href="#sim">Simulator</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
 <main>
-<div class="hero"><div><p class="mono">The Architect's Notebook · Dubai · Est. 1992</p>
-<h1>Agents with<br><span>jobs.</span><br>Not <em>excuses.</em></h1>
-<p class="lede">I am Aamir Khan, Head of Enterprise & Data Architecture. I build the operating model behind enterprise AI: governed meaning, identity, limits, scoring and a kill switch.</p>
-<a class="btn fill" href="#sim">Try the agent simulator</a><a class="btn" href="https://www.linkedin.com/in/kidwhizz">Read on LinkedIn</a>
-</div><img src="aamir.png" alt="Aamir Khan"></div>
+<div class="hero"><div><p class="mono">Data & AI Architect · Dubai · Scroll, the city moves</p>
+<h1>Rent the<br><em>model.</em><br>Own the<br><span>meaning.</span></h1>
+<p class="lede">Head of Enterprise & Data Architecture at Al Tayer Group. Thirty years from frigate command systems and trade floors to governed AI agents with job descriptions, ID badges and kill switches.</p>
+<a class="btn fill" href="#arc">The full arc</a><a class="btn" href="https://www.linkedin.com/in/kidwhizz">LinkedIn ↗</a></div>
+<img src="aamir.png" alt="Aamir Khan"></div>
 
-<section id="sim"><p class="mono">Interactive · No sign-up</p><h2>Give an agent a job.<br>Watch what breaks.</h2>
-<div class="sim"><div class="controls" id="controls"></div>
-<p class="mono" style="margin-top:28px">Value</p><div class="meter"><i id="value"></i></div>
-<p class="mono">Risk</p><div class="meter"><i id="risk"></i></div>
-<p class="mono">Cost control</p><div class="meter"><i id="cost"></i></div>
-<p id="verdict" class="big"></p></div></section>
-
-<section id="proof"><p class="mono">Proof, not promises</p><h2>Thirty years of<br>systems that matter.</h2>
-<div class="grid">
-<div class="card"><b>Al Tayer Group</b><p>Since 2016. Luxury retail and automotive, 80+ brands, 220 stores, 6 markets. Enterprise AI programme, AI policy, weekly Architecture Review Board.</p></div>
-<div class="card"><b>RBS → Direct Line</b><p>Bank separation leadership at scale: 12,000 users, 300 applications, 3,000 interfaces. Award-winning delivery.</p></div>
-<div class="card"><b>Payments & trading</b><p>Lloyds payments and fraud, JP Morgan Murex trade floors, Standard Chartered, Deutsche Bank, British Airways, IBM, MoD.</p></div>
-<div class="card"><b>Data foundations</b><p>Azure Databricks, SAP Datasphere, governed definitions and context platforms agents can read.</p></div>
-<div class="card"><b>Governance</b><p>Decision gates as accelerators. Own it. Govern it. Move it. Exit tested before signature.</p></div>
-<div class="card"><b>Recognition</b><p>MSc Information Systems & Technology, City University of London. World CIO 200 UAE Legend 2023.</p></div>
+<section id="proof" class="reveal"><p class="mono">Proof</p><h2>Numbers with<br>a cost code.</h2>
+<div class="stats">
+<div class="stat"><b data-n="34">0</b>years, 1992 to agents</div>
+<div class="stat"><b data-n="12000">0</b>users separated, RBS→DLG</div>
+<div class="stat"><b data-n="3000">0</b>interfaces in that separation</div>
+<div class="stat"><b data-n="95">0</b>LinkedIn articles published</div>
+<div class="stat"><b data-n="80">0</b>brands at Al Tayer</div>
+<div class="stat"><b data-n="220">0</b>stores, 6 markets</div>
+<div class="stat"><b data-n="18">0</b>AI components maturity-rated</div>
+<div class="stat"><b data-n="2062">0</b>posts, 2,648 comments</div>
 </div></section>
 
-<section><p class="mono">The thesis</p><p class="big">"You can rent the model. You cannot rent the meaning. The winners will not have the most agents. They will employ them properly."</p></section>
+<section class="reveal"><p class="mono">What I build</p><h2>Architecture that<br>earns its keep.</h2><div class="grid">
+<div class="card"><b>Enterprise AI programme</b><p>AI assessment across 18 components, Microsoft and SAP as strategic anchors, Group AI Policy, governed LLM deployment with SSO, DLP and UAE PDPL.</p></div>
+<div class="card"><b>Agents in production</b><p>HR shared services days to real-time, document verification automating 20+ manual tasks, automotive pricing agent, logistics optimiser, MCP-connected assistants.</p></div>
+<div class="card"><b>Data foundations</b><p>Azure Databricks lakehouse, SAP Datasphere, Collibra governance, AWS retail data lake, Neo4j knowledge graph, Power BI.</p></div>
+<div class="card"><b>Governance as accelerator</b><p>Founded and chair weekly Architecture Review Board. EA charter, KPIs, RACI, LeanIX and Signavio, portfolio rationalisation to fund innovation.</p></div>
+<div class="card"><b>Platforms & integration</b><p>SAP S/4HANA, Salesforce, Oracle Retail, omnichannel. $130M programme technical due diligence. Buyer-side vendor evaluation.</p></div>
+<div class="card"><b>Regulated depth</b><p>SWIFT payments around £50M/day, Falcon fraud, AML, trade-floor HA/DR, e-invoicing UAE FTA and KSA ZATCA.</p></div>
+</div></section>
 
-<section id="writing"><p class="mono">Daily writing</p><h2>From the notebook.</h2>
-<div class="articles">
+<section id="arc" class="reveal"><p class="mono">1992 → Agents</p><h2>The full arc.</h2><div class="tl">
+<div class="job"><span class="mono">2016—now · Dubai</span><h3>Al Tayer Group</h3><p>Head of Enterprise & Data Architecture. Luxury retail, automotive, hospitality. Enterprise AI, data platforms, SAP, Salesforce, Oracle Retail.</p></div>
+<div class="job"><span class="mono">2011—2016 · UK</span><h3>RBS → Direct Line Group</h3><p>Core separation leadership: 12,000 users, 300 applications, 3,000 interfaces, 41 sites, 1,500+ servers. Financial Services Outsourcing Project of the Year 2015.</p></div>
+<div class="job"><span class="mono">2009—2011</span><h3>Lloyds Banking Group</h3><p>Lead Solutions Architect, Payments & Fraud. SWIFT integration, Falcon debit-card fraud overhaul.</p></div>
+<div class="job"><span class="mono">2004—2009</span><h3>JP Morgan · Lloyds TSB</h3><p>Murex FX Options trade floors, 1,000+ traders, HA/DR. Fraud products, AML, two-factor authentication.</p></div>
+<div class="job"><span class="mono">2001—2004</span><h3>Standard Chartered</h3><p>Mid-range architecture across Hong Kong, Malaysia, Singapore, India, London, New York.</p></div>
+<div class="job"><span class="mono">1998—2001</span><h3>British Airways · Deutsche Bank</h3><p>Flight and airport systems HA, global FX infrastructure, Y2K.</p></div>
+<div class="job"><span class="mono">1992—1998</span><h3>MoD · IBM · Consulting</h3><p>Type 23 Frigate command system, IBM RAIDiant testing with San Jose and Austin, Disney and RS Components systems.</p></div>
+<div class="job"><span class="mono">Education & honours</span><h3>MSc, City University of London</h3><p>BSc Computing & Information Systems. World CIO 200 UAE Legend 2023, honouree 2024.</p></div>
+</div></section>
+
+<section id="sim" class="reveal"><p class="mono">Interactive</p><h2>Give an agent a job.<br>Watch what breaks.</h2>
+<div class="sim"><div class="controls" id="controls"></div>
+<p class="mono">Value</p><div class="meter"><i id="value"></i></div><p class="mono">Risk</p><div class="meter"><i id="risk"></i></div><p class="mono">Cost control</p><div class="meter"><i id="cost"></i></div>
+<p id="verdict" class="big"></p></div></section>
+
+<section id="writing" class="reveal"><p class="mono">Writing · 95 articles</p><h2>Stop explaining.<br>Start framing.</h2><div class="articles">
 <a href="https://www.linkedin.com/in/kidwhizz"><span>2027: AI Gets a Manager, a Budget and an ID Badge</span><span>↗</span></a>
 <a href="https://www.linkedin.com/in/kidwhizz"><span>You Can Rent the Model. You Cannot Rent the Meaning.</span><span>↗</span></a>
 <a href="https://www.linkedin.com/in/kidwhizz"><span>The Camera in the Drawer and the Very Expensive Robot</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/kidwhizz"><span>Stop explaining the architecture. Start framing the decision.</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/kidwhizz"><span>Agentic AI and MCP: Transforming Enterprise Systems</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/kidwhizz"><span>The Architecture of AI Adoption</span><span>↗</span></a>
+<a href="https://www.linkedin.com/in/kidwhizz"><span>Why Lean and Agile Are Not Delivering</span><span>↗</span></a>
 <a href="https://www.linkedin.com/in/kidwhizz"><span>Your Agent Can Prepare the Payment. It Cannot Be You.</span><span>↗</span></a>
 </div></section>
 </main>
-<footer id="contact"><p class="mono">Contact</p><h2>Build it properly.</h2>
+<footer id="contact"><p class="mono">Contact</p><h2>Agents with jobs,<br>not excuses.</h2>
 <p><a href="mailto:aamir@aamir.uk.com">aamir@aamir.uk.com</a> · <a href="https://www.linkedin.com/in/kidwhizz">LinkedIn</a> · <a href="https://www.aamir.uk.com">aamir.uk.com</a></p>
-<p class="mono">© Aamir Khan · Dubai · Views my own</p></footer>
+<p class="mono">© Aamir Khan · Dubai · Views my own · Three.js, no build step, GitHub Pages</p></footer>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas=document.getElementById('gl'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050914,.028);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,200);
+// architecture city: towers = systems, lit windows, agent orbs travelling governed routes
+const city=new THREE.Group();scene.add(city);
+const towerMat=new THREE.MeshStandardMaterial({color:0x10224a,roughness:.35,metalness:.65});
+const winGeo=new THREE.PlaneGeometry(.09,.13),winMat=new THREE.MeshBasicMaterial({color:0xffb43a});
+const windows=[];
+for(let i=0;i<150;i++){const h=1+Math.random()*7,w=.7+Math.random()*1.3;
+const t=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),towerMat);
+t.position.set((Math.random()-.5)*42,h/2-2.4,(Math.random()-.5)*42-8);city.add(t);
+for(let j=0;j<14;j++){const win=new THREE.Mesh(winGeo,winMat.clone());
+win.position.set(t.position.x+(Math.random()-.5)*w*.7,Math.random()*h-2.2,t.position.z+w/2+.01);
+city.add(win);windows.push(win)}}
+// particle meaning-field
+const N=2600,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*70;pos[i*3+1]=(Math.random()-.5)*34;pos[i*3+2]=(Math.random()-.5)*70-10}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+scene.add(new THREE.Points(pg,new THREE.PointsMaterial({color:0x5b8cff,size:.055,transparent:true,opacity:.75})));
+// governed loop ring + agent orbs
+const ring=new THREE.Mesh(new THREE.TorusGeometry(7,.045,12,160),new THREE.MeshBasicMaterial({color:0xffb43a}));
+ring.position.set(0,2.2,-13);ring.rotation.x=1.15;scene.add(ring);
+const orbs=[];for(let i=0;i<9;i++){const o=new THREE.Mesh(new THREE.SphereGeometry(.22,24,24),new THREE.MeshStandardMaterial({color:i%3?0x5b8cff:0xffb43a,emissive:i%3?0x1d3d8f:0x6b3d00}));
+scene.add(o);orbs.push(o)}
+scene.add(new THREE.AmbientLight(0x8899ff,.7));
+const key=new THREE.DirectionalLight(0xffd9a0,2.2);key.position.set(8,14,6);scene.add(key);
+const fill=new THREE.PointLight(0x5b8cff,60,60);fill.position.set(-10,4,4);scene.add(fill);
+let mx=0,my=0,scroll=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+addEventListener('scroll',()=>scroll=scrollY);
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const clock=new THREE.Clock();
+(function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),s=Math.min(scroll/2200,1);
+city.rotation.y=t*.018+s*.9;ring.rotation.z=t*.25;
+orbs.forEach((o,i)=>{const a=t*.55+i/9*Math.PI*2;o.position.set(Math.cos(a)*7,2.2+Math.sin(a)*7*Math.cos(1.15),-13+Math.sin(a)*7*Math.sin(1.15))});
+windows.forEach((w,i)=>{if((i+Math.floor(t*2))%37===0)w.material.color.setHex(Math.random()>.5?0xffb43a:0x5b8cff)});
+camera.position.set(mx*4,2.6-my*2.2+s*5,17-s*6);camera.lookAt(0,1.4,-8);
+renderer.render(scene,camera)})();
+</script>
 <script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');
+x.target.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,t0=performance.now();
+(function tick(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*p).toLocaleString('en-GB')+(p===1&&n>=80?'+':'');if(p<1)requestAnimationFrame(tick)})(t0)})}}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const opts=[["Job description",28,-8,10],["Governed dictionary",30,-14,16],["Agent ID + audit log",12,-30,8],["Human approval gate",10,-26,4],["Kill switch",6,-22,6],["Outcome scoring",18,-6,28],["No controls, just vibes",8,55,-35]];
 let on=new Set([0,1,2]);const box=document.getElementById('controls');
 opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{on.has(i)?on.delete(i):on.add(i);render()};box.appendChild(b)});
 function render(){let v=18,r=55,c=25;[...box.children].forEach((b,i)=>b.classList.toggle('on',on.has(i)));
-on.forEach(i=>{v+=opts[i][1];r+=opts[i][2];c+=opts[i][3]});const clamp=n=>Math.max(4,Math.min(100,n));
-value.style.width=clamp(v)+'%';risk.style.width=clamp(r)+'%';cost.style.width=clamp(c)+'%';
+on.forEach(i=>{v+=opts[i][1];r+=opts[i][2];c+=opts[i][3]});const cl=n=>Math.max(4,Math.min(100,n));
+value.style.width=cl(v)+'%';risk.style.width=cl(r)+'%';cost.style.width=cl(c)+'%';
 verdict.textContent=r>70?"This agent is a liability with a login.":v>75&&r<35?"Employable. Managed, budgeted, identified, measured.":v>50?"Promising, but the board will ask who owns it.":"A demo. Nice in a workshop, dangerous in production."}
 render();
 </script></body></html>
