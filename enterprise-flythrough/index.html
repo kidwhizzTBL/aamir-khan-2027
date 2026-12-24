@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Besins enterprise fly-through</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Interactive 3D fly-through of an enterprise architecture, from strategy to factories, today to 2030. Independent outside-in view.">
+<meta property="og:title" content="Besins Healthcare, end to end">
+<meta property="og:description" content="An independent 3D enterprise architecture view, from today to 2030.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170a13);--ink:light-dark(#1c0d17,#fbf1f5);--soft:light-dark(#65525e,#c9b3c0);--glass:light-dark(rgba(255,255,255,.95),rgba(38,18,32,.95));--line:light-dark(#e6dae0,#4a2c40);--field:light-dark(#5b1647,#3b0d2e);--hot:light-dark(#d63a2f,#ff7a6d);--wash:light-dark(#fbeef1,#28121f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{line-height:1.1;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+a{color:inherit;text-underline-offset:3px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 40px rgba(70,15,50,.13)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{position:fixed;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto/212px minmax(0,1fr) 400px;gap:12px;padding:14px;pointer-events:none}
+#app>*{pointer-events:auto}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#gl:active{cursor:grabbing}
+header{grid-column:1/-1;display:flex;gap:16px;align-items:center;justify-content:space-between}
+#app>header{pointer-events:none}#app>header>*{pointer-events:auto}
+#app>header::before{content:'';position:fixed;z-index:-1;inset:0 0 auto;height:96px;background:linear-gradient(var(--bg) 45%,transparent);pointer-events:none}
+header h1{font-size:23px;font-weight:800}header p{font-size:13px;color:var(--soft)}
+.tools{display:flex;flex:none;gap:8px;position:relative}
+.tools input{width:200px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--glass);padding:0 16px;font-size:16px}
+.pill{border-radius:22px;padding:0 18px;font-weight:650;background:var(--glass);border:1px solid var(--line);white-space:nowrap}
+.pill.on{background:var(--field);color:#fff;border-color:transparent}
+#hits{position:absolute;top:50px;left:0;width:290px;padding:6px;z-index:5;max-height:320px;overflow:auto}
+#hits button{display:block;width:100%;text-align:left;padding:6px 12px;border-radius:12px}#hits button:hover{background:var(--wash)}
+#hits small{color:var(--soft);display:block;font-size:13px}
+#rail{grid-row:2/4;align-self:center;padding:8px;max-height:100%;overflow:auto}
+#rail button{display:flex;gap:10px;align-items:center;width:100%;min-height:42px;text-align:left;padding:3px 10px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.15}
+#rail i{flex:none;width:11px;height:11px;border-radius:50%;background:var(--c)}
+#rail small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+#rail button[aria-current=true]{background:var(--field);color:#fff}#rail button[aria-current=true] small{color:#f0cfe0}
+#rail button:not([aria-current=true]):hover{background:var(--wash)}
+#panel{grid-column:3;grid-row:2/4;overflow:auto;padding:22px;overscroll-behavior:contain}
+#panel h2{font-size:27px;font-weight:800;margin:4px 0 10px}
+#panel h3{font-size:16px;font-weight:750;margin:20px 0 6px}
+#panel p+p{margin-top:9px}.kick{font-size:14px;color:var(--soft);font-weight:600}
+.tf{display:grid;gap:8px;margin-top:14px}.tf>div{border-radius:14px;padding:12px 14px;background:var(--wash)}
+.tf b{display:block;font-size:14px}.tf>div:last-child{background:var(--field);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{border:1px solid var(--line);border-radius:12px;padding:4px 11px;font-size:14.5px;font-weight:600;text-align:left;line-height:1.2}
+.chips button:hover{border-color:var(--hot)}
+.ev{display:inline-block;border-radius:9px;padding:3px 10px;font-size:13.5px;font-weight:650;background:var(--wash);border:1px solid var(--line)}
+#panel ul{padding-left:18px}#panel li{margin:6px 0}
+.big{font-size:21px;font-weight:700;line-height:1.28}
+.steps{list-style:none;padding:0!important}.steps button{width:100%;text-align:left;padding:9px 12px;border-radius:13px;display:block;line-height:1.35}
+.steps button b{display:block}.steps button[aria-current=true]{background:var(--field);color:#fff}
+.steps small{font-size:14px;opacity:.85;display:none}.steps [aria-current=true] small{display:block;margin-top:4px}
+#dock{grid-column:2;grid-row:3;justify-self:center;padding:9px;display:flex;gap:10px;align-items:center;max-width:100%}
+#dock .ctl{display:flex;gap:4px}
+#play{background:var(--hot);color:light-dark(#fff,#2a0b0a);border-radius:14px;padding:0 16px;font-weight:750;white-space:nowrap}
+.sq{width:44px;border-radius:14px;font-size:19px}.sq:hover{background:var(--wash)}
+#stages{display:flex;gap:3px;background:var(--wash);border-radius:15px;padding:3px}
+#stages button{border-radius:12px;padding:2px 13px;font-weight:700;font-size:15px;line-height:1.12;white-space:nowrap}
+#stages small{display:block;font-size:13px;font-weight:500}
+#stages button[aria-pressed=true]{background:var(--field);color:#fff}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--hot);width:0}
+#wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;color:var(--soft)}
+@media(max-height:900px) and (min-width:901px){#rail small{display:none}#rail button{min-height:36px}}
+@media(max-width:1180px){#app{grid-template-columns:176px minmax(0,1fr) 340px}#stages button{padding:2px 9px}#dock{flex-wrap:wrap;justify-content:center}}
+@media(max-width:900px){
+#app{grid-template:auto auto minmax(0,1fr) auto minmax(0,42%)/minmax(0,1fr);gap:7px;padding:10px}
+header p,.tools input{display:none}#app>header::before{content:'';position:fixed;z-index:-1;inset:0 0 auto;height:96px;background:linear-gradient(var(--bg) 45%,transparent);pointer-events:none}
+header h1{font-size:18px}.tools .pill{padding:0 13px}
+#rail{grid-area:2/1;display:flex;overflow-x:auto;padding:4px;border-radius:16px;align-self:start}#rail button{width:auto;flex:none;white-space:nowrap}#rail small{display:none}
+#dock{grid-area:4/1;gap:6px;padding:6px;flex-wrap:nowrap}#panel{grid-area:5/1;padding:16px}#panel h2{font-size:23px}
+#play{padding:0 12px}#stages button{padding:2px 7px;font-size:14px}#stages small{font-size:13px}}
+@media(max-width:480px){#dock{width:100%;flex-wrap:wrap;justify-content:center}#stages{width:100%}#stages button{flex:1}}
+</style>
+<canvas id="gl" aria-label="3D model of the enterprise: seven terraces from strategy down to factories. Every item is also listed in the panel."></canvas>
+<div id="wait"><p class="big">Building the enterprise</p><p>Seven terraces, one company</p></div>
+<div id="bar"></div>
+<div id="app">
+<header><div><h1>Besins Healthcare, end to end</h1><p>Independent outside-in view from public evidence, 23 December 2026. Not produced or endorsed by the company.</p></div>
+<div class="tools"><input id="find" type="search" placeholder="Find a component" aria-label="Find a component" autocomplete="off"><div id="hits" class="glass" hidden></div><button class="pill" id="toBrief">Read the briefing</button></div></header>
+<nav id="rail" class="glass" aria-label="Stops"></nav>
+<aside id="panel" class="glass" aria-live="polite" tabindex="-1"></aside>
+<div id="dock" class="glass"><div class="ctl"><button class="sq" id="prev" aria-label="Previous stop">‹</button><button id="play">Start the flight</button><button class="sq" id="next" aria-label="Next stop">›</button></div><div id="stages" role="group" aria-label="Move through time"></div></div>
+</div>
+<style>
+#brief{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:10;scroll-behavior:smooth}
+#brief section,#brief .top{padding:clamp(30px,5vw,64px) max(5vw,16px)}
+#brief section>*,#brief .top>*{max-width:1180px;margin-inline:auto}
+#brief .top{background:var(--field);color:#fff}
+#brief .top h2{font-size:clamp(32px,5vw,52px);font-weight:800;line-height:1.05;margin-block:20px 18px}
+#brief .top p{font-size:19px;max-width:1180px}#brief .top p span{display:block;max-width:68ch}
+#brief h2{font-size:clamp(27px,3.4vw,38px);font-weight:800;margin-bottom:14px}
+#brief h3{font-size:19px;margin-bottom:6px}#brief section>p{margin-bottom:18px}#brief section>p>span{display:block;max-width:70ch}
+#brief .wash{background:var(--wash)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px}.figs b{display:block;font-size:38px;font-weight:800;line-height:1.05;color:var(--hot)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 34px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}th{font-weight:750}
+.cap td:not(:first-child),.cap th:not(:first-child){text-align:center;padding-inline:6px}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid var(--hot)}.dot.f{background:var(--hot)}.dot.h{background:linear-gradient(90deg,var(--hot) 50%,transparent 50%)}
+.dot.n{border-color:var(--line)}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.road>div{padding:18px 18px 20px;color:#fff}.road ul{padding-left:17px;font-size:15.5px}.road li{margin:7px 0}
+#brief ol{padding-left:20px}#brief li{margin:7px 0}#src li{overflow-wrap:anywhere;font-size:15px}
+@media(max-width:860px){.road{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:4px 0}.stack td[data-l]::before{content:attr(data-l);display:block;font-weight:700;font-size:14px;color:var(--soft)}}
+</style>
+<main id="brief" hidden></main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- content ---------- */
+const STG=[['Today','Dec 2026'],['Connect','2027'],['Scale','2028'],['Leapfrog','2030']];
+const EV={E:'Evidenced today',U:'Exists, vendor not public',B:'To be built, per job adverts',P:'Proposed in this view'};
+const L=[
+{id:'strategy',n:'Strategy and motivation',ph:'Preliminary and phase A',c:'#5b1647',k:'cone',own:'Co-CEOs and ExCo',
+ h:'Growth has outrun the way the company runs',
+ t:'A fifth-generation family company with double-digit growth, more plants and a direct US channel. The market is opening at the same moment larger rivals are getting larger.',
+ a:'Ambition 2030 exists. No technology programme behind it has been announced externally.',z:'One vision, five leapfrog bets and a benefits ledger that every investment must trace to.'},
+{id:'business',n:'Business architecture',ph:'Phase B',c:'#a81d57',k:'person',own:'EPMO, business relationship managers, Digital and Product Engineering',
+ h:'Eight capabilities, one chain from molecule to patient',
+ t:'This is the terrace that matters most. Every system below it earns its place by improving one of these capabilities.',
+ a:'Project-based delivery, manual hand-offs and local workarounds between functions.',z:'Durable product teams own each value stream and its outcome, with agents doing the preparation and people making the call.'},
+{id:'ai',n:'AI and agents',ph:'Phase C, intelligence layer',c:'#d63a2f',k:'ico',own:'Director of Data, AI and Digital Intelligence',
+ h:'From isolated experiments to a governed workforce of agents',
+ t:'The adverts name an Enterprise AI Platform and an Enterprise Agent Orchestrator. I place this layer between the business and its applications, because agents act on systems on behalf of people.',
+ a:'Microsoft Copilot plus isolated experiments.',z:'A small number of validated agents in every value stream, each with an owner, a limit and an off switch.'},
+{id:'apps',n:'Application architecture',ph:'Phase C, applications',c:'#a05400',k:'cube',own:'IT Enterprise Architect with platform teams',
+ h:'Keep the core small, connect it properly',
+ t:'Sage X3 is the evidenced core ERP. Around it sit quality, safety, commercial and plant systems whose vendors are not public. The first job is an honest inventory.',
+ a:'Applications exist, ownership is uneven and Excel fills the gaps.',z:'A rationalised portfolio with a clear role for each system and every interface published.'},
+{id:'data',n:'Data architecture',ph:'Phase C, data',c:'#0b7072',k:'cyl',own:'Director of Data, AI and Digital Intelligence',
+ h:'The foundation every other promise rests on',
+ t:'The Data and AI Director advert is candid that data sits in many places with uneven consistency, ownership and quality. Nothing above this terrace scales until that changes.',
+ a:'Power BI dashboards, with no enterprise data platform evidenced beneath them.',z:'Trusted data products with named owners, feeding reports, models and agents from one governed place.'},
+{id:'tech',n:'Technology and security',ph:'Phase D',c:'#1d56b3',k:'rack',own:'Technology Platforms and Director of Cybersecurity',
+ h:'A paved road, secured by design',
+ t:'The workplace is Microsoft. The primary cloud is not publicly evidenced, so treat an Azure lean as a hypothesis to test rather than a fact.',
+ a:'Outsourced operations with a long-standing partner, and identity hardening under way since 2024.',z:'One landing zone, one identity plane and one integration backbone, reaching safely into every plant.'},
+{id:'places',n:'Plants, markets and hubs',ph:'Phase D, locations',c:'#2f3a56',k:'fac',own:'Chief Industrial and Supply Chain Officer',
+ h:'Where the architecture meets the real world',
+ t:'Five plants, a new innovation site in Belgium and 22 subsidiaries. If a gel is not filled, released and shipped, no platform above has done its job.',
+ a:'Growth by acquisition and new build, with differing local systems likely.',z:'A common plant blueprint: same data, same controls, local autonomy where regulation needs it.'},
+{id:'control',n:'Governance spine',ph:'Phases G and H, requirements',c:'#59505a',k:'gate',own:'IT Strategy and Architecture Director',
+ h:'Governance that travels with the work',
+ t:'One gate on every terrace, drawn beside the work rather than above it. In a GxP company, control is what lets you go fast.',
+ a:'Architecture, EPMO and compliance roles are being created at the same time.',z:'Controls run as code, evidence collects itself and an inspector can follow any decision.'}
+];
+const Nn=(l,id,n,e,s,a,z,k)=>({l,id,n,e,s,a,z,k:k||[]});
+const N=[
+// strategy
+Nn(0,'amb','Ambition 2030','E',[1,2,3,4],'A growth strategy the company referenced in December 2026.','Every programme traces to it through measurable outcomes.',['epmo','plan']),
+Nn(0,'demand','Hormone therapy demand','E',[3,3,3,4],'In November 2025 the FDA began removing broad boxed warnings from menopausal hormone therapy, then approved label changes for a first six products.','Demand is sensed weekly by market, so supply leads rather than follows.',['plan','hcp']),
+Nn(0,'rivals','Competitor pressure','E',[3,3,3,3],'Sun Pharma completed its purchase of Organon on 11 December 2026. Richter plans to double women’s healthcare revenue by 2035.','Speed and focus are the answer, since scale is not available.',['amb']),
+Nn(0,'vision','Vision and goal','P',[0,2,3,4],'Not yet expressed as a technology and AI vision in public.','The company senses, decides and acts as one, for every patient in every market.',['amb','culture']),
+Nn(0,'princ','Architecture principles','P',[0,2,3,3],'None public.','Eight principles, used as the test at every design decision.',['arb']),
+Nn(0,'value','Benefits ledger','P',[0,1,3,4],'Not evidenced.','Each product team reports value delivered, not activity completed.',['epmo','plan']),
+Nn(0,'culture','AI mindset','P',[1,2,3,4],'Copilot in use, with company reviews citing manual work and limited room to grow.','Everyone can build with AI safely, and knows when not to use it.',['copilot']),
+Nn(0,'reg','Regulatory horizon','E',[2,2,3,3],'EU GMP Annex 11 is being revised and Annex 22 on AI was still a draft in November 2026.','New rules land as configuration, because controls were designed for change.',['aigov']),
+// business
+Nn(1,'dev','Discover and develop','E',[1,1,2,4],'Extended in July 2026 by the UniD acquisition: long-acting implants and vaginal rings.','Formulation knowledge from every site is searchable and reusable.',['know','lims']),
+Nn(1,'make','Make','E',[1,2,3,4],'Five plants. Drogenbos alone makes about 1,600 tonnes of gel a year.','Yield, changeover and energy decisions are supported in the shift, not the month after.',['mes','ops']),
+Nn(1,'release','Assure and release','U',[1,2,3,4],'A GMP quality system exists. Vendor not public.','Qualified Persons review exceptions, with the full record one click away.',['qms','batch']),
+Nn(1,'plan','Plan and supply','E',[1,2,3,4],'Global supply chain is run from Dubai, using Power BI and Excel.','A rolling plan across 114 countries that updates when demand or capacity moves.',['ibp','dem']),
+Nn(1,'hcp','Engage clinicians','E',[1,2,3,4],'A CRM exists. A German role maintained its physician data through Excel.','Relevant, compliant, consented engagement from one view of the clinician.',['crm','med']),
+Nn(1,'pat','Support patients','E',[2,2,3,4],'The HRT Club in the US and Fertility & Me, both launched since 2024.','A trusted companion through hormonal health, with consent at its centre.',['dtc']),
+Nn(1,'safe','Safety and regulatory','E',[1,2,3,4],'A Pharmacovigilance Systems Lead was being hired in December 2026.','Cases triaged in minutes, assessed by people, reported on time in every market.',['pv','rim','pva']),
+Nn(1,'run','Run the company','E',[1,2,3,4],'Finance, HR, procurement and legal across 22 subsidiaries.','A faster close, with transformation capacity released from manual reporting.',['erp','exp']),
+// ai
+Nn(2,'copilot','Copilot for everyone','E',[2,3,3,4],'Microsoft Copilot is a stated productivity tool in Australia and appears in Dubai adverts.','A front door to company knowledge and agents, inside Teams.',['orch','m365']),
+Nn(2,'orch','Agent orchestrator','B',[0,1,3,4],'Named in the Data and AI Director advert.','Registers, routes, limits and logs every agent across the estate.',['gate','dem','batch','pva','med','ops']),
+Nn(2,'gate','Model gateway','B',[0,2,3,4],'Not evidenced.','One controlled route to any model, so vendors can change without rework.',['aigov','cloud']),
+Nn(2,'know','Hormone knowledge base','B',[0,2,3,4],'Knowledge repositories and retrieval are named in the adverts.','A curated graph of formulation, clinical, safety and regulatory knowledge. Rivals cannot buy this one.',['graph','gate']),
+Nn(2,'aigov','AI validation','B',[0,2,3,4],'AI governance and model validation are named in the adverts.','Validate a pattern once, reuse it often, monitor it always.',['csv']),
+Nn(2,'dem','Demand agent','P',[0,2,3,4],'Not evidenced.','Proposes forecast changes and explains them. A planner accepts or rejects.',['ibp','lake']),
+Nn(2,'batch','Batch review agent','P',[0,1,2,4],'Not evidenced.','Assembles the batch record and highlights exceptions. A Qualified Person releases.',['qms','lake']),
+Nn(2,'pva','Safety intake agent','P',[0,1,3,4],'Not evidenced.','Drafts case intake and finds duplicates. A safety professional assesses.',['pv','know']),
+Nn(2,'med','Medical content agent','P',[0,2,3,4],'Not evidenced.','Drafts local versions from approved claims, then sends them to medical and legal review.',['rim','know']),
+Nn(2,'ops','Plant advisor','P',[0,0,2,4],'Not evidenced.','Suggests settings and maintenance windows. Operators stay in control.',['mes','stream']),
+// apps
+Nn(3,'erp','Sage X3 ERP','E',[1,2,3,3],'Product master, bills of material and finance interfaces. Whether it is one global instance is unknown.','A clean, current core. Sage now offers a managed cloud X3 and a life sciences edition, so upgrade is a real option beside replacement.',['api','ibp','track']),
+Nn(3,'ibp','Planning','U',[1,2,3,4],'An advert lists SAP, Anaplan, Kinaxis and o9 as examples only.','One demand, supply and capacity plan, linked to finance.',['api']),
+Nn(3,'crm','CRM and engagement','U',[1,2,3,4],'Present in the UK and Germany. No Veeva or Salesforce evidence found.','One engagement platform with shared consent and clinician master.',['api']),
+Nn(3,'dtc','Patient products','E',[2,3,3,4],'The HRT Club: over 3,000 members at launch in February 2025. Fertility & Me: July 2026.','A shared product platform with patient data held apart from commercial data.',['consent','api']),
+Nn(3,'exp','SAP Concur','E',[2,3,3,3],'Expenses in the UK, saving about five hours a month.','Rolled out where it pays, automated end to end.',['api']),
+Nn(3,'qms','Quality system','U',[1,2,3,4],'Deviations, CAPA, change and document control appear in adverts.','One harmonised quality platform across all sites.',['lake','lims']),
+Nn(3,'pv','Safety database','U',[1,2,3,4],'Argus, ArisGlobal and Veeva Safety are named only as examples.','A single global safety record with automated intake.',['lake']),
+Nn(3,'rim','Regulatory information','U',[1,1,3,4],'No vendor evidence found.','Registrations, labels and variations as structured data.',['lake']),
+Nn(3,'mes','Manufacturing execution','U',[1,1,2,4],'No vendor evidence found across the plants.','Electronic batch records, site by site, starting where the gain is largest.',['ot','lake']),
+Nn(3,'lims','Laboratory systems','U',[1,1,2,4],'No vendor evidence found.','Results flow to batch review without retyping.',['lake']),
+// data
+Nn(4,'lake','Enterprise lakehouse','B',[0,2,3,4],'Specified in the advert: ERP, manufacturing, quality, supply chain, commercial, scientific and laboratory data.','The shared foundation, built one valuable data product at a time.',['cloud','prod']),
+Nn(4,'mdm','Master and reference data','B',[1,2,3,3],'Product master is kept in Sage X3 and feeds serialisation.','One product, site, partner and clinician identity across every system.',['erp','lake']),
+Nn(4,'cat','Catalogue and marketplace','B',[0,2,3,4],'Named in the advert.','Anyone can find data, see who owns it and request access.',['prod']),
+Nn(4,'prod','Data products','P',[0,2,3,4],'Not evidenced.','Demand, batch, safety and clinician products, each with an owner and a promise on quality.',['bi','orch']),
+Nn(4,'graph','Knowledge graph','P',[0,1,2,4],'Not evidenced.','Connects molecules, products, sites, evidence and regulation for people and agents.',['lake']),
+Nn(4,'bi','Power BI','E',[2,3,3,4],'Dashboards in supply chain and finance.','Reads certified measures, so every meeting starts from the same number.',['prod','plan']),
+Nn(4,'track','Serialisation data','E',[2,2,3,3],'Integrated with Sage X3. Vendor not public.','Pack-level visibility that also improves the forecast.',['lake']),
+Nn(4,'consent','Consent and privacy vault','P',[1,2,3,4],'Australia states that identifiable patient information is not entered into Copilot.','Patient data stays separate, and is used only as the person agreed.',['idp','lake']),
+// tech
+Nn(5,'api','Integration backbone','U',[1,2,3,4],'An Integration platform team is named. No tool is.','Managed interfaces and events in place of files and point-to-point links.',['lake','mdm','stream']),
+Nn(5,'stream','Event stream','P',[0,1,3,4],'Not evidenced.','Orders, batches and shipments announce themselves as they happen.',['lake','orch']),
+Nn(5,'cloud','Cloud landing zone','U',[1,2,3,3],'Adverts say cloud-enabled and name no provider.','A secure, qualified foundation with cost and residency rules built in.',['idp','devops']),
+Nn(5,'m365','Microsoft 365','E',[3,3,3,4],'Teams, SharePoint, Intune and Copilot.','The daily workspace, with labelled content that AI can safely use.',['idp']),
+Nn(5,'idp','Identity and zero trust','B',[1,2,3,4],'Access hardening has been under way through the partner since June 2024.','Every person, device and agent has an identity and only the access it needs.',['soc']),
+Nn(5,'soc','Cyber defence','B',[1,2,3,4],'A Director of Cybersecurity is being hired: ISO 27001, NIS2, NIST and GxP.','One view of threats across offices, cloud and plants.',['ot']),
+Nn(5,'ot','Plant edge','U',[1,1,2,4],'No public evidence on plant networks.','Segmented, monitored connections that let data out and keep threats away.',['stream','drog','muel']),
+Nn(5,'devops','Engineering platform','B',[0,2,3,4],'DevOps and a Digital Factory are named in the adverts.','Teams ship validated change weekly, with evidence generated on the way.',['cloud']),
+// places
+Nn(6,'drog','Drogenbos, Belgium','E',[2,2,3,4],'4,300 m², 120 people, about 150 stock lines, exporting to about 80 countries.','A strong lighthouse candidate: high volume and high complexity.',['make']),
+Nn(6,'muel','Muel, Spain','E',[2,3,3,4],'Opened September 2023, adding 30% production capacity.','The newest plant, and the natural first site for digital batch records.',['make']),
+Nn(6,'mont','Montrouge, France','E',[2,2,2,3],'A listed production site near Paris.','Adopts the common blueprint in the second wave.',['make']),
+Nn(6,'jun','Jundiaí, Brazil','E',[2,2,2,3],'A listed production site in Latin America.','Common blueprint with Brazilian data rules respected.',['make']),
+Nn(6,'yar','Yaroslavl, Russia','E',[2,2,2,2],'A listed production site.','Kept loosely coupled, with residency, sanctions and cyber exposure reviewed by counsel.',[]),
+Nn(6,'ser','Seraing PharmTech','E',[1,2,3,4],'Bought in July 2026 with 52 staff, now an innovation centre.','The proving ground for AI-supported formulation.',['dev']),
+Nn(6,'dub','Dubai hub','E',[2,3,3,4],'Global supply chain, regulatory, logistics and four new technology leaders.','The place where data, product and supply decisions come together.',['plan']),
+Nn(6,'subs','22 subsidiaries','E',[1,2,3,4],'Selling into 114 countries.','Self-service data and approved AI in every market.',['hcp']),
+Nn(6,'part','IT operating partner','E',[2,2,2,3],'Aberdeen Services, with teams in Mauritius, Madagascar and Belgium. Contract scope unknown.','A deliberate split: keep architecture, data and security knowledge inside.',['api']),
+// spine
+Nn(7,'epmo','Value gate: EPMO','E',[1,2,3,3],'An EPMO Director joined in November 2026.','Funds products by outcome and stops what does not pay.',['arb']),
+Nn(7,'arb','Architecture board','B',[1,2,3,3],'An Enterprise Architect role is open and reports to a Strategy and Architecture Director.','Decides quickly, records why, and publishes patterns teams want to reuse.',['aigate']),
+Nn(7,'aigate','AI use gate','P',[0,2,3,4],'Not evidenced.','Three risk tiers. Low risk is self-service, GxP-critical needs full validation.',['csv']),
+Nn(7,'csv','Computer system validation','E',[1,2,3,4],'Named as a joint task for Cybersecurity and Quality.','Risk-based assurance, with test evidence produced by the pipeline.',['stew']),
+Nn(7,'stew','Data stewardship','B',[0,2,3,3],'Governance and ownership are named in the advert.','Named owners in the business, with quality measured in public.',['sec']),
+Nn(7,'sec','Security by design','B',[1,2,3,3],'The advert asks for someone to shape security, not maintain legacy.','Threat modelling at the start, resilience tested every quarter.',['insp']),
+Nn(7,'insp','Inspection readiness','U',[1,2,3,4],'GxP duties apply at every site.','Any batch, model or change can be explained on request.',[])
+];
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+
+const T=[
+{id:'t-demand',n:'A surge in demand',w:'Forecast to shelf',s:[
+['demand','A label change lifts demand','Noticed when orders arrive.','Seen in prescribing, search and order signals within days.'],
+['subs','Markets report what they see','Each subsidiary sends its own spreadsheet.','Local insight enters one shared demand product.'],
+['lake','The signals meet','Copied by hand into a global file.','Joined automatically with stock, capacity and serialisation data.'],
+['dem','An agent proposes a new forecast','No equivalent.','Shows the change, the reasons and its confidence.'],
+['plan','A planner decides','Judgement with partial data.','The same judgement, with full context. The decision is recorded.'],
+['erp','Orders are created','Keyed into Sage X3.','Approved orders post through a managed interface.'],
+['drog','The plant responds','Replanning takes days of calls.','The line sequence is updated in the same planning cycle.'],
+['pat','A patient finds it in stock','Shortage risk in fast-growing markets.','Continuity of treatment, which is the point of all of it.']]},
+{id:'t-batch',n:'A batch to release',w:'Make to release',s:[
+['muel','A gel batch is filled','Records are likely part paper, to be confirmed on site.','Captured at source as the line runs.'],
+['ot','Data leaves the line safely','Plant networks are not publicly evidenced.','One-way, segmented and monitored.'],
+['mes','The batch record builds','No common system evidenced.','Electronic record, complete by the end of the run.'],
+['lims','Laboratory results arrive','Retyped or attached.','Linked to the batch automatically.'],
+['batch','An agent checks every step','People read every page.','Highlights the exceptions and cites the evidence.'],
+['release','A Qualified Person releases','Time goes on finding documents.','Time goes on judgement. The signature stays human.'],
+['track','Packs are serialised','Already integrated with Sage X3.','Each pack traceable, and the data improves the plan.']]},
+{id:'t-safe',n:'A safety signal',w:'Report to action',s:[
+['pat','A patient reports an effect','By phone, email or local form.','Any channel, in the patient’s own language.'],
+['consent','Identity is protected','Handled market by market.','Personal data is separated at the point of entry.'],
+['pva','An agent drafts the case','Manual entry and duplicate checks.','Drafted in minutes with its sources shown.'],
+['safe','A safety professional assesses','Skilled people doing clerical work.','Medical judgement gets the time.'],
+['pv','The case is recorded','Vendor not public.','One global record, reported on time.'],
+['graph','The pattern is learned','Knowledge stays in reports.','Connected to product, batch and literature.'],
+['rim','Labels and regulators are updated','Tracked by hand.','Impact on every registration is visible at once.']]},
+{id:'t-patient',n:'A patient’s journey',w:'Question to care',s:[
+['dtc','She starts with a question','Fertility & Me offers a journey navigator and calculator.','A companion that remembers what she chose to share.'],
+['consent','She sets the terms','Policies differ by market.','Clear consent she can change at any time.'],
+['know','She gets a reliable answer','Static content.','Approved evidence only, in plain language. No diagnosis.'],
+['hcp','She meets a clinician','A separate world today.','Her clinician can draw on the same evidence.'],
+['prod','The company learns','Little flows back.','Consented, aggregated insight improves supply and education.'],
+['dev','Better products follow','Long, indirect feedback.','Real needs shape the pipeline at Seraing.']]},
+{id:'t-value',n:'An idea to value',w:'Strategy to outcome',s:[
+['amb','A strategic goal is set','Ambition 2030, details not public.','Translated into measurable outcomes.'],
+['epmo','The value gate funds a team','EPMO newly created.','Money follows outcomes and is reviewed quarterly.'],
+['arb','Architecture clears the path','The board is still forming.','Reusable patterns mean most ideas need no meeting.'],
+['devops','The team builds','Projects, then handover.','One team builds, runs and improves.'],
+['aigate','Risk is matched to control','Case by case.','Three tiers, known in advance.'],
+['orch','It goes live','Isolated experiments.','Registered, monitored and reversible.'],
+['value','Value is counted','Rarely measured after launch.','In the ledger, in the open.']]}
+];
+
+const CAP=['Modernised ERP core','Regulated content platform','Commercial platform','Enterprise data platform','AI in daily work','Direct patient channel'];
+const C=[
+{n:'Bayer',f:'Global scale',v:[0,0,0,2,2,0],adv:'An in-house generative AI platform (myGenAssist), a clinical data lakehouse and agents entering R&D workflows, with a goal of at least 40% better R&D productivity by 2030. Its non-hormonal menopause medicine Lynkuet competes for the same patients.',ans:'Do not match the spend. Match the discipline: one platform, one data strategy, training for everyone.'},
+{n:'Sun Pharma with Organon',f:'150 countries',v:[0,0,0,0,0,0],adv:'Closed on 11 December 2026 for $11.75bn and claims a top-three position in women’s health. No current platform detail surfaced in this research.',ans:'Integration will absorb its attention. That gives a focused company a window to move.'},
+{n:'Gedeon Richter',f:'€826m women’s health',v:[0,1,0,0,0,0],adv:'Women’s healthcare sales of €826m in 2025 and a plan to double them by 2035. Its R&D portfolio already runs on one shared platform, which replaced spreadsheets.',ans:'The closest strategic rival. Compete on depth in hormones and on speed of supply.'},
+{n:'Theramex',f:'80+ countries',v:[2,2,2,0,1,0],adv:'The best digital match for size. Named partners for its digital core (Dynamics 365), regulatory information (Generis CARA) and customer engagement (IQVIA OCE), plus generative search for deal scouting.',ans:'It chose standard platforms early. Besins can now go further by designing for agents from the start.'},
+{n:'Chiesi',f:'Family-owned peer',v:[2,0,0,1,1,0],adv:'Moved to SAP S/4HANA in the cloud through a three-year programme over 26 countries with about 600 interfaces. Master data governance and AI come next.',ans:'Shows the cost and order of a full ERP change. Weigh that before replacing Sage X3.'},
+{n:'Midi Health',f:'US telehealth',v:[0,0,0,1,2,2],adv:'Over 25,000 patients a week and more than 230,000 in total, valued above $1bn, with AI in notes, chart review and care protocols. It owns the patient relationship.',ans:'Partner or compete, but decide. The HRT Club is the learning ground.'},
+{n:'Besins',f:'The leapfrog',me:1,sv:[[0,0,1,0,1,2],[1,1,1,1,1,2],[2,2,2,2,2,2],[2,2,2,2,2,2]],v:[0,0,1,0,1,2],adv:'A complete bioidentical hormone portfolio, direct patient products, and a clean sheet for data and AI. In this research no peer showed all six capabilities.',ans:'Move the time control to watch this tower fill.'}
+];
+C[6].sv[2]=[2,1,2,2,2,2];
+
+const BETS=[
+['Skip the warehouse decade','Go straight to governed data products on a lakehouse. There is no large legacy platform in evidence to migrate from.'],
+['Wrap the core before replacing it','Clean product data and publish interfaces around Sage X3 first. Decide keep, upgrade or replace at a dated gate, with facts.'],
+['Validate once, reuse often','Turn GxP assurance into a reusable factory. If rules on AI tighten or relax, the evidence is already there.'],
+['Own hormone knowledge','Build the best-curated hormone knowledge base in the industry. Models are available to everyone, this is not.'],
+['Learn directly from patients','Use The HRT Club and Fertility & Me as consented listening posts that no traditional rival in this set showed.']];
+const VISION='Every patient, in every market, gets the right hormone therapy on time, because the company senses, decides and acts as one.';
+const GOAL='By 2030, run as an AI-native hormone health company: one trusted data foundation, validated agents in every value stream, and a named person accountable for every decision that touches a patient.';
+const HAB=[
+['Start with the patient','Name the decision and who it helps before naming a tool.'],
+['Ask the data first','Open the shared number, not a private spreadsheet.'],
+['Agent drafts, human signs','AI prepares. A named person decides and owns it.'],
+['Show the working','Sources, confidence and limits are always visible.'],
+['Retire something','Each new product removes a report, a file or a step.'],
+['Share what failed','A stopped experiment, written up, counts as a result.']];
+const ROLES=[
+['Planner','From collecting files to challenging the forecast'],['Qualified Person','From reading every page to judging exceptions'],['Safety officer','From data entry to medical assessment'],['Country manager','From requesting reports to asking questions directly'],['Leader','From approving projects to removing obstacles and using the tools in public']];
+const ROAD=[
+{t:'Today',y:'Dec 2026',c:'#59505a',i:['Sage X3 core, Microsoft workplace, Power BI','Four technology leadership roles advertised in Dubai','Copilot and isolated AI experiments'],x:'Gate: agree the baseline. Inventory, owners, risks and cost.'},
+{t:'Connect',y:'2027',c:'#a81d57',i:['Cloud decision and landing zone','Product master data cleaned','Lakehouse with demand and batch data products','AI gateway, three risk tiers, first two agents in pilot','Sage X3 decision with evidence'],x:'Gate: planners in three markets use one demand number.'},
+{t:'Scale',y:'2028',c:'#1d56b3',i:['Integration backbone in every region','Digital batch records at the first lighthouse plant','Safety and medical content agents live','One quality and one commercial platform','Partner contract reshaped'],x:'Gate: two agents validated for GxP-relevant support.'},
+{t:'Leapfrog',y:'2030',c:'#d63a2f',i:['Agents in every value stream, all registered','Plants on a common blueprint','Hormone knowledge graph in daily use','Patient platform in priority markets','Control evidence collected automatically'],x:'Outcome: decide in hours what used to take weeks.'}];
+const KPI=[
+['Demand decision cycle','Monthly, assumed','Daily by exception'],['Batch record review','To be measured','Exceptions only, on lighthouse lines'],['Critical data with a named owner','To be measured','100%'],['Employees using approved AI weekly','To be measured','80%'],['Agents registered with an owner and a limit','To be measured','100%'],['Interfaces that are managed, not files','To be measured','90%']];
+const PRIN=[['Patient continuity first','No change puts supply or safety at risk.'],['Data has an owner','No owner, no use in decisions or models.'],['Buy the core, build the edge','Standard systems for the common, own products for the distinctive.'],['Interfaces, not files','Every exchange is published and monitored.'],['Validated by design','Evidence is created while building.'],['People decide','GxP, medical and safety decisions keep a human signature.'],['Any model, any cloud','Avoid lock-in where switching has value.'],['Secure by default','Every person, device and agent is verified.']];
+const D100=[['Days 1 to 30: listen','Walk one plant and two subsidiaries. Confirm the inventory, the partner contract and who decides what. Map one value stream end to end.'],['Days 31 to 60: frame','Publish the baseline, principles and risk tiers. Agree the two lighthouse products: demand sensing and batch review. Set KPI baselines.'],['Days 61 to 100: prove','Show a working demand product on real data in one market. Bring the cloud shortlist and the Sage X3 decision paper to the ExCo.']];
+const RISK=[['Too much change at once','EPMO, Digital Factory, data platform and new leaders all start together. Limit work in progress to two lighthouse products.'],['Poor master data','Agents amplify bad data. Product master comes before any forecast agent.'],['Knowledge leaves with the partner','Secure documentation and key people before changing any contract.'],['Rules move','Annex 22 is not final. Keep generative AI out of critical GMP decisions until the text and the validation case are clear.'],['Patient trust','Keep patient data apart from commercial use. One breach would cost more than any gain.'],['Growth outpaces control','New sites join the blueprint within an agreed window after acquisition.']];
+const ASK=['Is Sage X3 one instance, on which version, and is the keep, upgrade or replace decision open?','Which cloud is preferred, and who holds that decision?','What is the scope and end date of the Aberdeen Services contract?','Where do the Digital Factory, Data and AI, platforms and the EPMO meet, and who owns value?','Which two use cases would the ExCo most like to see working in 2027?','How do Quality and IT share validation today?'];
+const SRC=[
+['Besins: UniD acquisition, revenue and footprint','https://www.besins-healthcare.com/about-us/news-and-press/besins-healthcare-strengthens-innovation-capabilities-with-the-acquisition-of-unid-manufacturing'],
+['BioSpace: revenue over €700m, 114 countries, 22 subsidiaries','https://www.biospace.com/press-releases/besins-healthcare-strengthens-innovation-capabilities-with-acquisition-of-unid-manufacturing-a-specialist-in-long-acting-drug-delivery-technologies'],
+['Quarksup: Data and AI Director advert','https://candidate.quarksup.net/besinshealthcare/desktop/postings/cf40ce820a549109'],
+['Quarksup: Director of Cybersecurity advert','https://candidate.quarksup.net/besinshealthcare/desktop/postings/f941fb4d7f9e94c8'],
+['LinkedIn: IT Enterprise Architect advert','https://www.linkedin.com/jobs/view/it-enterprise-architect-at-besins-healthcare-4504566622'],
+['BeingArab: Digital and Product Engineering advert','https://beingarab.com/job/director-of-digital-and-product-engineering-remote-214033.html'],
+['FounditGulf: Sage X3 and serialisation advert','https://www.founditgulf.com/job/serialization-and-master-data-coordinator-besins-healthcare-united-arab-emirates-40589479'],
+['Besins: Drogenbos plant','https://www.besins-healthcare.com/commitment/production-manufacturing/drogenbos'],
+['The HRT Club launch','https://www.thehrtclub.com/news/the-hrt-club-officially-launches-to-transform-hormonal-care-across-the-u-s'],
+['Concur: Besins UK case study','https://www.concur.co.uk/case-studies/besins-healthcare-uk'],
+['Glassdoor: company reviews, small sample','https://www.glassdoor.com/Reviews/Besins-Healthcare-Reviews-E1391432.htm'],
+['HHS: boxed warnings on hormone therapy, November 2025','https://www.hhs.gov/press-room/hhs-advances-womens-health-removes-misleading-fda-warnings-hormone-replacement-therapy.html'],
+['FDA: label changes for the first six products','https://www.fda.gov/news-events/press-announcements/fda-approves-labeling-changes-menopausal-hormone-therapy-products'],
+['Sun Pharma completes Organon purchase, 11 December 2026','https://www.taiwannews.com.tw/en/news/6487841'],
+['Free Press Journal: Organon deal value','https://freepressjournal.in/business/sun-pharma-completes-1175-billion-organon-acquisition-ahead-of-schedule'],
+['Gedeon Richter investor presentation summary','https://quartr.com/events/richter-gedeon-vegy-szeti-gy-r-nyilv-nosan-muk-do-rt-richter-investor-presentation_F9dEOveM'],
+['Planisware: Gedeon Richter','https://planisware.com/resources/customer-story/how-planisware-provided-complete-project-transparency-gedeon-richter'],
+['Avanade: Theramex and Dynamics 365 (case listing only)','https://avanade.com/fr-ca/clients/theramex'],
+['Manufacturing Chemist: Theramex and Generis CARA, 2023','https://manufacturingchemist.com/theramex-selects-life-sciences-platform-to-digitise-and-streamline-207014'],
+['IQVIA: Theramex and OCE, 2018','https://www.iqvia.com/newsroom/2018/08/theramex-chooses-iqvias-orchestrated-customer-engagement'],
+['AlphaSense: Theramex','https://alpha-sense.com/resources/case-studies/theramex'],
+['SAP: Chiesi','https://www.sap.com/asset/dynamic/2025/04/7cd3ee52-037f-0010-bca6-c68f7e60039b.html'],
+['McKinsey: Bayer R&D and AI','https://www.mckinsey.com/industries/life-sciences/our-insights/bayers-sai-jasti-on-driving-productivity-in-r-and-d-with-data-science-and-ai'],
+['Bayer: AI strategy and myGenAssist','https://www.bayer.com/en/about-us/innovation/unleashing-the-potential-of-ai'],
+['Bayer: Lynkuet','https://www.bayer.com/media/en-us/bayers-lynkuet-elinzanetant-granted-priority-review-by-us-fda-for-additional-indication/'],
+['Fierce Healthcare: Midi Health','https://www.fiercehealthcare.com/health-tech/womens-health-clinic-midi-health-closes-100m-series-d-round-hitting-1b-valuation'],
+['Sage: next-generation X3, November 2025','https://www.sage.com/en-gb/company/digital-newsroom/2025/11/sage-launches-next-gen-sage-x3/'],
+['Sage: X3 for life sciences, April 2026 (French)','https://www.sage.com/fr-fr/actualites/communiques-presse/2026/04/lancement-sage-x3-life-sciences/'],
+['PharmaSource: Annex 11 and Annex 22 status, November 2026','https://pharmasource.global/content/regulation/eu-gmp-annex-11-and-annex-22-what-the-digital-rewrite-means-for-contract-manufacturing/']];
+
+/* ---------- geometry ---------- */
+const DY=-3.6,DZ=8.6,TW=4.3,TD=2.9;
+const rows=[[4,4],[4,4],[5,5],[5,5],[4,4],[4,4],[5,4]];
+L.forEach((l,i)=>{l.gy=i*DY;l.gz=i*DZ;const ns=l.ns=N.filter(n=>n.l===i);
+ if(i<7)ns.forEach((n,j)=>{const r=j<rows[i][0]?0:1,c=r?j-rows[i][0]:j,m=rows[i][r];n.p=[(c-(m-1)/2)*(TW+.75),l.gy,l.gz+(r?1.75:-1.75)]});
+ else ns.forEach((n,j)=>n.p=[18.4,j*DY,j*DZ])});
+const CX=-39,CY=-14,CZ=16,UX=43,UY=-12,UZ=16,RX=43,RY=-24,RZ=52;
+
+const V=(x,y,z,th,ph,r)=>({x,y,z,th,ph,r});
+const wide=()=>innerWidth>900;
+const fit=(w,h,wm=w)=>{const p=$('#panel').getBoundingClientRect(),d=$('#dock').getBoundingClientRect(),k=.689,W=wide()?p.left-$('#rail').getBoundingClientRect().right:innerWidth,H=d.top-(wide()?70:115);return Math.min(180,Math.max((wide()?w:wm)*innerHeight/(k*W),h*innerHeight/(k*H)))};
+const S=[
+{id:'overview',n:'The whole company',c:'#1c0d17',sub:'Start here',v:()=>V(2,-12,25,-.32,.93,fit(42,57))},
+...L.map((l,i)=>({id:l.id,n:l.n,c:l.c,sub:l.ph,layer:i,morph:1,v:()=>i<7?V(0,l.gy+.4,l.gz,-.2,.78,fit(31,9,19)):V(17,-10,24,.75,1,fit(30,40,20))})),
+{id:'rivals',n:'Competitors',c:'#a81d57',sub:'Who is ahead, and where',morph:1,v:()=>V(CX,CY+4.5,CZ,.05,1.25,fit(37,11,24))},
+{id:'leapfrog',n:'Vision and leapfrog',c:'#d63a2f',sub:'Target architecture',stage:3,v:()=>V(2,-11,24,.42,.98,fit(42,57))},
+{id:'culture',n:'AI mindset',c:'#0b7072',sub:'People and habits',v:()=>V(UX,UY+.5,UZ,.25,.82,fit(23,17))},
+{id:'roadmap',n:'Roadmap',c:'#1d56b3',sub:'Phases E and F',morph:1,v:()=>V(RX,RY+2.5,RZ,-.5,1.2,fit(33,11,22))}];
+
+/* ---------- panel ---------- */
+const chips=a=>`<div class="chips">${a.map(n=>`<button data-node="${n.id}">${esc(n.n)}</button>`).join('')}</div>`;
+const threadBtns=()=>`<div class="chips">${T.map((t,i)=>`<button data-thread="${i}">${esc(t.n)}</button>`).join('')}</div>`;
+const li=a=>`<ul>${a.map(([b,t])=>`<li><b>${esc(b)}.</b> ${esc(t)}</li>`).join('')}</ul>`;
+function stopHTML(s){
+ if(s.layer!=null){const l=L[s.layer];return `<p class="kick">TOGAF ${esc(l.ph[0].toLowerCase()+l.ph.slice(1))}</p><h2>${esc(l.h)}</h2><p>${esc(l.t)}</p><div class="tf"><div><b>Today</b>${esc(l.a)}</div><div><b>2030</b>${esc(l.z)}</div></div><h3>Stop at a component</h3>${chips(l.ns)}<h3>Likely owner</h3><p>${esc(l.own)}</p>`}
+ if(s.id==='overview')return `<p class="kick">Seven terraces and one spine</p><h2>A growing company with a clean sheet for data and AI</h2><p>Strategy is at the top, factories are at the bottom. Grey, crooked tiles are fragmented. Outlined tiles do not exist yet. Move the time control and the company straightens, connects and comes alive.</p><div class="tf"><div><b>Today</b>Sage X3 at the core, a Microsoft workplace, and data spread across many places.</div><div><b>2030</b>One foundation, validated agents in every value stream, and people accountable for each decision.</div></div><h3>Ride a value stream end to end</h3>${threadBtns()}<h3>Fly it yourself</h3><p>Drag to look, scroll or pinch to zoom, and select any tile. On a keyboard, W A S D moves, Q and E change height, 1 to 4 change the year.</p><h3>How to read the evidence</h3><p>Each component says whether it is evidenced, exists with no public vendor, is planned in job adverts, or is my proposal.</p>`;
+ if(s.id==='rivals')return `<p class="kick">Six capabilities, public evidence only</p><h2>Nobody in this set shows all six. That is the opening</h2><p>Solid blocks have public evidence. Pale blocks are partial or planned. Empty blocks mean I found nothing public, not that the capability is missing.</p>${C.map((c,i)=>`<h3>${esc(c.n)}</h3><p>${esc(c.adv)}</p><p><b>${c.me?'Next':'Response'}:</b> ${esc(c.ans)}</p>`).join('')}`;
+ if(s.id==='leapfrog')return `<p class="kick">Proposed vision</p><h2>Do not catch up. Skip ahead</h2><p class="big">${esc(VISION)}</p><h3>Goal</h3><p>${esc(GOAL)}</p><h3>Five leapfrog bets</h3>${li(BETS)}<h3>See it working</h3>${threadBtns()}`;
+ if(s.id==='culture')return `<p class="kick">Six habits, practised every week</p><h2>Agents draft. People decide. Everyone learns</h2><p>The platform is the easier half. Company reviews, a small sample, mention manual work and limited room to grow. AI can answer both if it is presented as a better job rather than a smaller team.</p>${li(HAB)}<h3>How roles change</h3>${li(ROLES)}<h3>How it spreads</h3><ul><li>The ExCo learns first and uses the tools in its own meetings.</li><li>One champion in each plant and subsidiary, with protected time.</li><li>A monthly demo where teams show what worked and what was stopped.</li><li>A clear promise on jobs, privacy and monitoring, agreed with employee representatives.</li></ul>`;
+ return `<p class="kick">Three transition architectures</p><h2>Each gate has to be earned</h2><p>Four arches, four states of the company. Years are proposed.</p>${ROAD.map((r,i)=>`<h3>${r.t}, ${r.y}</h3><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>${esc(r.x)}</b></p>`).join('')}`;
+}
+const WORD=['Does not exist yet','In place but fragmented','Emerging','Live and connected','Live and intelligent'];
+function nodeHTML(n){const l=L[n.l];const inn=N.filter(m=>m.k.includes(n.id)),all=[...new Set([...n.k.map(k=>byId[k]),...inn])];
+ return `<button class="pill" data-stop="${l.id}">‹ ${esc(l.n)}</button><h2 style="margin-top:14px">${esc(n.n)}</h2><span class="ev">${EV[n.e]}</span><div class="tf"><div><b>Today</b>${esc(n.a)}</div><div><b>2030</b>${esc(n.z)}</div></div><h3>State in ${STG[stage][1]}</h3><p id="nst">${WORD[n.s[stage]]}</p><h3>Connected to</h3>${all.length?chips(all):'<p>Deliberately isolated.</p>'}`}
+function threadHTML(t,i){return `<button class="pill" data-stop="overview">‹ The whole company</button><p class="kick" style="margin-top:14px">${esc(t.w)}</p><h2>${esc(t.n)}</h2><ol class="steps">${t.s.map((s,j)=>`<li><button data-step="${j}" aria-current="${j===i}"><b>${esc(s[1])}</b>${esc(byId[s[0]].n)}<small><b>Today, my assumption:</b> ${esc(s[2])}</small><small><b>2030:</b> ${esc(s[3])}</small></button></li>`).join('')}</ol><h3>Other journeys</h3>${threadBtns()}`}
+
+/* ---------- 3D ---------- */
+let stage=0,cur=0,sel=null,thread=null,step=0,playing=false,t0=0,dur=1,G=null;
+const cam=V(2,-12,25,-.9,.7,150);let from=null,to=null,tw=1,twd=1,drift=0;
+const canvas=$('#gl');
+function build(){
+ const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+ const small=!wide();R.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));
+ const sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(38,1,.5,700);
+ R.shadowMap.enabled=!small;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+ const hemi=new THREE.HemisphereLight(0xffffff,0xe9d7de,2.3);sc.add(hemi);
+ const sun=new THREE.DirectionalLight(0xfff6ee,2.1);sun.position.set(-34,48,64);sun.target.position.set(0,-12,25);sc.add(sun,sun.target);
+ sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-68,right:68,top:55,bottom:-55,near:1,far:190});sun.shadow.bias=-.0008;sun.shadow.normalBias=.05;
+ const col=h=>new THREE.Color(h),mix=(a,b,t)=>col(a).lerp(col(b),t);
+ const slab=(w,d,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+  const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelSize:.06,bevelThickness:.06,bevelSegments:2,curveSegments:6});g.rotateX(-Math.PI/2);return g};
+ const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=R.capabilities.getMaxAnisotropy();return t};
+ const F='"Albert Sans",system-ui,sans-serif';
+ const wrap=(x,t,mw)=>{const o=[];let l='';for(const w of t.split(' ')){const n=l?l+' '+w:w;if(x.measureText(n).width>mw&&l){o.push(l);l=w}else l=n}o.push(l);return o};
+ const label=(txt,ink,w,h,fs,al)=>tex(w,h,(x)=>{x.fillStyle=ink;x.textBaseline='alphabetic';x.font='700 '+fs+'px '+F;let ls=wrap(x,txt,w-56);while(ls.some(l=>x.measureText(l).width>w-50)){fs-=4;x.font='700 '+fs+'px '+F;ls=wrap(x,txt,w-56)}
+  const lh=fs*1.06;ls.forEach((l,i)=>{const y=al==='mid'?h/2-(ls.length-1)*lh/2+fs*.35+i*lh:h-30-(ls.length-1-i)*lh;const X=al==='mid'?(w-x.measureText(l).width)/2:28;x.fillText(l,X,y)})});
+ const flat=(w,h,map)=>new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map,transparent:true,depthWrite:false}));
+ const themed=[],pick=[];
+ const isDark=()=>getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0,3).reduce((a,b)=>a+ +b,0)<300;
+ const mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:.02,...o});
+ const plat=(w,d,c,x,y,z,txt)=>{const m=new THREE.Mesh(slab(w,d,1.2,.5),mat('#fff'));m.position.set(x,y-1.26,z);m.receiveShadow=m.castShadow=true;sc.add(m);themed.push([m.material,c]);
+  if(txt){const f=new THREE.Mesh(new THREE.BoxGeometry(w-1,1.02,.1),mat(c));f.position.set(x,y-.66,z+d/2+.07);sc.add(f);
+   const t=flat((w-1),1.0,tex(2048,Math.round(2048/(w-1)),(X,W,H)=>{X.fillStyle='#fff';X.textBaseline='middle';X.font='750 '+H*.72+'px '+F;X.fillText(txt[0],22,H*.54);const mw=X.measureText(txt[0]).width;X.font='500 '+H*.55+'px '+F;const a=X.measureText(txt[1]).width;if(mw+a+90<W)X.fillText(txt[1],W-a-22,H*.55)}));t.position.set(x,y-.66,z+d/2+.13);sc.add(t)}return m};
+ L.forEach((l,i)=>{if(i<7)plat(28.4,7.7,l.c,0,l.gy,l.gz,[l.n,l.ph])});
+ // figures
+ const fig=(k,m)=>{const g=new THREE.Group(),a=(ge,x=0,y=0,z=0)=>{const q=new THREE.Mesh(ge,m);q.position.set(x,y,z);q.castShadow=true;g.add(q);return q};
+  if(k==='cone'){a(new THREE.ConeGeometry(.42,.95,4),0,.47)}
+  if(k==='person'){a(new THREE.SphereGeometry(.24,18,14),0,.98);a(new THREE.CapsuleGeometry(.29,.32,4,16),0,.44)}
+  if(k==='ico'){a(new THREE.IcosahedronGeometry(.48,0),0,.62)}
+  if(k==='cube'){a(new THREE.BoxGeometry(.72,.72,.72),0,.36);a(new THREE.BoxGeometry(.4,.28,.4),0,.88)}
+  if(k==='cyl'){for(let i=0;i<3;i++)a(new THREE.CylinderGeometry(.46,.46,.25,24),0,.14+i*.32)}
+  if(k==='rack'){for(let i=0;i<4;i++)a(new THREE.BoxGeometry(.85,.2,.6),0,.11+i*.27)}
+  if(k==='fac'){a(new THREE.BoxGeometry(1.25,.5,.75),0,.25);for(let i=0;i<3;i++){const p=a(new THREE.CylinderGeometry(.01,.24,.32,4),-.4+i*.4,.64);p.rotation.y=Math.PI/4}a(new THREE.CylinderGeometry(.07,.1,1.05,10),.52,.7,-.2)}
+  if(k==='gate'){a(new THREE.BoxGeometry(.16,1.1,.3),-.45,.55);a(new THREE.BoxGeometry(.16,1.1,.3),.45,.55);a(new THREE.BoxGeometry(1.2,.17,.34),0,1.14)}
+  return g};
+ const tg=slab(TW,TD,.42,.32),eg=new THREE.EdgesGeometry(slab(TW,TD,.42,.32),35);
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ N.forEach(n=>{const l=L[n.l],g=new THREE.Group();g.position.set(...n.p);if(n.l===7)plat(5.2,4,l.c,n.p[0],n.p[1],n.p[2]);
+  const m=mat(l.c,{transparent:true}),fm=mat(l.c,{transparent:true}),b=new THREE.Mesh(tg,m);b.castShadow=b.receiveShadow=true;b.position.y=.08;
+  const e=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:l.c,transparent:true}));e.position.y=.08;
+  n.tx=[label(n.n,'#1c0d17',860,580,98),label(n.n,'#ffffff',860,580,98)];
+  const t=flat(TW,TD,n.tx[0]);t.rotation.x=-Math.PI/2;t.position.y=.585;t.renderOrder=1;
+  const f=fig(l.k,fm);f.position.set(TW/2-.85,.56,-TD/2+.72);
+  f.traverse(q=>q.renderOrder=2);const h=new THREE.Mesh(new THREE.TorusGeometry(.72,.035,8,40),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:0,depthWrite:false}));h.rotation.x=Math.PI/2;h.position.set(TW/2-.85,.72,-TD/2+.72);
+  g.add(b,e,t,f,h);sc.add(g);b.userData.n=n;pick.push(b);
+  Object.assign(n,{g,m,fm,ed:e,t,f,h,jit:[(rnd()-.5)*.34,(rnd()-.5)*.55,(rnd()-.5)*.5],c:{o:0,r:1,y:-1,h:0},col:col('#bbb')})});
+ // links
+ const links=[],seen={};
+ const curve=(a,b)=>{const p=new THREE.Vector3(a.p[0],a.p[1]+.9,a.p[2]),q=new THREE.Vector3(b.p[0],b.p[1]+.9,b.p[2]),d=p.distanceTo(q),m=p.clone().add(q).multiplyScalar(.5);m.y=Math.max(p.y,q.y)+.7+d*.12;return new THREE.QuadraticBezierCurve3(p,m,q)};
+ N.forEach(a=>a.k.forEach(k=>{const b=byId[k],id=[a.id,k].sort().join();if(!b||seen[id])return;seen[id]=1;const c=curve(a,b),m=new THREE.MeshBasicMaterial({color:'#999',transparent:true,opacity:0,depthWrite:false}),t=new THREE.Mesh(new THREE.TubeGeometry(c,26,.045,5),m);sc.add(t);links.push({a,b,c,m,t,o:0,ph:rnd()})}));
+ const pk=new THREE.InstancedMesh(new THREE.SphereGeometry(.15,10,8),new THREE.MeshBasicMaterial(),links.length*3);pk.frustumCulled=false;links.forEach((l,i)=>{for(let j=0;j<3;j++)pk.setColorAt(i*3+j,col(L[l.a.l].c))});sc.add(pk);
+ const rider=new THREE.Mesh(new THREE.SphereGeometry(.42,24,18),new THREE.MeshBasicMaterial({color:'#ff4a3d'}));rider.visible=false;sc.add(rider);
+ // spine rail
+ const sp=new THREE.CatmullRomCurve3(L[7].ns.map(n=>new THREE.Vector3(n.p[0]+2.9,n.p[1]-.5,n.p[2])));sc.add(new THREE.Mesh(new THREE.TubeGeometry(sp,40,.13,8),mat(L[7].c)));
+ // competitors
+ plat(36,8,'#a81d57',CX,CY,CZ,['Competitors','Public evidence, six capabilities']);
+ const segs=[];C.forEach((c,i)=>{const x=CX+(i-3)*5,g=slab(4,2.2,1.0,.25);CAP.forEach((k,j)=>{const m=mat('#fff',{transparent:true}),b=new THREE.Mesh(g,m);b.position.set(x,CY+.1+j*1.25,CZ-.8);b.castShadow=true;sc.add(b);const T1=[label(k,'#1c0d17',800,200,64,'mid'),label(k,'#ffffff',800,200,64,'mid')],t=flat(3.9,.98,T1[0]);t.position.set(x,CY+.64+j*1.25,CZ+.41);t.renderOrder=3;sc.add(t);const ee=new THREE.LineSegments(new THREE.EdgesGeometry(g,35),new THREE.LineBasicMaterial({color:'#a81d57',transparent:true,opacity:.5}));ee.position.copy(b.position);sc.add(ee);segs.push({c,j,m,b,t,T1,o:0})});
+  const nb=new THREE.Mesh(slab(4.4,1.9,.3,.25),mat(c.me?'#d63a2f':'#5b1647'));nb.position.set(x,CY+.06,CZ+2.3);sc.add(nb);const nt=flat(4.4,1.9,label(c.n,'#fff',880,380,108,'mid'));nt.rotation.x=-Math.PI/2;nt.position.set(x,CY+.44,CZ+2.3);sc.add(nt)});
+ // culture ring
+ {const m=new THREE.Mesh(new THREE.CylinderGeometry(10.6,10.6,1.2,72),mat('#fff'));m.position.set(UX,UY-.66,UZ);m.receiveShadow=true;sc.add(m);themed.push([m.material,'#0b7072']);
+ const r=new THREE.Mesh(new THREE.TorusGeometry(6.9,.12,10,90),mat('#0b7072'));r.rotation.x=Math.PI/2;r.position.set(UX,UY+.15,UZ);sc.add(r);
+ const big=fig('person',mat('#5b1647'));big.scale.setScalar(2.5);big.position.set(UX-1.1,UY,UZ);const ag=fig('ico',mat('#d63a2f'));ag.scale.setScalar(1.7);ag.position.set(UX+1.5,UY+.2,UZ+.2);sc.add(big,ag);
+ HAB.forEach((h,i)=>{const a=i/6*Math.PI*2+Math.PI/6,x=UX+Math.sin(a)*6.9,z=UZ-Math.cos(a)*6.6,b=new THREE.Mesh(tg,mat('#0b7072'));b.position.set(x,UY+.1,z);b.castShadow=true;const t=flat(TW,TD,label(h[0],'#fff',860,580,108,'mid'));t.rotation.x=-Math.PI/2;t.position.set(x,UY+.61,z);sc.add(b,t)});
+ sc.userData.ag=ag;sc.userData.orb=[0,1,2].map(i=>{const b=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshBasicMaterial({color:'#ff4a3d'}));sc.add(b);return b})}
+ // roadmap arches
+ plat(30,9,'#1d56b3',RX,RY,RZ,['Roadmap','Proposed transition architectures']);
+ const gates=ROAD.map((r,i)=>{const x=RX+(i-1.5)*7.2,h=3+i*1.05,m=mat(r.c,{transparent:true}),g=new THREE.Group(),A=(w,hh,d,X,Y)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);q.position.set(X,Y,0);q.castShadow=true;g.add(q)};A(.6,h,1.6,-2.6,h/2);A(.6,h,1.6,2.6,h/2);A(5.8,1.7,1.6,0,h+.85);const t=flat(5.6,1.6,label(r.t+' '+r.y.replace('Dec ',''),'#fff',900,257,104,'mid'));t.position.set(0,h+.85,.83);g.add(t);g.position.set(x,RY+.05,RZ);sc.add(g);return{m,g}});
+ const paint=()=>{const d=isDark(),bg=d?'#170a13':'#ffffff';themed.forEach(([m,c])=>m.color.copy(mix(c,bg,d?.82:.84)));sc.fog=new THREE.Fog(bg,190,420);hemi.intensity=d?1.7:2.3;R.shadowMap.needsUpdate=true};
+ paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
+ const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cm.aspect=w/h;const p=$('#panel').getBoundingClientRect();if(wide())cm.setViewOffset(w,h,(w-p.left)/2-90,26,w,h);else cm.setViewOffset(w,h,0,(h-p.top)/2-28,w,h);cm.updateProjectionMatrix()};
+ size();addEventListener('resize',size);
+ const M=new THREE.Matrix4(),Z=new THREE.Matrix4().makeScale(0,0,0),P=new THREE.Vector3(),grey=col('#c6bec2'),white=col('#fff');
+ let still=0;
+ function frame(t,dt){
+  const k=reduce?1:1-Math.exp(-dt*5);let moved=0;
+  const foc=thread?new Set(T[thread-1].s.map(s=>s[0])):null;
+  N.forEach(n=>{const s=n.s[stage],c=n.c,lc=L[n.l].c,on=!foc||foc.has(n.id),hi=sel===n||(foc&&T[thread-1].s[step][0]===n.id);
+   const O=s===0?.1:1,Rr=s===1?1:s===2?.25:0,Y=(s===1?-.05:s===4?.22:0)+(hi?.45:0);
+   const d=Math.abs(c.r-Rr)+Math.abs(c.y-Y)+Math.abs(c.o-O);if(d>.004)moved=1;
+   c.o+=(O-c.o)*k;c.r+=(Rr-c.r)*k;c.y+=(Y-c.y)*k;c.h+=((s===4?.9:0)-c.h)*k;
+   const target=s<2?grey:s===2?n.pale||(n.pale=mix(lc,'#fff',.68)):n.full||(n.full=col(lc));n.col.lerp(target,k);
+   n.m.color.copy(n.col);const dim=on?1:.22;n.m.opacity=c.o*dim;n.fm.color.copy(s===0?white:n.full||(n.full=col(lc)));if(s===1)n.fm.color.copy(grey).multiplyScalar(.8);if(s>=3)n.fm.color.copy(white);
+   n.fm.opacity=(s===0?.25:1)*dim;n.ed.material.opacity=(s===0?1:0)*dim;n.h.visible=c.h>.03;n.h.material.opacity=c.h*dim;n.t.material.opacity=dim*(s===0?.8:1);
+   const inkI=s>=3||(s===0&&n.dk)?1:0;if(n.t.material.map!==n.tx[inkI]){n.t.material.map=n.tx[inkI];n.t.material.needsUpdate=true}
+   n.g.position.set(n.p[0]+n.jit[1]*c.r,n.p[1]+c.y,n.p[2]+n.jit[2]*c.r);n.g.rotation.y=n.jit[0]*c.r;
+   if(s===4&&!reduce){n.f.rotation.y=Math.sin(t*.7+n.p[0])*.5;n.f.position.y=.62+Math.sin(t*1.6+n.p[0])*.06}else{n.f.rotation.y=0;n.f.position.y=.56}});
+  const dk=isDarkC;N.forEach(n=>n.dk=dk);
+  links.forEach((l,i)=>{const s=Math.min(l.a.s[stage],l.b.s[stage]);let o=s===0?0:s===1?.3:s===2?.3:.36;if(sel)o=(l.a===sel||l.b===sel)&&o?1:o*.12;if(foc)o*=.12;
+   l.o+=(o-l.o)*k;l.m.opacity=l.o;l.t.visible=l.o>.01;l.m.color.lerp(s<2?grey:L[l.a.l].co||(L[l.a.l].co=col(L[l.a.l].c)),k);
+   for(let j=0;j<3;j++){const vis=l.o>.25&&(s>=3||j===0)&&s>0&&!reduce;if(vis){const sp=s===1?.05:s===2?.14:s===3?.2:.3;l.c.getPoint((t*sp+l.ph+j/3)%1,P);M.makeTranslation(P.x,P.y,P.z);pk.setMatrixAt(i*3+j,M)}else pk.setMatrixAt(i*3+j,Z)}});
+  pk.instanceMatrix.needsUpdate=true;
+  segs.forEach(q=>{const v=(q.c.sv?q.c.sv[stage]:q.c.v)[q.j];q.o+=((v===2?1:v===1?.95:.12)-q.o)*k;q.m.opacity=q.o;q.m.color.lerp(v===2?col(q.c.me?'#d63a2f':'#a81d57'):v===1?col('#f3bfd0'):white,k);const mp=q.T1[v===2||(v===0&&dk)?1:0];if(q.t.material.map!==mp)q.t.material.map=mp});
+  gates.forEach((g,i)=>{const o=i<=stage?1:.32;g.m.opacity+=(o-g.m.opacity)*k});
+  if(!reduce){sc.userData.ag.rotation.y=t*.6}sc.userData.orb.forEach((b,i)=>{const a=(reduce?0:t*.4)+i*2.094;b.position.set(UX+Math.sin(a)*6.9,UY+1.05,UZ-Math.cos(a)*6.9)});
+  if(moved)still=0;else still++;if(still<3)R.shadowMap.needsUpdate=true;
+  // rider
+  if(thread){const s=T[thread-1].s,b=byId[s[step][0]],a=byId[s[Math.max(0,step-1)][0]],u=reduce?1:Math.min(1,(performance.now()-rt)/2300),e=u*u*(3-2*u);rider.visible=true;if(a===b){P.set(b.p[0],b.p[1]+1.9,b.p[2])}else{curve(a,b).getPoint(e,P);P.y+=e*1.0}rider.position.copy(P);rider.scale.setScalar(1+Math.sin(t*4)*.09)}else rider.visible=false;
+  const sp2=Math.sin(cam.ph)*cam.r;cm.position.set(cam.x+Math.sin(cam.th+drift)*sp2,cam.y+Math.cos(cam.ph)*cam.r,cam.z+Math.cos(cam.th+drift)*sp2);cm.lookAt(cam.x,cam.y,cam.z);
+  R.render(sc,cm)}
+ let isDarkC=isDark();new MutationObserver(()=>isDarkC=isDark()).observe(document.documentElement,{attributes:true});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>isDarkC=isDark());
+ const ray=new THREE.Raycaster();
+ const hit=(x,y)=>{ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cm);const h=ray.intersectObjects(pick)[0];return h&&h.object.userData.n};
+ return{frame,hit}
+}
+let rt=0;
+/* ---------- behaviour ---------- */
+function fly(v,ms=2300){from={...cam,th:cam.th+drift};drift=0;to=v;let d=(to.th-from.th)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;to={...to,th:from.th+d};tw=0;twd=reduce?1:ms}
+function setStage(i){stage=i;$('#stages').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const e=$('#nst');if(e&&sel)e.textContent=WORD[sel.s[i]]}
+const show=h=>{$('#panel').innerHTML=h;$('#panel').scrollTop=0};
+function mark(){$('#rail').querySelectorAll('button').forEach((b,i)=>{const on=i===cur&&!thread;b.setAttribute('aria-current',on);if(on&&!wide()){const r=$('#rail');r.scrollTo({left:b.offsetLeft-r.offsetLeft-20,behavior:'smooth'})}})}
+const hash=h=>{try{history.replaceState(null,'','#'+h)}catch(e){}};
+function go(i,auto){cur=(i+S.length)%S.length;const s=S[cur];sel=null;thread=null;show(stopHTML(s));mark();fly(s.v(),auto?3200:2200);if(s.stage!=null)setStage(s.stage);else if(auto)setStage(0);hash(s.id);t0=performance.now();dur=s.morph?17000:13000}
+function pickNode(n){stop();thread=null;sel=n;cur=S.findIndex(s=>s.layer===n.l);mark();show(nodeHTML(n));fly(V(n.p[0],n.p[1]+.8,n.p[2],-.25,.86,wide()?21:24),1700)}
+function ride(i,j=0){thread=i+1;step=j;sel=null;rt=performance.now();mark();const t=T[i],n=byId[t.s[j][0]];show(threadHTML(t,j));const c=$('#panel [aria-current=true]');if(c&&j)$('#panel').scrollTop=c.offsetTop-90;fly(V(n.p[0],n.p[1]+1,n.p[2],-.3+(j%2)*.5,.88,wide()?24:28),2500);if(j===0)setStage(3);t0=performance.now();dur=6500}
+function setPlay(b){playing=b;$('#play').textContent=b?'Pause':'Start the flight';if(!b)$('#bar').style.width=0}
+const stop=()=>setPlay(false);
+function nxt(d){if(thread){const s=T[thread-1].s;const j=step+d;if(j>=0&&j<s.length)return ride(thread-1,j);if(playing){stop();return}go(0)}else go(cur+d,playing)}
+$('#rail').innerHTML=S.map((s,i)=>`<button data-i="${i}" style="--c:${s.c}"><i></i><span>${esc(s.n)}<small>${esc(s.sub)}</small></span></button>`).join('');
+$('#stages').innerHTML=STG.map((s,i)=>`<button data-s="${i}">${s[0]}<small>${s[1]}</small></button>`).join('');
+$('#rail').onclick=e=>{const b=e.target.closest('button');if(b){stop();go(+b.dataset.i)}};
+$('#stages').onclick=e=>{const b=e.target.closest('button');if(b){stop();setStage(+b.dataset.s)}};
+$('#panel').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.node)pickNode(byId[d.node]);else if(d.stop){stop();go(S.findIndex(s=>s.id===d.stop))}else if(d.thread!=null){setPlay(!reduce);ride(+d.thread)}else if(d.step!=null){stop();ride(thread-1,+d.step)}};
+$('#prev').onclick=()=>nxt(-1);$('#next').onclick=()=>nxt(1);
+$('#play').onclick=()=>{if(playing)return stop();setPlay(true);if(thread)ride(thread-1,step);else go(cur===S.length-1?0:cur===0&&!sel?1:cur,true)};
+// search
+const hits=$('#hits');
+$('#find').oninput=e=>{const q=e.target.value.trim().toLowerCase();const r=q?N.filter(n=>(n.n+' '+n.a+' '+n.z).toLowerCase().includes(q)).sort((a,b)=>b.n.toLowerCase().includes(q)-a.n.toLowerCase().includes(q)).slice(0,8):[];hits.hidden=!q;hits.innerHTML=r.map(n=>`<button data-node="${n.id}">${esc(n.n)}<small>${esc(L[n.l].n)}</small></button>`).join('')||'<p style="padding:8px 12px">Nothing matches. Try ERP, batch or Dubai.</p>'};
+$('#find').onkeydown=e=>{if(e.key==='Enter')hits.querySelector('button')?.click();if(e.key==='Escape')hits.hidden=true};
+hits.onclick=e=>{const b=e.target.closest('button');if(b){hits.hidden=true;$('#find').value='';pickNode(byId[b.dataset.node])}};
+// camera input
+const ptr=new Map();let moved=0,pinch=0;
+const free=()=>{if(playing)stop();if(tw<1)tw=1;cam.th+=drift;drift=0};
+canvas.onpointerdown=e=>{hits.hidden=true;document.activeElement?.blur?.();canvas.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===1)moved=0;pinch=0};
+canvas.onpointermove=e=>{const p=ptr.get(e.pointerId);if(!p){if(G&&e.pointerType==='mouse')canvas.style.cursor=G.hit(e.clientX,e.clientY)?'pointer':'';return}
+ const dx=e.clientX-p[0],dy=e.clientY-p[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved<6&&ptr.size===1)return;free();
+ if(ptr.size===2){ptr.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)cam.r=Math.min(190,Math.max(6,cam.r*pinch/d));pinch=d;pan(-dx/2,-dy/2);return}
+ if(e.buttons===2||e.shiftKey)pan(-dx,-dy);else{cam.th-=dx*.005;cam.ph=Math.min(1.5,Math.max(.12,cam.ph-dy*.005))}
+ ptr.set(e.pointerId,[e.clientX,e.clientY])};
+function pan(x,y){const k=cam.r*.0011;cam.x+=Math.cos(cam.th)*x*k+Math.sin(cam.th)*y*k;cam.z+=-Math.sin(cam.th)*x*k+Math.cos(cam.th)*y*k}
+const up=e=>{const was=ptr.delete(e.pointerId);if(was&&moved<6&&e.type==='pointerup'&&G){const n=G.hit(e.clientX,e.clientY);if(n)pickNode(n)}};
+canvas.onpointerup=up;canvas.onpointercancel=up;canvas.oncontextmenu=e=>e.preventDefault();
+canvas.addEventListener('wheel',e=>{e.preventDefault();free();cam.r=Math.min(190,Math.max(6,cam.r*Math.exp(e.deltaY*.0011)))},{passive:false});
+const keys={};
+addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;if(!$('#brief').hidden){if(e.key==='Escape')closeBrief();return}
+ const k=e.key.toLowerCase();if('wasdqe'.includes(k)&&k.length===1){keys[k]=1;free()}else if(e.key==='ArrowRight')nxt(1);else if(e.key==='ArrowLeft')nxt(-1);else if('1234'.includes(k)&&k.length===1){stop();setStage(k-1)}else if(e.key==='Escape'){stop();go(0)}});
+addEventListener('keyup',e=>delete keys[e.key.toLowerCase()]);addEventListener('blur',()=>{for(const k in keys)delete keys[k]});
+
+/* ---------- briefing ---------- */
+const dot=v=>`<span class="dot ${v===2?'f':v===1?'h':'n'}" role="img" aria-label="${['not evidenced','partial or planned','evidenced'][v]}"></span>`;
+$('#brief').innerHTML=`
+<div class="top"><button class="pill" data-close style="color:var(--ink)">‹ Back to the fly-through</button><h2>Besins can leapfrog larger rivals, because it has little to undo</h2><p><span>The stack is a Sage X3 core with a Microsoft workplace and fragmented data. Rivals are bigger or further along, but none reviewed here shows the full set of capabilities in public. A focused company with a clean sheet can build for agents from the start.</span></p><p style="margin-top:16px;font-size:15px"><span>Personal, independent view from public sources, dated 23 December 2026. Not produced or endorsed by Besins Healthcare. Proposals are mine and are labelled as proposals.</span></p></div>
+<section><h2>Business context</h2><div class="figs"><div><b>€700m+</b>2025 revenue, company-stated. A later job advert says about €800m</div><div><b>114</b>countries sold into, through 22 subsidiaries</div><div><b>5 + 1</b>plants, plus an innovation site bought in July 2026</div><div><b>+30%</b>production capacity from the Muel plant, opened 2023</div></div></section>
+<section class="wash"><h2>Vision and goal</h2><p class="big"><span>${esc(VISION)}</span></p><p><span>${esc(GOAL)}</span></p><div class="g2">${BETS.map(b=>`<div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div></section>
+<section><h2>Who is ahead, and where</h2><p><span>Full circle: public evidence. Half: partial or planned. Empty: nothing public found in this research, which is not proof of absence.</span></p><div class="scroll" tabindex="0"><table class="cap" style="min-width:760px"><thead><tr><th>Company</th>${CAP.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${C.map(c=>`<tr><td><b>${esc(c.n)}</b><br>${esc(c.me?'Today':c.f)}</td>${c.v.map(v=>`<td>${dot(v)}</td>`).join('')}</tr>`).join('')}<tr><td><b>Besins</b><br>2030, proposed</td>${CAP.map(()=>`<td>${dot(2)}</td>`).join('')}</tr></tbody></table></div><div class="g2" style="margin-top:30px">${C.slice(0,6).map(c=>`<div><h3>${esc(c.n)}</h3><p>${esc(c.adv)}</p><p style="margin-top:8px"><b>Response:</b> ${esc(c.ans)}</p></div>`).join('')}</div></section>
+<section class="wash"><h2>Gap analysis by TOGAF domain</h2><table class="stack"><thead><tr><th>Domain</th><th>Baseline today</th><th>Target 2030</th><th>Likely owner</th></tr></thead><tbody>${L.map(l=>`<tr><td><b>${esc(l.n)}</b><br>${esc(l.ph)}</td><td data-l="Baseline today">${esc(l.a)}</td><td data-l="Target 2030">${esc(l.z)}</td><td data-l="Likely owner">${esc(l.own)}</td></tr>`).join('')}</tbody></table></section>
+<section><h2>Architecture principles</h2><div class="g2">${PRIN.map(b=>`<div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div></section>
+<section class="wash"><h2>Roadmap through three transition states</h2><div class="road">${ROAD.map(r=>`<div style="background:${r.c}"><h3>${r.t}, ${r.y}</h3><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin-top:12px"><b>${esc(r.x)}</b></p></div>`).join('')}</div></section>
+<section><h2>How success would be measured</h2><p><span>Proposed targets. Baselines need real data in the first 100 days.</span></p><table class="stack"><thead><tr><th>Measure</th><th>Baseline</th><th>2030 target</th></tr></thead><tbody>${KPI.map(k=>`<tr><td><b>${esc(k[0])}</b></td><td data-l="Baseline">${esc(k[1])}</td><td data-l="2030 target">${esc(k[2])}</td></tr>`).join('')}</tbody></table></section>
+<section class="wash"><h2>AI mindset and culture</h2><div class="g2">${HAB.map(b=>`<div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div><h3 style="margin-top:32px">How roles change</h3><ul style="padding-left:20px">${ROLES.map(r=>`<li><b>${esc(r[0])}.</b> ${esc(r[1])}.</li>`).join('')}</ul></section>
+<section><h2>The first 100 days</h2><div class="g2">${D100.map(b=>`<div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div></section>
+<section class="wash"><h2>What could go wrong</h2><div class="g2">${RISK.map(b=>`<div><h3>${esc(b[0])}</h3><p>${esc(b[1])}</p></div>`).join('')}</div></section>
+<section><h2>What to ask before trusting this</h2><ol>${ASK.map(a=>`<li>${esc(a)}</li>`).join('')}</ol></section>
+<section class="wash" id="src"><h2>Sources</h2><ul style="padding-left:20px">${SRC.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('')}</ul></section>`;
+function openBrief(){stop();$('#brief').hidden=false;$('#app').inert=true;$('#brief').scrollTop=0;$('#brief [data-close]').focus();hash('briefing')}
+function closeBrief(){$('#brief').hidden=true;$('#app').inert=false;hash(S[cur].id);$('#toBrief').focus()}
+$('#toBrief').onclick=openBrief;$('#brief').addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeBrief()});
+
+/* ---------- start ---------- */
+let last=performance.now(),clock=0;
+function tick(now){
+ requestAnimationFrame(tick);
+ if(!$('#brief').hidden||document.hidden){last=now;return}
+ const dt=Math.min(.06,(now-last)/1000);last=now;clock+=dt;
+ if(tw<1&&to){tw=Math.min(1,tw+dt*1000/twd);const e=tw<.5?4*tw**3:1-(2-2*tw)**3/2,far=Math.hypot(to.x-from.x,to.y-from.y,to.z-from.z);for(const k of['x','y','z','th','ph','r'])cam[k]=from[k]+(to[k]-from[k])*e;cam.r+=Math.sin(Math.PI*e)*Math.min(18,far*.28)}
+ else if(playing&&!reduce)drift+=dt*.018;
+ const f=dt*cam.r*.55,s=Math.sin(cam.th),c=Math.cos(cam.th);
+ if(keys.w){cam.x-=s*f;cam.z-=c*f}if(keys.s){cam.x+=s*f;cam.z+=c*f}if(keys.a){cam.x-=c*f;cam.z+=s*f}if(keys.d){cam.x+=c*f;cam.z-=s*f}if(keys.q)cam.y-=f*.6;if(keys.e)cam.y+=f*.6;
+ if(playing){const p=(now-t0)/dur;$('#bar').style.width=Math.min(100,p*100)+'%';if(!thread&&S[cur].morph){const g=p<.42?0:p<.58?1:p<.74?2:3;if(g!==stage)setStage(g)}if(p>=1){if(thread&&step===T[thread-1].s.length-1)stop();else if(!thread&&cur===S.length-1)stop();else nxt(1)}}
+ G.frame(clock,dt)}
+function route(){const h=location.hash.slice(1);if(h==='briefing')return openBrief();const i=S.findIndex(s=>s.id===h);if(i>=0){if(!$('#brief').hidden)closeBrief();go(i)}}
+setStage(0);show(stopHTML(S[0]));mark();
+(async()=>{try{await Promise.race([Promise.all([document.fonts.load('700 40px "Albert Sans"'),document.fonts.load('500 40px "Albert Sans"')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ try{G=build();$('#wait').remove();fly(S[0].v(),3200);last=performance.now();requestAnimationFrame(tick)}
+ catch(e){console.error(e);$('#wait').remove();$('#brief').hidden=false;$('#app').inert=true;$('#brief [data-close]').outerHTML='<p>This device could not draw the 3D view, so here is the full briefing.</p>'}
+ if(location.hash)route()})();
+addEventListener('hashchange',route);
+}
+</script></body></html>
