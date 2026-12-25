@@ -14,7 +14,7 @@
   /* ---------- data ---------- */
   function load() {
     if (load.go) return load.go;
-    return load.go = fetch('brain.json?v=6').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    return load.go = fetch('brain.json?v=7').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       N = d.n.map(function (a, i) { by[a[0]] = i; return { id: a[0], type: a[1], name: a[2], sub: a[3], text: a[4], url: a[5], P: a[6], p: a[6].slice(), g: a[6], a: 0, ga: 1, nb: [], sx: 0, sy: 0, s: 1, z: 0 }; });
       E = d.e.map(function (e) { N[e[0]].nb.push({ i: e[1], x: e[2] || '' }); N[e[1]].nb.push({ i: e[0], x: e[2] || '' }); return e; }); TR = d.t;
       for (var i = 0; i < 16; i++) pulses.push({ e: Math.floor(Math.random() * E.length), f: Math.random() });
