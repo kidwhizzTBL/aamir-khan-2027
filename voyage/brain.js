@@ -5,7 +5,7 @@
   var $ = function (i) { return document.getElementById(i); }, cv = $('net'), x = cv.getContext('2d'), panel = $('note'), find = $('bq'), res = $('bres'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var COL = { area: '#fdf6ec', tech: '#d98a24', work: '#1f9e92', project: '#1f9e92', course: '#7c7cf0', article: '#7c7cf0' }, INK = { area: '#fdf6ec', tech: '#ffc777', work: '#7fe0d5', project: '#7fe0d5', course: '#c3c5ff', article: '#c3c5ff' };
   var KIND = { area: 'Area', tech: 'Technology or skill', work: 'Where I worked', project: 'Project', course: 'Course or certification', article: 'Article' }, RAD = { area: 9, work: 7.5, project: 5, tech: 5.5, course: 3, article: 3 };
-  var N = [], E = [], TR = [], by = {}, W = 0, H = 0, D = 1, mode = 'home', cur = -1, path = [], pnote = [], from = -1, hist = [], hide = {}, hov = -1, ready = false, onScreen = false;
+  var N = [], E = [], TR = [], by = {}, W = 0, H = 0, D = 1, mode = 'home', cur = -1, path = [], pnote = [], from = -1, hist = [], hide = {}, lit = {}, hov = -1, ready = false, onScreen = false;
   var yaw = .4, pit = .12, gy = .4, gp = .12, zoom = 1, gz = 1, vel = 0, t = 0, drag = null, cx = 0, cy = 0, pulses = [];
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -14,7 +14,7 @@
   /* ---------- data ---------- */
   function load() {
     if (load.go) return load.go;
-    return load.go = fetch('brain.json?v=5').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    return load.go = fetch('brain.json?v=6').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       N = d.n.map(function (a, i) { by[a[0]] = i; return { id: a[0], type: a[1], name: a[2], sub: a[3], text: a[4], url: a[5], P: a[6], p: a[6].slice(), g: a[6], a: 0, ga: 1, nb: [], sx: 0, sy: 0, s: 1, z: 0 }; });
       E = d.e.map(function (e) { N[e[0]].nb.push({ i: e[1], x: e[2] || '' }); N[e[1]].nb.push({ i: e[0], x: e[2] || '' }); return e; }); TR = d.t;
       for (var i = 0; i < 16; i++) pulses.push({ e: Math.floor(Math.random() * E.length), f: Math.random() });
@@ -31,6 +31,7 @@
       var c = N[cur], L = c.nb.map(function (b) { return b.i; }).filter(function (i) { return shown(N[i]); }).sort(function (a, b) { return N[a].type < N[b].type ? -1 : N[a].type > N[b].type ? 1 : a - b; }), R = L.length > 34 ? 235 : L.length > 16 ? 205 : 170;
       N.forEach(function (n) { var m = Math.hypot(n.P[0], n.P[1], n.P[2]) + 1, f = (m + 330) / m; n.g = [n.P[0] * f, n.P[1] * f, n.P[2] * f]; n.ga = .1; }); c.g = [0, 0, 0]; c.ga = 1;
       L.forEach(function (i, j) { var y = 1 - (j + .5) / L.length * 2, r = Math.sqrt(1 - y * y), a = j * 2.39996; N[i].g = [Math.cos(a) * r * R * 1.12, y * R * .86, Math.sin(a) * r * R]; N[i].ga = 1; });
+    } else if (mode === 'set') { N.forEach(function (n, i) { n.ga = lit[i] ? 1 : .09; });
     } else if (mode === 'path') {
       N.forEach(function (n) { var m = Math.hypot(n.P[0], n.P[1], n.P[2]) + 1, f = (m + 330) / m; n.g = [n.P[0] * f, n.P[1] * f, n.P[2] * f + 160]; n.ga = .07; });
       var tall = W < 760, q = path.length - 1; path.forEach(function (i, j) { var f = q ? j / q - .5 : 0; N[i].g = tall ? [(j % 2 ? 62 : -62), -f * 400, 0] : [f * 560, (j % 2 ? -62 : 62), 0]; N[i].ga = 1; });
@@ -54,7 +55,7 @@
     panel.appendChild(el('h4', '', 'Open an area')); u = el('ul', 'lks two'); N.forEach(function (n, i) { if (n.type === 'area') u.appendChild(item(i)); }); panel.appendChild(u);
     var s = el('button', 'btn', 'Surprise me'); s.type = 'button'; s.onclick = function () { var L = N.map(function (n, i) { return i; }).filter(function (i) { return N[i].type === 'tech' || N[i].type === 'project'; }); open(L[Math.floor(Math.random() * L.length)], true); }; panel.appendChild(s);
   }
-  function snap() { return { m: mode, c: cur, p: path, q: pnote, tt: snap.t }; }
+  function snap() { return { l: lit, m: mode, c: cur, p: path, q: pnote, tt: snap.t }; }
   function open(i, keep) {
     if (from > -1 && from !== i) { var a = from; from = -1; return trace(a, i); }
     if (mode === 'note' && cur === i) return; hist.push(snap()); draw1(i); if (keep) focus(); else panel.scrollTop = 0;
@@ -66,7 +67,7 @@
     var g = function (ty) { return n.nb.filter(function (b) { return N[b.i].type === ty; }); }, w = n.type === 'work' || n.type === 'project';
     group(w ? (n.type === 'work' ? 'What I did there' : 'Built on') : 'Where I used it', w ? g('tech') : g('work')); group(n.type === 'project' ? 'Where' : 'Projects', n.type === 'project' ? g('work') : g('project')); if (!w) group(n.type === 'area' ? 'Technologies and skills' : 'Connected to', g('tech')); group('Courses and certifications', g('course')); group('Articles I’ve written', g('article')); group('Part of', g('area'));
   }
-  function back() { var h = hist.pop(); if (!h) return; if (h.m === 'note') draw1(h.c); else if (h.m === 'path') showPath(h.p, h.q, h.tt); else home(); focus(); }
+  function back() { var h = hist.pop(); if (!h) return; if (h.m === 'note') draw1(h.c); else if (h.m === 'path') showPath(h.p, h.q, h.tt); else if (h.m === 'set') showSet(h.l, h.tt); else home(); focus(); }
 
   /* ---------- trails and shortest paths ---------- */
   function link(a, b) { var q = N[a].nb.filter(function (o) { return o.i === b; })[0]; return q ? q.x : ''; }
@@ -84,6 +85,9 @@
     mode = 'path'; path = L; cur = -1; from = -1; snap.t = tt; gz = 1; face0(); arrange(); hash(''); panel.textContent = ''; bar(); head('Trail', '', tt[0], '', tt[1]);
     var o = el('ol', 'steps'); L.forEach(function (i, j) { var x1 = j ? link(L[j - 1], i) : '', li = item(i, x1 || N[i].text || N[i].sub); o.appendChild(li); }); panel.appendChild(o);
   }
+
+  function showSet(o, tt) { mode = 'set'; lit = o; cur = -1; path = []; from = -1; snap.t = tt; gz = 1; arrange(); hash(''); panel.textContent = ''; bar(); var L = Object.keys(o).map(Number); head('Your topics', '', L.length + ' notes match your need', tt, 'The bright notes are the proof. Open one to see more.'); ['project', 'work', 'tech', 'area'].forEach(function (ty) { group({ project: 'Projects', work: 'Where I worked', tech: 'Technologies and skills', area: 'Areas' }[ty], L.filter(function (i) { return N[i].type === ty; }).map(function (i) { return { i: i, x: ty === 'project' ? N[i].text : '' }; })); }); }
+  function light(ids, tt) { load().then(function () { var o = {}; ids.forEach(function (k) { if (by[k] !== undefined) o[by[k]] = 1; }); hist.push(snap()); showSet(o, tt); box.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); focus(); }); }
 
   /* ---------- search, filters, controls ---------- */
   function search() {
@@ -119,7 +123,7 @@
     N.forEach(function (n) { for (var j = 0; j < 3; j++) n.p[j] += (n.g[j] - n.p[j]) * k; n.a += ((shown(n) || mode === 'path' ? n.ga : 0) - n.a) * k; var X = n.p[0] * c1 + n.p[2] * s1, Z = -n.p[0] * s1 + n.p[2] * c1, Y = n.p[1] * c2 - Z * s2; Z = n.p[1] * s2 + Z * c2; var s = F / Math.max(120, F + Z); n.s = s * Math.sqrt(B) * 1.05; n.sx = cx + X * s * B; n.sy = cy - Y * s * B; n.z = Z; n.lb = null; });
     x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, H); x.lineWidth = 1;
     /* links: far and near batches keep this cheap */
-    [0, 1].forEach(function (w) { x.beginPath(); E.forEach(function (e) { var a = N[e[0]], b = N[e[1]]; if (Math.min(a.a, b.a) < .3 || (a.z + b.z < 0 ? 1 : 0) !== w) return; line(a, b); }); x.strokeStyle = '#8f98dc'; x.globalAlpha = mode === 'home' ? (w ? .24 : .11) : mode === 'note' ? .1 : .05; x.stroke(); });
+    [0, 1].forEach(function (w) { x.beginPath(); E.forEach(function (e) { var a = N[e[0]], b = N[e[1]]; if (Math.min(a.a, b.a) < .3 || (a.z + b.z < 0 ? 1 : 0) !== w) return; line(a, b); }); x.strokeStyle = '#8f98dc'; x.globalAlpha = mode === 'set' ? .4 : mode === 'home' ? (w ? .24 : .11) : mode === 'note' ? .1 : .05; x.stroke(); });
     var hot = hov > -1 ? hov : mode === 'note' ? cur : -1; if (hot > -1) { x.lineWidth = 1.4; N[hot].nb.forEach(function (b) { var n = N[b.i]; if (n.a < .3 && mode !== 'home') return; if (!shown(n)) return; x.beginPath(); line(N[hot], n); x.strokeStyle = COL[n.type]; x.globalAlpha = .6; x.stroke(); }); }
     if (mode === 'path') { x.lineWidth = 3; x.globalAlpha = .9; x.strokeStyle = '#ffb454'; x.beginPath(); path.forEach(function (i, j) { if (j) line(N[path[j - 1]], N[i]); }); x.stroke(); }
     if (!calm) pulses.forEach(function (p, j) { p.f += dt * .32; var a, b; if (mode === 'path') { var q = path.length - 1; if (j || !q) return; var u = (t * .3) % 1 * q, m = Math.min(q - 1, Math.floor(u)); a = N[path[m]]; b = N[path[m + 1]]; p.f = u - m; } else { if (p.f > 1) { p.f = 0; p.e = mode === 'note' && N[cur].nb.length ? -1 - Math.floor(Math.random() * N[cur].nb.length) : Math.floor(Math.random() * E.length); } if (p.e < 0) { if (mode !== 'note') return; var o = N[cur].nb[-1 - p.e]; if (!o) return; a = N[o.i]; b = N[cur]; } else { a = N[E[p.e][0]]; b = N[E[p.e][1]]; } } if (Math.min(a.a, b.a) < .3) return; var X = a.sx + (b.sx - a.sx) * p.f, Y = a.sy + (b.sy - a.sy) * p.f; x.fillStyle = '#ffdca3'; x.globalAlpha = Math.sin(clamp(p.f, 0, 1) * 3.14) * .9; x.beginPath(); x.arc(X, Y, 2.4, 0, 6.3); x.fill(); x.globalAlpha *= .22; x.beginPath(); x.arc(X, Y, 7, 0, 6.3); x.fill(); });
@@ -142,5 +146,5 @@
   new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; if (onScreen) { load(); if (!id) { last = performance.now(); id = requestAnimationFrame(tick); } } }).observe(box);
   new IntersectionObserver(function (e, o) { if (e[e.length - 1].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '1800px' }).observe(box);
   fromHash();
-  window.__brain = { open: function (k) { open(by[k], true); }, trace: function (a, b) { trace(by[a], by[b]); }, trail: trail, home: home, back: back, at: function (k) { var n = N[by[k]]; return [n.sx, n.sy]; }, hov: function (k) { hov = k ? by[k] : -1; }, st: function () { return { mode: mode, cur: cur > -1 ? N[cur].id : '', path: path.map(function (i) { return N[i].id; }), n: N.length }; }, load: load };
+  window.__brain = { light: light, open: function (k) { open(by[k], true); }, trace: function (a, b) { trace(by[a], by[b]); }, trail: trail, home: home, back: back, at: function (k) { var n = N[by[k]]; return [n.sx, n.sy]; }, hov: function (k) { hov = k ? by[k] : -1; }, st: function () { return { mode: mode, cur: cur > -1 ? N[cur].id : '', path: path.map(function (i) { return N[i].id; }), n: N.length }; }, load: load };
 })();
