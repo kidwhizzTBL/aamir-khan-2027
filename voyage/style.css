@@ -41,10 +41,21 @@ button,input{font:inherit;color:inherit}
 .stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:84px var(--pad) 96px;pointer-events:none}
 .card{width:min(33vw,500px);pointer-events:auto;will-change:opacity}
 .hero .card{width:min(47vw,700px)}
-h1{font-size:clamp(44px,6.1vw,98px);line-height:.98;letter-spacing:-.04em}
+h1{font-size:clamp(40px,4.5vw,76px);line-height:1;letter-spacing:-.04em}
+.who{display:flex;align-items:flex-end;gap:22px;margin-bottom:26px}
+.who img{width:132px;height:148px;object-fit:cover;object-position:50% 0;border-radius:14px;background:linear-gradient(#ffd9ac,#f59a6b)}
+.who p{display:flex;flex-direction:column;padding-bottom:6px;line-height:1.3;font-size:18px;color:#eef3f4}
+.who b{font-size:clamp(24px,2vw,32px);font-weight:700;font-stretch:115%;letter-spacing:-.025em;color:var(--cream)}
+.reach{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:18px;font-weight:620;font-size:18px}
+.reach a{display:block;padding:8px 0}
+.marks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.marks img{height:46px;width:auto;padding:6px 10px;background:#fff;border-radius:8px}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:clamp(36px,4vw,60px) 0 8px}
+.logos li{display:grid;place-items:center;height:clamp(104px,10vw,148px);padding:16px;background:#fff;border-radius:14px}
+.logos img{max-width:min(100%,200px);max-height:82px;width:auto;height:auto}
 h1 span{display:block;color:var(--amber)}
-.lede{font-size:clamp(17px,1.35vw,21px);line-height:1.55;max-width:27em;margin-top:26px;color:#eef3f4}
-.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:32px}
+.lede{font-size:clamp(17px,1.35vw,21px);line-height:1.55;max-width:29em;margin-top:20px;color:#eef3f4}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;margin-top:22px}
 .txt{font-weight:600;padding:12px 0}
 .year{font-stretch:125%;font-weight:750;font-size:clamp(54px,6.6vw,108px);letter-spacing:-.05em;line-height:.9;color:var(--amber);font-variant-numeric:tabular-nums}
 .card h2{font-size:clamp(28px,2.9vw,46px);margin-top:16px}
@@ -160,8 +171,10 @@ caption{text-align:left;font-weight:680;font-size:19px;line-height:1.3;padding-b
   .stick{align-items:flex-end;padding:80px var(--pad) 92px}
   .card,.hero .card{width:100%;max-width:640px}
   .leg{height:180vh}
-  h1{font-size:clamp(40px,11.6vw,76px)}
-  .lede{margin-top:16px}.act{margin-top:20px;gap:6px 24px}
+  h1{font-size:clamp(28px,8.7vw,64px)}
+  .who{gap:14px;margin-bottom:14px}.who img{width:76px;height:86px;border-radius:11px}.who p{font-size:16px;padding-bottom:2px}.who b{font-size:22px}
+  .lede{margin-top:12px;font-size:16px;line-height:1.45}.reach{margin-top:8px;gap:0 20px;font-size:16px}.reach a{padding:7px 0}.act{margin-top:10px;gap:4px 22px}
+  .marks{margin-top:10px}.marks img{height:36px;padding:4px 8px}
   .year{font-size:58px}.card h2{font-size:29px;margin-top:10px}.org{margin-top:10px;font-size:16px;line-height:1.45}.body{font-size:17px;line-height:1.5;margin-top:10px}.facts{margin-top:14px;gap:28px}
   .rail a span{opacity:0;transition:opacity .3s}.rail a[aria-current] span{opacity:1}.rail a{min-width:0;width:26px}.rail a span{display:block;width:60px;margin-left:-17px}
   .rail li:first-child span{margin-left:0;text-align:left}.rail li:last-child span{margin-left:-34px;text-align:right}
@@ -170,13 +183,14 @@ caption{text-align:left;font-weight:680;font-size:19px;line-height:1.3;padding-b
 @media (max-width:640px){
   .top::before{background:linear-gradient(#0a1b30e6,#0a1b3099 55%,#0a1b3000)}
   .top nav{gap:18px}.top nav a:nth-child(1){display:none}
+  .logos{grid-template-columns:repeat(2,1fr);gap:10px}
   .build,.nums{grid-template-columns:minmax(0,1fr)}.nums{gap:30px}
   .readout{grid-template-columns:minmax(0,1fr)}.gauge{margin:auto}.scores{grid-template-columns:repeat(3,auto);gap:10px}.scores div{padding-left:9px}.scores dd{font-size:26px}.scores dt{font-size:15px}
   .list{columns:1}.job>div{padding-right:0}
   .dawn>.wrap:first-child{grid-template-columns:1fr}.dawn>.wrap>div{padding-bottom:0}.dawn img{width:240px;margin:auto}
   .dawn .btn{padding:0 20px;font-size:18px}
 }
-@media (max-height:620px) and (min-width:851px){.year{font-size:52px}.card h2{font-size:27px;margin-top:8px}.org,.body{margin-top:8px}.body{font-size:16px}h1{font-size:52px}.lede{font-size:16px;margin-top:14px}.act{margin-top:16px}.facts{margin-top:10px}}
+@media (max-height:620px) and (min-width:851px){.year{font-size:52px}.card h2{font-size:27px;margin-top:8px}.org,.body{margin-top:8px}.body{font-size:16px}h1{font-size:44px}.who{margin-bottom:12px}.who img{width:76px;height:86px}.marks{margin-top:8px}.marks img{height:34px;padding:4px 8px}.lede{font-size:16px;margin-top:10px}.reach{margin-top:6px}.act{margin-top:8px}.facts{margin-top:10px}}
 .no3d .leg{height:auto}.no3d .stick{position:static;height:auto;min-height:80vh}.no3d .stage,.no3d .rail{display:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation:none!important}}
 @media print{.sea,.rail,.top{display:none}}
