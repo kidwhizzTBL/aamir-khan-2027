@@ -58,7 +58,7 @@
     document.querySelectorAll('.rail a, a[href="#defence"], a[href="#start"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(+(a.dataset.go || (a.hash === '#start' ? 0 : 1))); history.replaceState(null, '', a.hash); }); });
     if (matchMedia('(hover:hover)').matches && !calm) addEventListener('pointermove', function (e) { world.mouse.x = e.clientX / innerWidth * 2 - 1; world.mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
     var w0 = innerWidth, h0 = innerHeight;
-    addEventListener('resize', function () { if (innerWidth === w0 && Math.abs(innerHeight - h0) < 120 && matchMedia('(hover:none)').matches) return; w0 = innerWidth; h0 = innerHeight; measure(); });
+    addEventListener('resize', function () { if (innerWidth === w0 && Math.abs(innerHeight - h0) < 120 && matchMedia('(hover:none)').matches) return; w0 = innerWidth; h0 = innerHeight; boat.style.transform = 'none'; boat.style.opacity = 0; measure(); });
     addEventListener('load', measure); if (document.fonts) document.fonts.ready.then(measure);
     canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); root.classList.add('no3d'); });
     measure(); u = where(); window.__voyage = { world: world, go: go, u: function () { return u; }, snap: function () { jump = true; } };
