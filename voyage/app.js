@@ -81,12 +81,4 @@
   }
   sim();
 
-  /* ---- articles ---- */
-  var list = $('arts'), items = [].slice.call(list.children), all = $('all'), q = $('q'), open = false;
-  function filter() {
-    var s = q.value.trim().toLowerCase(), hits = 0; list.classList.toggle('all', open || !!s);
-    items.forEach(function (li) { var m = !s || li.textContent.toLowerCase().indexOf(s) > -1; li.hidden = !m; if (m) hits++; });
-    $('none').hidden = hits > 0; all.hidden = open || !!s;
-  }
-  q.addEventListener('input', filter); all.onclick = function () { open = true; filter(); var n = items[10].querySelector('a'); n.focus({ preventScroll: true }); };
 })();
