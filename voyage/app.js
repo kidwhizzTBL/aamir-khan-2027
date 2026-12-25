@@ -55,7 +55,7 @@
       if (!calm && raw < 200 && clock > 2) { slow = raw > 30 ? slow + 1 : Math.max(0, slow - .5); if (slow > 45) { slow = -60; world.lower(); } }
     };
     var go = function (i) { scrollTo({ top: centres[i] - vh / 2, behavior: calm ? 'auto' : 'smooth' }); };
-    document.querySelectorAll('.rail a, a[href="#y1992"], a[href="#start"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(+(a.dataset.go || (a.hash === '#start' ? 0 : 1))); history.replaceState(null, '', a.hash); }); });
+    document.querySelectorAll('.rail a, a[href="#defence"], a[href="#start"]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); go(+(a.dataset.go || (a.hash === '#start' ? 0 : 1))); history.replaceState(null, '', a.hash); }); });
     if (matchMedia('(hover:hover)').matches && !calm) addEventListener('pointermove', function (e) { world.mouse.x = e.clientX / innerWidth * 2 - 1; world.mouse.y = e.clientY / innerHeight * 2 - 1; }, { passive: true });
     var w0 = innerWidth, h0 = innerHeight;
     addEventListener('resize', function () { if (innerWidth === w0 && Math.abs(innerHeight - h0) < 120 && matchMedia('(hover:none)').matches) return; w0 = innerWidth; h0 = innerHeight; measure(); });

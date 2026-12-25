@@ -236,7 +236,7 @@
       var fly = plane(0xffffff, 0xe07a4c); g.add(fly); var N = 60, tr = points(new Array(N * 3).fill(0), 1.5, 0xffffff, .5); g.add(tr);
       function path(a, v) { return v.set(Math.cos(a) * 22, 12.5 + Math.sin(a * 2 + .6) * 2.2, Math.sin(a) * 13 - 6); } var v1 = new T.Vector3(), v2 = new T.Vector3();
       ticks[2] = function (t) { var a = t * .2 + .8; path(a, fly.position); path(a + .02, v1); v2.copy(v1).sub(fly.position); fly.rotation.set(0, Math.atan2(-v2.z, v2.x), 0); fly.rotateX(.3); var p = tr.geometry.attributes.position; for (var n = 0; n < N; n++) { path(a - .16 - n * .012, v1); p.setXYZ(n, v1.x, v1.y, v1.z); } p.needsUpdate = true; };
-      label(3, 'Airport systems', 9, 14.6, -6.6); label(3, 'Flight and navigation systems', fly.position, 0, 0, true); label(3, 'Y2K readiness and disaster recovery', -4, 6, -7, true);
+      label(3, 'Airport systems', 9, 14.6, -6.6); label(3, 'Flight and navigation systems', fly.position, 0, 0, true); label(3, 'High availability and disaster recovery', -4, 6, -7, true);
     })();
 
     /* 4. One bank architecture, six places, 2001 */
