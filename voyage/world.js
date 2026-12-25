@@ -68,12 +68,12 @@
 
   /* Time of day, dawn to night. Sky and fog colours are used exactly as written. */
   var MOODS = [
-    { top: 0x1c5069, mid: 0x86a99f, hor: 0xffc48f, sea: 0x1f7482, sun: 0xffd3a1, si: 3.1, hs: 0xbfe0e6, hg: 0x4a6a70, hi: 1.25, g: 0xffb070, sd: [.34, .13, -1], ld: [.75, .62, .6], st: 0 },
-    { top: 0x226483, mid: 0x7fb4b8, hor: 0xffd6a6, sea: 0x1f7f8c, sun: 0xffdcb0, si: 3.2, hs: 0xcfe9ee, hg: 0x4a6a70, hi: 1.3, g: 0xffc080, sd: [.5, .2, -1], ld: [.8, .7, .5], st: 0 },
-    { top: 0x2676a0, mid: 0x7cc0cf, hor: 0xffe6c0, sea: 0x1d8a98, sun: 0xffe7c6, si: 3.2, hs: 0xd8f0f6, hg: 0x5a7468, hi: 1.35, g: 0xffd9a0, sd: [.55, .4, -1], ld: [-.5, .9, .7], st: 0 },
-    { top: 0x1f79b4, mid: 0x74c1df, hor: 0xe6f3ea, sea: 0x1a8fae, sun: 0xfff0d8, si: 3.3, hs: 0xdcf2fb, hg: 0x5f7f68, hi: 1.35, g: 0xfff0c8, sd: [.3, .6, -1], ld: [.6, 1, .6], st: 0 },
-    { top: 0x1c74a6, mid: 0x6fc4c6, hor: 0xffe0a4, sea: 0x14a0a2, sun: 0xffe6b8, si: 3.3, hs: 0xd6f3ee, hg: 0x5f7f58, hi: 1.3, g: 0xffd58a, sd: [.45, .3, -1], ld: [.7, .85, .6], st: 0 },
-    { top: 0x3f5c97, mid: 0xb79a9c, hor: 0xffb768, sea: 0x2f7691, sun: 0xffc27a, si: 3.3, hs: 0xd7d2e6, hg: 0x5f5a5a, hi: 1.15, g: 0xffa04c, sd: [.36, .16, -1], ld: [.85, .5, .65], st: 0 },
+    { top: 0x1b3f74, mid: 0x8b9cc0, hor: 0xffc48f, sea: 0x22619a, sun: 0xffd3a1, si: 3.1, hs: 0xbfe0e6, hg: 0x4a6a70, hi: 1.25, g: 0xffb070, sd: [.34, .13, -1], ld: [.75, .62, .6], st: 0 },
+    { top: 0x21508c, mid: 0x84a9d2, hor: 0xffd6a6, sea: 0x246fae, sun: 0xffdcb0, si: 3.2, hs: 0xcfe9ee, hg: 0x4a6a70, hi: 1.3, g: 0xffc080, sd: [.5, .2, -1], ld: [.8, .7, .5], st: 0 },
+    { top: 0x2463a8, mid: 0x82b6e2, hor: 0xffe6c0, sea: 0x267cbc, sun: 0xffe7c6, si: 3.2, hs: 0xd8f0f6, hg: 0x5a7468, hi: 1.35, g: 0xffd9a0, sd: [.55, .4, -1], ld: [-.5, .9, .7], st: 0 },
+    { top: 0x1f79b4, mid: 0x7cbcec, hor: 0xecf1f6, sea: 0x2870c0, sun: 0xfff0d8, si: 3.3, hs: 0xdcf2fb, hg: 0x5f7f68, hi: 1.35, g: 0xfff0c8, sd: [.3, .6, -1], ld: [.6, 1, .6], st: 0 },
+    { top: 0x2166ae, mid: 0x7fb8e0, hor: 0xffe0a4, sea: 0x2c66bc, sun: 0xffe6b8, si: 3.3, hs: 0xd6f3ee, hg: 0x5f7f58, hi: 1.3, g: 0xffd58a, sd: [.45, .3, -1], ld: [.7, .85, .6], st: 0 },
+    { top: 0x3f5c97, mid: 0xb79a9c, hor: 0xffb768, sea: 0x31689c, sun: 0xffc27a, si: 3.3, hs: 0xd7d2e6, hg: 0x5f5a5a, hi: 1.15, g: 0xffa04c, sd: [.36, .16, -1], ld: [.85, .5, .65], st: 0 },
     { top: 0x4d3b80, mid: 0xc06d80, hor: 0xff9256, sea: 0x3d5585, sun: 0xffa566, si: 3.1, hs: 0xd9b6dc, hg: 0x54476a, hi: 1.1, g: 0xff7a3c, sd: [.3, .085, -1], ld: [.8, .48, .7], st: .1 },
     { top: 0x2f2566, mid: 0x9a4a86, hor: 0xf8716b, sea: 0x37427a, sun: 0xff9a7c, si: 2.8, hs: 0xc3a2e0, hg: 0x4a3f70, hi: 1.15, g: 0xff5a55, sd: [.4, .04, -1], ld: [.55, .7, .8], st: .35 },
     { top: 0x0e1440, mid: 0x46357f, hor: 0xc2689a, sea: 0x1f2f66, sun: 0xffb391, si: 1.5, hs: 0x9c97e6, hg: 0x3a3568, hi: 1.25, g: 0xff7a80, sd: [.4, -.02, -1], ld: [.6, .6, .8], st: .8 },

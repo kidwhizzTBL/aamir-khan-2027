@@ -1,7 +1,7 @@
-/* Particle pictures for the 60 second brief and the three decisions. One small engine, no library. */
+/* Particle pictures for the four lines and the three decisions. One small engine, no library. */
 (function () {
   'use strict';
-  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 300, C = ['#ffb454', '#fdf6ec', '#5fd0c5', '#9da2ff'];
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, N = 300, C = ['#ffb454', '#fdf6ec', '#6fb7ff', '#9da2ff'];
   function rnd(s) { return function () { s = s * 16807 % 2147483647; return s / 2147483647; }; }
   function ball(i, n, r, x, y, z) { var v = 1 - (i + .5) / n * 2, q = Math.sqrt(1 - v * v), a = i * 2.39996; return [x + Math.cos(a) * q * r, (y || 0) + v * r, (z || 0) + Math.sin(a) * q * r]; }
   function put(p, c, s) { p.push(c, s || 2.6); return p; }
@@ -42,18 +42,14 @@
   function el(t, c, s) { var e = document.createElement(t); if (c) e.className = c; if (s !== undefined) e.textContent = s; return e; }
   var DATA = JSON.parse($('storydata').textContent);
 
-  /* ---------- the 60 second brief ---------- */
+  /* ---------- what I bring: the picture follows the line you point at, or the scroll ---------- */
   (function () {
-    var sec = $('brief'), film = $('film'), cloud = Cloud($('bcv')), B = DATA.brief, at = 0, gone = 0, play = false, last = 0, seen = true, dots = $('bdots'), img = $('bface'), btn = $('bplay'), total = B.reduce(function (a, b) { return a + b[3]; }, 0);
-    B.forEach(function (b, i) { var d = el('button'); d.type = 'button'; d.style.flexGrow = b[3]; d.setAttribute('aria-label', 'Part ' + (i + 1) + ' of ' + B.length + ': ' + b[0]); d.appendChild(el('i')); d.onclick = function () { go(i); }; dots.appendChild(d); });
-    function go(i) { at = i; gone = 0; var b = B[i]; $('bbig').textContent = b[0]; $('bsmall').textContent = b[1]; film.classList.remove('in'); void film.offsetWidth; film.classList.add('in'); film.classList.toggle('face', b[2] === 'face'); cloud.show(b[2]); $('bgo').hidden = i !== B.length - 1; bar(); }
-    function bar() { [].forEach.call(dots.children, function (d, i) { d.firstChild.style.transform = 'scaleX(' + (i < at ? 1 : i > at ? 0 : Math.min(1, gone / B[at][3])) + ')'; i === at ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'); }); }
-    function run(n) { if (!play) return; var dt = Math.min((n - last) / 1000, .25); last = n; if (seen) { gone += dt; if (gone >= B[at][3]) { if (at < B.length - 1) go(at + 1); else { gone = B[at][3]; set(false); } } bar(); } requestAnimationFrame(run); }
-    function set(p) { play = p; var end = at === B.length - 1 && gone >= B[at][3]; btn.textContent = p ? 'Pause' : end ? 'Play again' : at || gone ? 'Continue' : 'Play, ' + total + ' seconds'; if (p) { if (end) go(0); last = performance.now(); requestAnimationFrame(run); } }
-    btn.onclick = function () { set(!play); }; $('bnext').onclick = function () { if (at < B.length - 1) go(at + 1); }; $('bprev').onclick = function () { go(Math.max(0, at - 1)); };
-    new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; }, { threshold: .15 }).observe(film);
-    document.querySelectorAll('a[href="#brief"]').forEach(function (a) { a.addEventListener('click', function () { go(0); set(true); }); });
-    sec.classList.add('live'); go(0); set(false); window.__brief = { go: go, at: function () { return at; }, playing: function () { return play; } };
+    var sec = $('brief'), cloud = Cloud($('bcv')), L = [].slice.call(sec.querySelectorAll('.lines li')), at = -1, held = false, wait = false;
+    function pick(i) { if (i === at) return; at = i; L.forEach(function (l, n) { l.classList.toggle('on', n === i); }); cloud.show(L[i].dataset.k); }
+    function follow() { wait = false; if (held) return; var y = innerHeight * (innerWidth > 900 ? .5 : .66), b = 0, d = 1e9; L.forEach(function (l, i) { var r = l.getBoundingClientRect(), g = Math.abs((r.top + r.bottom) / 2 - y); if (g < d) { d = g; b = i; } }); pick(b); }
+    L.forEach(function (l, i) { l.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { held = true; pick(i); } }); l.addEventListener('pointerleave', function () { held = false; }); l.addEventListener('focusin', function () { pick(i); }); l.addEventListener('click', function () { pick(i); }); });
+    addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(follow); } }, { passive: true });
+    sec.classList.add('live'); follow(); window.__bring = { at: function () { return at; } };
   })();
 
   /* ---------- three decisions ---------- */
@@ -74,7 +70,7 @@
       head.tabIndex = -1; if (focus) { var f = !asked && step < Q.length * 2 ? b : head; f.focus({ preventScroll: true }); if (innerWidth <= 900) { var r = panel.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .6) box.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); } }
     }
     function open(i, f) { k = i; step = 0; made = []; show(f); }
-    tabs.forEach(function (t, i) { t.onclick = function () { open(i); }; }); sec.classList.add('live'); open(0); window.__cases = { st: function () { return [k, step, made.join()]; } };
+    tabs.forEach(function (t, i) { t.onclick = function () { open(i); }; }); document.querySelectorAll('a[data-case]').forEach(function (a) { a.addEventListener('click', function () { open(+a.dataset.case); }); }); sec.classList.add('live'); open(0); window.__cases = { st: function () { return [k, step, made.join()]; } };
   })();
 
   /* ---------- quotes ---------- */
@@ -87,14 +83,12 @@
 
   /* ---------- write to me ---------- */
   (function () {
-    var f = $('talk'), msg = $('tmsg'), own = false, need = '';
+    var f = $('talk'), msg = $('tmsg'), own = false;
     function val(n) { var c = f.querySelector('input[name=' + n + ']:checked'); return c ? c.value : ''; }
-    function fill() { if (own) return; msg.value = 'Hello Aamir,\n\nI want to speak to you about ' + val('why') + '.\n' + (need ? need + '\n' : '') + '\nBest time: ' + val('when') + '.\nBest method: ' + val('how') + '.\n\nRegards,\n'; link(); }
+    function fill() { if (own) return; msg.value = 'Hello Aamir,\n\nI want to speak to you about ' + val('why') + '.\n' + '\nBest time: ' + val('when') + '.\nBest method: ' + val('how') + '.\n\nRegards,\n'; link(); }
     function link() { $('tsend').href = 'mailto:aamir@aamir.uk.com?subject=' + encodeURIComponent('Message from your website') + '&body=' + encodeURIComponent(msg.value); }
     f.addEventListener('change', function (e) { if (e.target !== msg) fill(); }); msg.addEventListener('input', function () { own = true; link(); }); f.addEventListener('submit', function (e) { e.preventDefault(); });
     $('tcopy').onclick = function () { copy(msg.value, $('tcopy'), 'Copy the message'); }; fill(); f.hidden = false;
-    window.__talk = function (t) { need = t; own = false; fill(); };
   })();
   function copy(t, b, label) { var ok = function (s) { b.textContent = s; setTimeout(function () { b.textContent = label; }, 2200); }; navigator.clipboard ? navigator.clipboard.writeText(t).then(function () { ok('Copied'); }, function () { ok('Copy failed. Select the text.'); }) : ok('Copy failed. Select the text.'); }
-  window.__copy = copy;
 })();
