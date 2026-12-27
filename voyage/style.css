@@ -80,6 +80,10 @@ h1 span{display:block;color:var(--amber)}
 .boat{position:absolute;left:0;top:8px;width:34px;height:15px;margin-left:-17px;background:var(--amber);clip-path:polygon(0 58%,26% 58%,26% 24%,44% 24%,44% 0,54% 0,54% 30%,68% 30%,68% 58%,100% 58%,84% 100%,12% 100%);will-change:transform}
 
 .night{background:var(--night);padding:clamp(90px,12vw,180px) 0 0}
+.deep{margin-top:22px}
+#estate{padding-top:clamp(70px,8vw,120px)}.estate{position:relative;display:block;text-decoration:none;overflow:hidden}.estate img{display:block;width:100%;height:clamp(460px,74vh,760px);object-fit:cover;object-position:60% 55%;transition:transform 1.2s var(--ease);-webkit-mask:linear-gradient(#0000,#000 16% 84%,#0000);mask:linear-gradient(#0000,#000 16% 84%,#0000)}.estate:hover img{transform:scale(1.03)}.estate::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1033f2 0,#0b1033cc 28%,#0b103300 56%)}
+.etext{position:absolute;z-index:1;left:var(--pad);top:50%;transform:translateY(-50%);width:min(36vw,500px);display:flex;flex-direction:column;align-items:flex-start;gap:18px;font-size:19px}.etext b{font-size:clamp(33px,4.3vw,64px);line-height:1.04;font-stretch:118%;font-weight:680;letter-spacing:-.028em;color:var(--amber)}.etext i{font-style:normal}.etext b i{display:block}
+@media (max-width:850px){.estate img{height:auto;aspect-ratio:1.25;object-position:76% 50%}.estate::after{display:none}.etext{position:static;transform:none;width:auto;padding:0 var(--pad);font-size:17px;gap:14px}}
 /* the fleet */
 #companies{position:relative}
 .fhead{position:relative;z-index:2;pointer-events:none}

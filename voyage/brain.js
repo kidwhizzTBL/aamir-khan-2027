@@ -14,7 +14,7 @@
   /* ---------- data ---------- */
   function load() {
     if (load.go) return load.go;
-    return load.go = fetch('brain.json?v=7').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    return load.go = fetch('brain.json?v=8').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       N = d.n.map(function (a, i) { by[a[0]] = i; return { id: a[0], type: a[1], name: a[2], sub: a[3], text: a[4], url: a[5], P: a[6], p: a[6].slice(), g: a[6], a: 0, ga: 1, nb: [], sx: 0, sy: 0, s: 1, z: 0 }; });
       E = d.e.map(function (e) { N[e[0]].nb.push({ i: e[1], x: e[2] || '' }); N[e[1]].nb.push({ i: e[0], x: e[2] || '' }); return e; }); TR = d.t;
       for (var i = 0; i < 16; i++) pulses.push({ e: Math.floor(Math.random() * E.length), f: Math.random() });
@@ -62,7 +62,7 @@
   }
   function draw1(i) {
     mode = 'note'; cur = i; path = []; from = -1; gz = W < 760 ? 1.02 : 1.18; arrange(); var n = N[i]; hash(n.id); panel.textContent = ''; bar(); head(KIND[n.type], n.type, n.name, n.sub, n.text);
-    var act = el('div', 'nact'); if (n.url) { var l = el('a', 'btn', n.type === 'article' ? 'Read the article' : 'See the certificate'); l.href = n.url; l.target = '_blank'; l.rel = 'noopener'; act.appendChild(l); }
+    var act = el('div', 'nact'); if (n.url) { var here = n.type === 'project', l = el('a', 'btn', here ? 'See it in 3D' : n.type === 'article' ? 'Read the article' : 'See the certificate'); l.href = n.url; if (!here) { l.target = '_blank'; l.rel = 'noopener'; } act.appendChild(l); }
     var c = el('button', 'more', 'Connect this to something else'); c.type = 'button'; c.onclick = function () { connect(i); }; act.appendChild(c); panel.appendChild(act);
     var g = function (ty) { return n.nb.filter(function (b) { return N[b.i].type === ty; }); }, w = n.type === 'work' || n.type === 'project';
     group(w ? (n.type === 'work' ? 'What I did there' : 'Built on') : 'Where I used it', w ? g('tech') : g('work')); group(n.type === 'project' ? 'Where' : 'Projects', n.type === 'project' ? g('work') : g('project')); if (!w) group(n.type === 'area' ? 'Technologies and skills' : 'Connected to', g('tech')); group('Courses and certifications', g('course')); group('Articles I’ve written', g('article')); group('Part of', g('area'));
@@ -136,7 +136,7 @@
     x.textAlign = 'center'; x.textBaseline = 'middle';
     for (var q = 0, c = 0; q < L.length && c < cap; q++) {
       var i = L[q][1], n = N[i], top = L[q][0] <= -8, fz = i === cur ? 21 : top ? 17 : n.type === 'area' ? 17 : 15; if (L[q][0] > 8) break; if (n.sx < 0 || n.sx > (W > 1100 ? W - 420 : W) || n.sy < 0 || n.sy > H) continue;
-      x.font = (n.type === 'area' || top ? 680 : 560) + ' ' + fz + 'px Archivo, sans-serif'; var tx = n.name.length > 34 && i !== hov ? n.name.slice(0, 32).trim() + '…' : n.name, key = fz + tx, w = (n.m && n.mk === key ? n.m : (n.mk = key, n.m = x.measureText(tx).width)) / 2 + 5, U = W > 1100 ? W - 424 : W, X = clamp(n.sx, w + 4, U - w - 4), Y = n.sy + RAD[n.type] * n.s * (i === cur || i === hov ? 1.7 : 1.25) + fz * .8 + 2, up = mode === 'path' && W >= 760 && n.g[1] > 0; if (up) Y = 2 * n.sy - Y; var b = [X - w, Y - fz * .7, X + w, Y + fz * .7];
+      x.font = (n.type === 'area' || top ? 680 : 560) + ' ' + fz + 'px Archivo, sans-serif'; var tx = n.name.length > 34 && i !== hov ? n.name.slice(0, 32).trim() + '…' : n.name, key = fz + tx, w = (n.m && n.mk === key ? n.m : (n.mk = key, n.m = x.measureText(tx).width)) / 2 + 5, U = W > 1100 ? W - 424 : W, X = clamp(n.sx, w + 4, U - w - 4), Y = n.sy + RAD[n.type] * n.s * (i === cur || i === hov ? 1.7 : 1.25) + fz * .8 + 2, up = mode === 'path' && W >= 760 && n.g[1] > 0; if (up) Y = 2 * n.sy - Y; if (mode === 'path' && W >= 760 && path.length > 7 && (path.indexOf(i) >> 1) % 2) Y += up ? -28 : 28; var b = [X - w, Y - fz * .7, X + w, Y + fz * .7];
       if (!top && used.some(function (o) { return b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]; })) continue; used.push(b); n.lb = b; c++;
       x.globalAlpha = hov > -1 && mode === 'home' && i !== hov && !linked[i] ? .3 : n.a; x.lineWidth = 5; x.lineJoin = 'round'; x.strokeStyle = '#0b1033'; x.strokeText(tx, X, Y); x.fillStyle = INK[n.type]; x.fillText(tx, X, Y);
     }
