@@ -31,7 +31,7 @@
     var frame = function (now) {
       requestAnimationFrame(frame);
       var dt = Math.min((now - last) / 1000, .06), raw = now - last; last = now;
-      if (document.hidden || scrollY > voyage.offsetTop + voyage.offsetHeight) return;
+      if (document.hidden || scrollY > voyage.offsetTop + voyage.offsetHeight || (shown && scrollY + vh < voyage.offsetTop)) return;
       var target = where();
       if (calm) { target = Math.round(target); if (target === u && !dirty) return; u = target; }
       else { u += (target - u) * (1 - Math.exp(-dt * 3.4)); if (Math.abs(target - u) < .0005) u = target; clock += dt;  if (jump) { u = target; jump = false; } }
