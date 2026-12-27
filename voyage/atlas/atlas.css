@@ -42,3 +42,5 @@
 .rail ol{overflow:visible}.rail a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.rail a{min-width:20px}}
 @media print{.voyage{display:none}}
 @media (max-height:700px) and (min-width:851px){#explore h2{display:none}#explore .pick button{min-height:36px;font-size:14px}.rel{max-height:44px}}
+/* no 3D: a still picture in place of the model */
+.no3d .stage{display:block}.no3d .stick{min-height:70vh}.no3d #change,.no3d #explore,.no3d a[href="#change"],.no3d a[href="#explore"]{display:none}
