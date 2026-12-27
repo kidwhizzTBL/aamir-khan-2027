@@ -132,7 +132,7 @@
         if (S.flip && S.flip[a.id + b.id]) { P.copy(u.a.value); u.a.value.copy(u.b.value); u.b.value.copy(P); P.copy(u.c0.value); u.c0.value.copy(u.c1.value); u.c1.value.copy(P); }
       });
       ring.material.uniforms.t.value = clock; ring.position.y = -3.4; stars.rotation.y = clock * .008;
-      var az = C.az + drag.a + (S.spin ? Math.sin(clock * .11) * S.spin : 0), el = clamp(C.el + drag.e, .06, 1.25), k = portrait ? clamp(.92 / (W / H), 1.2, 2.1) * .8 : Math.max(1, 1.45 / (W / H)), d = C.dist * k * drag.zz;
+      var az = C.az + drag.a + (S.spin ? Math.sin(clock * .11) * S.spin : 0), el = clamp(C.el + drag.e, .06, 1.25), k = portrait ? clamp(.92 / (W / H), 1.2, 2.1) * .8 : Math.max(1, Math.pow(1.6 / (W / H), 1.25)), d = C.dist * k * drag.zz;
       look.set(C.x, C.y, 0); cam.position.set(look.x + Math.sin(az) * Math.cos(el) * d, look.y + Math.sin(el) * d, Math.cos(az) * Math.cos(el) * d); cam.lookAt(look); R.render(scene, cam);
     }
     var ray = new T.Raycaster(), m2 = new T.Vector2();
