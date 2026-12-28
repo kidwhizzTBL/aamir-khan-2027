@@ -160,36 +160,79 @@
     window.__fleet = { story: story, ship: function (id) { id = MAP[id] || id; return IDS.indexOf(id) > -1 ? id : ''; }, has: function (id) { return !!document.getElementById('r-' + id); }, go: function (id) { pick(IDS.indexOf(id)); sec.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }, thread: function (id, jump) { thread(id, true); if (jump) sec.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); },  pick: pick, flip: flip, active: function () { return active; }, set: function (i) { cur = goal = i; show(i); }, info: function () { return R.info.render; } };
   }
 
-  /* ================= the wheel ================= */
+  /* ================= the wheel: turn it, and the ship steers to a port. Ten ports, ten types of work ================= */
   function wheel() {
     var sec = document.getElementById('build'), canvas = document.getElementById('wheel'); if (!sec || !canvas) return;
-    var items = [].slice.call(sec.querySelectorAll('details')), N = items.length, A = Math.PI * 2 / N;
-    var R = make(canvas), scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 60), W = 0, H = 0; lights(scene); cam.position.set(0, 0, 13.4);
-    var rig = new T.Group(), wh = new T.Group(); rig.add(wh); scene.add(rig);
+    var items = [].slice.call(sec.querySelectorAll('details')), N = items.length, A = Math.PI * 2 / N, SHORT = ['Governance', 'Review Board', 'AI strategy', 'AI trust', 'Data', 'Portfolio', 'Resilience', 'Tooling', 'Leadership', 'Delivery'], HUE = ['#ffb454', '#ff94b6', '#5cdcc9', '#b9a4ff', '#6cc4ff', '#ffa57c', '#ff7f6b', '#8fa4ff', '#fff1d8', '#5cf0dc'];
+    var R = make(canvas), W = 0, H = 0; R.autoClear = false;
+    /* the sea that you see from the deck */
+    var world = new T.Scene(), eye = new T.PerspectiveCamera(44, 1, .1, 240); world.add(new T.HemisphereLight(0xffe9d2, 0x4a5a8a, 2.2)); var key = new T.DirectionalLight(0xffd9ad, 2); world.add(key, key.target);
+    var U = { t: { value: 0 }, hor: { value: new T.Color(0xf0936f) }, sun: { value: new T.Vector3(0, .13, -1).normalize() } }, wave = 'float wv(vec2 p,float t){return sin(p.x*.32+t*.9)*.26+sin(p.y*.42-t*.7+p.x*.13)*.24+sin((p.x+p.y)*.85+t*1.3)*.08;}';
+    var sg = new T.PlaneGeometry(200, 200, 100, 100); sg.rotateX(-Math.PI / 2);
+    world.add(new T.Mesh(sg, new T.ShaderMaterial({ uniforms: U, vertexShader: 'uniform float t;varying vec3 w;' + wave + 'void main(){vec3 p=position;p.y+=wv(p.xz,t);w=p;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}', fragmentShader: 'uniform vec3 hor;uniform vec3 sun;varying vec3 w;void main(){vec3 n=normalize(cross(dFdx(w),dFdy(w)));if(n.y<0.)n=-n;vec3 v=normalize(cameraPosition-w);float d=length(cameraPosition-w);vec3 c=mix(vec3(.02,.16,.27),vec3(.05,.42,.47),clamp(n.x*1.7+n.z*1.3+.42,0.,1.));float s=pow(max(dot(reflect(-v,n),sun),0.),26.);c+=vec3(1.,.62,.34)*s*.85;c=mix(c,hor,.08+.9*smoothstep(24.,92.,d));gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}' })));
+    function shine(rgb, a) { var c = document.createElement('canvas'), x; c.width = c.height = 128; x = c.getContext('2d'); var g = x.createRadialGradient(64, 64, 2, 64, 64, 64); g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new T.CanvasTexture(c); }
+    var sky = new T.Group(); world.add(sky); var sun = new T.Mesh(new T.CircleGeometry(7, 40), new T.MeshBasicMaterial({ color: 0xffedc9 })), halo = new T.Sprite(new T.SpriteMaterial({ map: shine('255,204,140', .8), transparent: true, depthWrite: false })); sun.position.set(0, 10, -110); halo.position.set(0, 10, -111); halo.scale.set(56, 56, 1); sky.add(halo, sun);
+    var cm = flat(0xffc9a4, { emissive: 0x7a3f3a }); for (var c = 0; c < 12; c++) { var cg = new T.Group(), ca = c / 12 * 6.2832 + .3; for (var n = 0; n < 4; n++) { var cb = new T.Mesh(new T.IcosahedronGeometry(2 + (n * 7 % 3) * .7, 0), cm); cb.position.set((n - 1.5) * 2.7, (n % 2) * .8, 0); cb.scale.y = .5; cg.add(cb); } cg.position.set(Math.sin(ca) * 100, 21 + c * 5 % 9, -Math.cos(ca) * 100); cg.rotation.y = -ca; world.add(cg); }
+    function sign(i) { var c = document.createElement('canvas'), x = c.getContext('2d'), f = 58; c.width = 512; c.height = 176; x.font = '700 ' + f + 'px Archivo,system-ui,sans-serif'; while (x.measureText(SHORT[i]).width > 440) x.font = '700 ' + (f -= 2) + 'px Archivo,system-ui,sans-serif'; x.fillStyle = '#0c1538'; x.beginPath(); x.roundRect ? x.roundRect(6, 6, 500, 132, 26) : x.rect(6, 6, 500, 132); x.fill(); x.lineWidth = 6; x.strokeStyle = HUE[i]; x.stroke(); x.beginPath(); x.moveTo(236, 138); x.lineTo(276, 138); x.lineTo(256, 170); x.fillStyle = HUE[i]; x.fill(); x.fillStyle = '#fdf6ec'; x.textAlign = 'center'; x.fillText(SHORT[i], 256, 92); var t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; }
+    var spot = shine('255,226,160', .95), D = 30, ports = items.map(function (_, i) {
+      var g = new T.Group(), a = i * A, col = new T.Color(HUE[i]).getHex(), sand = flat(0xe9cd9c), rock = flat(0x86697a), green = flat(0x74b77a), wall = flat(0xfdf0dc); function add(G, m, x, y, z, ry) { var q = new T.Mesh(G, m); q.position.set(x, y, z); q.rotation.y = ry || 0; g.add(q); return q; }
+      add(new T.CylinderGeometry(4.6, 5.8, 1, 11), sand, 0, .1, 0, i); add(new T.CylinderGeometry(3.7, 4.5, 1, 10), rock, 0, .9, 0, i * 2); add(new T.CylinderGeometry(3.6, 3.7, .3, 10), green, 0, 1.5, 0, i * 2);
+      add(new T.CylinderGeometry(.42, .62, 3.6, 10), wall, 1.7, 3.4, .4); add(new T.CylinderGeometry(.5, .5, .5, 10), flat(col), 1.7, 3.7, .4); add(new T.CylinderGeometry(.34, .34, .6, 8), flat(0xffe2a0, { emissive: 0xffc060 }), 1.7, 5.5, .4); add(new T.ConeGeometry(.55, .6, 10), flat(0x9c4f3a), 1.7, 6.1, .4);
+      for (var k = 0; k < 2 + i % 3; k++) { var hh = 1 + (i * 3 + k * 5) % 4 * .35; add(new T.BoxGeometry(1.1, hh, 1.1), k % 2 ? flat(0xc9b8d8) : wall, -2.2 + k * 1.15, 1.6 + hh / 2, .3 - k * .5, k * .3); add(new T.ConeGeometry(.92, .6, 4), flat(col), -2.2 + k * 1.15, 1.9 + hh, .3 - k * .5, k * .3 + .785); }
+      var l = new T.Sprite(new T.SpriteMaterial({ map: spot, transparent: true, depthWrite: false, opacity: .3 })); l.position.set(1.7, 5.5, .5); g.add(l);
+      var s = new T.Sprite(new T.SpriteMaterial({ map: sign(i), transparent: true, depthWrite: false })); s.position.y = 9; g.add(s); g.position.set(Math.sin(a) * D, 0, -Math.cos(a) * D); g.rotation.y = -a; world.add(g); return { s: s, l: l, k: .7 };
+    });
+    if (document.fonts && document.fonts.load) document.fonts.load('700 58px Archivo').then(function () { ports.forEach(function (p, i) { p.s.material.map = sign(i); }); });
+
+    /* the wheel in front of you */
+    var scene = new T.Scene(), CY = -1.2, HALF = 4.75, cam = new T.PerspectiveCamera(30, 1, .1, 60); lights(scene); cam.position.set(0, 0, HALF / Math.tan(Math.PI / 12));
+    var rig = new T.Group(), wh = new T.Group(); rig.position.y = CY; rig.add(wh); scene.add(rig);
     var wood = flat(0xa9633f, { roughness: .6 }), dark = flat(0x7d4433, { roughness: .6 }), brass = flat(0xffc062, { metalness: .55, roughness: .35, emissive: 0x4a2a06 });
     [[2.05, .27, wood], [1.78, .07, brass], [2.33, .07, brass]].forEach(function (r) { wh.add(new T.Mesh(new T.TorusGeometry(r[0], r[1], 8, 60), r[2])); });
     var hub = new T.Mesh(new T.CylinderGeometry(.62, .7, .55, 20), dark); hub.rotation.x = Math.PI / 2; wh.add(hub); var cap = new T.Mesh(new T.CylinderGeometry(.36, .44, .8, 20), brass); cap.rotation.x = Math.PI / 2; wh.add(cap);
+    var post = new T.Mesh(new T.CylinderGeometry(.42, .75, 4.4, 8), dark); post.position.set(0, -2.3, -.9); rig.add(post); [[-4.05, .2], [-3.3, .09]].forEach(function (y) { var rail = new T.Mesh(new T.CylinderGeometry(y[1], y[1], 30, 8), wood); rail.rotation.z = Math.PI / 2; rail.position.set(0, y[0] + .5, -1.6); scene.add(rail); });
     var prof = [[.1, 0], [.15, .12], [.1, .22], [.17, .42], [.2, .62], [.15, .85], [.08, .96], [0, 1]].map(function (p) { return new T.Vector2(p[0], p[1]); }), hits = [];
-    var grips = items.map(function (_, i) { var a = new T.Group(), sp = new T.Mesh(new T.CylinderGeometry(.085, .12, 1.4, 8), wood), m = flat(0xa9633f, { roughness: .5 }), h = new T.Mesh(new T.LatheGeometry(prof, 12), m), k = new T.Mesh(new T.CylinderGeometry(.16, .16, .1, 12), brass), hit = new T.Mesh(new T.CylinderGeometry(.42, .34, 1.7, 8), new T.MeshBasicMaterial({ visible: false })); sp.position.y = 1.2; h.position.y = 2.36; k.position.y = 2.05; k.scale.set(1, 6, 1); hit.position.y = 2.6; hit.userData.i = i; a.add(sp, h, k, hit); a.rotation.z = Math.PI / 2 - (i * A); a.rotation.z -= Math.PI / 2; hits.push(hit); wh.add(a); return m; });
-    var mark = new T.Mesh(new T.ConeGeometry(.17, .42, 4), brass); mark.position.set(0, 3.86, 0); mark.rotation.z = Math.PI; rig.add(mark);
-    var ang = 0, goal = 0, act = 0, t = 0, mx = 0, my = 0, sx = 0, sy = 0, drag = null, quiet = false, on = new T.Color(0xffb454), off = new T.Color(0xa9633f);
-    function wrap(a) { a = (a + Math.PI) % (Math.PI * 2); if (a < 0) a += Math.PI * 2; return a - Math.PI; }
-    function open(i) { act = i; if (!items[i].open) items[i].open = true; items.forEach(function (d, n) { if (n !== i && d.open) d.open = false; }); }
-    items.forEach(function (d, i) { d.addEventListener('toggle', function () { if (d.open && act !== i) { goal = ang + wrap(i * A - ang); open(i); } }); });
-    var ray = new T.Raycaster(), p = new T.Vector2();
-    function pol(e) { var r = canvas.getBoundingClientRect(); return Math.atan2(-(e.clientY - r.top - r.height / 2), e.clientX - r.left - r.width / 2); }
-    canvas.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { a: pol(e), m: 0, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', function (e) { var r = canvas.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; if (!drag) return; var a = pol(e), d = wrap(a - drag.a); drag.a = a; drag.m = Math.max(drag.m, Math.hypot(e.clientX - drag.x, e.clientY - drag.y)); if (drag.m > 5) { goal += d; var i = ((Math.round(goal / A) % N) + N) % N; if (i !== act) open(i); canvas.classList.add('grab'); } });
-    function drop(e) { if (!drag) return; var m = drag.m; drag = null; canvas.classList.remove('grab'); if (m > 5) goal = Math.round(goal / A) * A; else if (e.type === 'pointerup') { var r = canvas.getBoundingClientRect(); p.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(p, cam); var h = ray.intersectObjects(hits)[0]; var i = h ? h.object.userData.i : (act + 1) % N; goal = ang + wrap(i * A - ang); open(i); } }
-    canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop); canvas.addEventListener('pointerleave', function () { mx = my = 0; });
-    canvas.addEventListener('keydown', function (e) { var n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!n) return; e.preventDefault(); var i = (act + n + N) % N; goal = ang + wrap(i * A - ang); open(i); });
-    function size() { W = canvas.clientWidth; H = canvas.clientHeight; if (!W) return; R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
-    sec.classList.add('live'); size(); open(0);
-    run(canvas, function (dt) {
-      if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); t += dt; var k = calm ? 1 : 1 - Math.exp(-dt * 6); ang += (goal - ang) * k; sx += ((calm ? 0 : mx) - sx) * k * .4; sy += ((calm ? 0 : my) - sy) * k * .4;
-      wh.rotation.z = ang + (calm || drag ? 0 : Math.sin(t * .7) * .018); rig.rotation.set(-.2 + sy * .22, .26 + sx * .3, 0); grips.forEach(function (m, i) { m.color.lerp(i === act ? on : off, k); m.emissive.setHex(i === act ? 0x7a3d06 : 0x000000); }); R.render(scene, cam);
+    var grips = items.map(function (_, i) { var a = new T.Group(), sp = new T.Mesh(new T.CylinderGeometry(.085, .12, 1.4, 8), wood), m = flat(0xa9633f, { roughness: .5 }), h = new T.Mesh(new T.LatheGeometry(prof, 12), m), k = new T.Mesh(new T.CylinderGeometry(.16, .16, .1, 12), brass), hit = new T.Mesh(new T.CylinderGeometry(.42, .34, 1.7, 8), new T.MeshBasicMaterial({ visible: false })); sp.position.y = 1.2; h.position.y = 2.36; k.position.y = 2.05; k.scale.set(1, 6, 1); hit.position.y = 2.6; hit.userData.i = i; a.add(sp, h, k, hit); a.rotation.z = i * A; hits.push(hit); wh.add(a); return m; });
+
+    /* controls below: two buttons, and a brass plate with the name of the port */
+    var bridge = document.createElement('div'); bridge.className = 'bridge'; canvas.parentNode.insertBefore(bridge, canvas); bridge.appendChild(canvas);
+    var bar = document.createElement('div'); bar.className = 'steer'; bar.innerHTML = '<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Turn left</span></button><p class="plate" aria-live="polite"><b></b><span></span></p><button type="button"><span>Turn right</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>'; bridge.appendChild(bar);
+    var bs = bar.querySelectorAll('button'), nm = bar.querySelector('b'), ct = bar.querySelector('.plate span'); bs[0].onclick = function () { to(act - 1); }; bs[1].onclick = function () { to(act + 1); };
+
+    /* ang > 0 is a turn to the right (clockwise). vel is in radians each second */
+    var ang = 0, vel = 0, goal = 0, free = false, act = -1, shown = 0, t = 0, mx = 0, sx = 0, drag = null, kick = 0, on = new T.Color(0xffb454), off = new T.Color(0xa9633f), began = false;
+    function wrap(a) { a = (a + Math.PI) % (Math.PI * 2); if (a < 0) a += Math.PI * 2; return a - Math.PI; } function mod(i) { return ((i % N) + N) % N; }
+    function name(i) { if (i === act) return; if (act > -1 && !calm) { kick = 1; if (drag && navigator.vibrate) try { navigator.vibrate(8); } catch (e) { } } act = i; nm.textContent = SHORT[i]; ct.textContent = 'Port ' + (i + 1) + ' of ' + N; }
+    function open(i) { shown = i; items.forEach(function (d, n) { d.open = n === i; }); }
+    function to(i) { i = mod(i); free = false; goal = ang + wrap(i * A - ang); if (Math.abs(goal - ang) < .01) goal = i * A + Math.round((ang - i * A) / 6.28318) * 6.28318; name(i); open(i); }
+    items.forEach(function (d, i) { d.addEventListener('toggle', function () { if (d.open && shown !== i) to(i); }); });
+    var ray = new T.Raycaster(), p = new T.Vector2(); function mid() { var r = canvas.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * (.5 - CY / (2 * HALF)), r]; }
+    function pol(e) { var m = mid(); return Math.atan2(-(e.clientY - m[1]), e.clientX - m[0]); }
+    canvas.addEventListener('pointerdown', function (e) { if (e.button) return; drag = { a: pol(e), m: 0, x: e.clientX, y: e.clientY, l: e.clientX, t: e.timeStamp, v: 0 }; free = false; goal = ang; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', function (e) {
+      var m = mid(); mx = (e.clientX - m[0]) / m[2].width * 2; if (!drag) return; var a = pol(e), d = e.pointerType === 'touch' ? (e.clientX - drag.l) / (m[2].height * .27) : -wrap(a - drag.a), ms = Math.max(1, e.timeStamp - drag.t); drag.a = a; drag.l = e.clientX; drag.t = e.timeStamp; drag.m = Math.max(drag.m, Math.hypot(e.clientX - drag.x, e.clientY - drag.y));
+      if (drag.m > 5) { ang += d; goal = ang; drag.v = drag.v * .6 + d / ms * 1000 * .4; canvas.classList.add('grab'); name(mod(Math.round(ang / A))); }
     });
-    window.__wheel = { open: function (i) { goal = ang + wrap(i * A - ang); open(i); }, act: function () { return act; } };
+    function drop(e) {
+      if (!drag) return; var q = drag; drag = null; canvas.classList.remove('grab'); if (q.m > 5) { vel = e.timeStamp - q.t > 90 || calm ? 0 : clamp(q.v, -14, 14); if (Math.abs(vel) > 1.2) free = true; else to(Math.round(ang / A)); return; }
+      if (e.type !== 'pointerup') return; var m = mid(), r = m[2]; p.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(p, cam); var h = ray.intersectObjects(hits)[0]; to(h ? h.object.userData.i : act + (p.x < -.12 ? -1 : 1));
+    }
+    canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop); canvas.addEventListener('pointerleave', function () { mx = 0; });
+    canvas.addEventListener('keydown', function (e) { var n = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!n) return; e.preventDefault(); to(act + n); });
+    function size() { W = canvas.clientWidth; H = canvas.clientHeight; if (!W) return; R.setSize(W, H, false); cam.aspect = eye.aspect = W / H; cam.updateProjectionMatrix(); eye.setViewOffset(W, H, 0, H * .17, W, H); eye.updateProjectionMatrix(); }
+    sec.classList.add('live'); size(); name(0); open(0);
+    if (!calm) new IntersectionObserver(function (e, o) { if (!e[0].isIntersecting) return; o.disconnect(); if (!began && !drag) { began = true; ang = goal - A * 3; vel = 2; } }, { threshold: .55 }).observe(canvas);
+    run(canvas, function (dt) {
+      if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); if (!W) return; t += dt; var k = calm ? 1 : 1 - Math.exp(-dt * 6);
+      if (calm) ang = goal; else if (drag) vel = drag.v; else if (free) { ang += vel * dt; vel *= Math.exp(-dt * 1.5); name(mod(Math.round(ang / A))); if (Math.abs(vel) < 1.1) to(Math.round(ang / A)); } else for (var s = 0; s < 4; s++) { vel += ((goal - ang) * 34 - vel * 6.4) * dt / 4; ang += vel * dt / 4; }
+      kick *= Math.exp(-dt * 9); sx += ((calm ? 0 : clamp(mx, -1, 1)) - sx) * k * .4; var bob = calm ? 0 : 1, lean = clamp(vel * .02, -.1, .1);
+      U.t.value = t; eye.position.set(0, 3.7 + Math.sin(t * .8) * .12 * bob, 0); eye.rotation.set(0, 0, 0); eye.rotation.order = 'YXZ'; eye.rotation.set(Math.sin(t * .6) * .008 * bob, -ang, Math.sin(t * .5) * .012 * bob + lean); key.position.set(-Math.sin(ang) * 6 + Math.cos(ang) * 5, 9, Math.cos(ang) * 6 + Math.sin(ang) * 5);
+      sky.rotation.y = -ang * 1 + Math.sin(ang * .5) * .35; U.sun.value.set(-Math.sin(sky.rotation.y), .13, -Math.cos(sky.rotation.y)).normalize();
+      ports.forEach(function (q, i) { var w = i === act ? 1 : .62; q.k += (w - q.k) * k; q.s.scale.set(11.5 * q.k, 3.95 * q.k, 1); q.s.material.opacity = .25 + (q.k - .62) / .38 * .75; var l = i === act ? 3.4 + Math.sin(t * 3) * .7 * bob : 1.4; q.l.scale.set(l, l, 1); q.l.material.opacity = i === act ? .95 : .35; });
+      wh.rotation.z = -ang + (calm || drag ? 0 : Math.sin(t * .7) * .02) - kick * .02 * Math.sign(vel); rig.rotation.set(-.16, .16 + sx * .22, lean * .4); grips.forEach(function (m, i) { m.color.lerp(i === act ? on : off, k); m.emissive.setHex(i === act ? 0x8a4606 : 0x000000); });
+      R.clear(); R.render(world, eye); R.clearDepth(); R.render(scene, cam);
+    });
+    window.__wheel = { open: to, act: function () { return act; }, spin: function (v) { began = true; if (calm) return to(act + 1); vel = v || 7; free = true; }, state: function () { return [ang, vel, goal, free]; } };
   }
   if (T) [fleet, wheel].forEach(function (f) { try { f(); } catch (e) { console.warn('3D view unavailable', e); } });
 })();

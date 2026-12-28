@@ -1,0 +1,11 @@
+/* One sign for every area that you can move or touch: a hand that shows the gesture, and two or three words. */
+.hint{position:absolute;z-index:6;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px 6px 8px;border:1.5px solid #ffb454;border-radius:26px;background:#0c1538eb;color:#fdf6ec;font:640 16px/1.25 Archivo,system-ui,sans-serif;text-align:left;white-space:nowrap;cursor:pointer;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s,background .2s;pointer-events:none;box-shadow:0 8px 26px #0006}
+.hint.on{opacity:1;transform:none;pointer-events:auto}.hint:hover{background:#1b2759}.hint:focus-visible{outline:3px solid #ffb454;outline-offset:3px}
+.hint small{display:block;font-size:14px;font-weight:500;color:#c6cdf0}.hint svg{flex:none;width:44px;height:36px;overflow:visible;fill:none;stroke:#ffb454;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hint .hand{fill:#0c1538}
+.hint.used{padding:0;width:48px;justify-content:center;border-color:#5a64ad}.hint.used>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.hint.on:not(.used) .drag .hand{animation:hdrag 2.4s ease-in-out infinite}.hint.on:not(.used) .tap .hand{animation:htap 1.8s ease-in-out infinite}.hint.on:not(.used) .tap .rip{animation:hrip 1.8s ease-out infinite;transform-origin:18px 9px}.hint .rip{opacity:0}
+@keyframes hdrag{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}@keyframes htap{0%,60%,100%{transform:none}30%{transform:translateY(-3px) scale(.94)}}@keyframes hrip{0%,28%{opacity:0;transform:scale(.4)}40%{opacity:1}90%,100%{opacity:0;transform:scale(1.5)}}
+@media (max-width:850px){.hint{min-height:44px;font-size:15px;padding-right:14px}.hint small{display:none}.hint.used{width:44px}}
+@media (prefers-reduced-motion:reduce){.hint *,.hint{animation:none!important;transition:none}}
+@media print{.hint{display:none}}
+.hint{width:max-content;justify-self:start}.hint.used svg path:not(.hand){display:none}
