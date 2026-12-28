@@ -65,6 +65,13 @@
   var RV = 'uniform vec3 a,b,c0,c1;uniform float w;attribute vec2 k;varying vec2 v;vec3 bz(float t){float s=1.-t;return s*s*s*a+3.*s*s*t*c0+3.*s*t*t*c1+t*t*t*b;}void main(){v=k;vec4 p=viewMatrix*vec4(bz(k.x),1.),q=viewMatrix*vec4(bz(k.x+.012),1.);vec2 d=normalize(q.xy-p.xy+1e-5);p.xy+=vec2(-d.y,d.x)*k.y*w;gl_Position=projectionMatrix*p;}';
   var RF = 'uniform vec3 ca,cb;uniform float o,t,h,s,g;varying vec2 v;void main(){float e=abs(v.y),core=smoothstep(.2,.0,e),halo=pow(1.-e,3.);if(v.x>g)discard;float f=fract(v.x*1.5-t*s+h),p=pow(f,16.),head=smoothstep(.985,1.,f);vec3 c=mix(ca,cb,v.x);float al=core*.75+halo*.2+p*(core*1.8+halo*1.1);gl_FragColor=vec4(c*(.9+p*1.4)+head*.0,al*o);}';
 
+  /* the same kit for other scenes: models, and ribbons that carry light */
+  window.MapKit = { Kit: Kit, MODEL: MODEL, ribbon: function (c1, c2, w) {
+    if (!this.g) { var k = [], ix = [], i, a; for (i = 0; i <= 40; i++) { k.push(i / 40, -1, i / 40, 1); if (i < 40) { a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } this.g = new T.BufferGeometry(); this.g.setAttribute('k', new T.Float32BufferAttribute(k, 2)); this.g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(k.length / 2 * 3), 3)); this.g.setIndex(ix); }
+    var u = { a: { value: new T.Vector3() }, b: { value: new T.Vector3() }, c0: { value: new T.Vector3() }, c1: { value: new T.Vector3() }, w: { value: w || .5 }, ca: { value: new T.Color(c1) }, cb: { value: new T.Color(c2) }, o: { value: 0 }, t: { value: 0 }, h: { value: Math.random() }, s: { value: .3 }, g: { value: 1.01 } }, m = new T.Mesh(this.g, new T.ShaderMaterial({ uniforms: u, vertexShader: RV, fragmentShader: RF, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending })); m.frustumCulled = false; m.renderOrder = 5; m.u = u;
+    m.join = function (a, b, lift) { u.a.value.copy(a); u.b.value.copy(b); u.c0.value.copy(a).lerp(b, .28).y += lift; u.c1.value.copy(b).lerp(a, .28).y += lift; }; return m;
+  } };
+
   window.createAtlas = function (canvas, opt) {
     opt = opt || {}; var small = Math.min(innerWidth, innerHeight) < 620, dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75), R;
     try { R = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }

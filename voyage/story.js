@@ -53,7 +53,7 @@
   })();
 
   /* ---------- three decisions ---------- */
-  (function () {
+  if (!window.__cases) (function () {
     var sec = $('cases'), box = $('casebox'), cloud = Cloud($('ccv')), K = DATA.cases, k = 0, step = 0, made = [], panel = $('cstep'), tabs = [].slice.call(document.querySelectorAll('.ctabs button'));
     function show(focus) {
       var c = K[k], Q = c[5], q = Math.floor(step / 2), asked = step % 2 === 0; panel.textContent = ''; tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === k); }); $('ccap').textContent = step === 0 || step >= Q.length * 2 ? c[10] : '';
