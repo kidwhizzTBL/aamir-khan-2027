@@ -1,0 +1,9 @@
+/* Contact block: one tap to WhatsApp, call, email, or save the contact. */
+.cc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 34px;align-items:start;margin-top:24px}
+.cc-main{display:grid;gap:10px}
+.cc a{display:flex;align-items:center;gap:14px;min-height:56px;padding:9px 18px;border:1.5px solid #5a64ad;border-radius:14px;color:#fdf6ec;text-decoration:none;line-height:1.25;transition:background .2s,border-color .2s}
+.cc a:hover{background:#232b66;border-color:#ffb454}.cc a span{display:block}.cc a b{display:block;font-size:17px;font-weight:660;overflow-wrap:anywhere}.cc a small{display:block;font-size:14.5px;color:#c6cdf0}
+.cc svg{flex:none;width:26px;height:26px;fill:none;stroke:#ffb454;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cc .go{background:#ffb454;border-color:#ffb454;color:#151033}.cc .go small{color:#46300d}.cc .go svg{stroke:#151033}.cc .go:hover{background:#ffc67d}
+.cc-qr{width:188px;margin:0;text-align:center}.cc-qr svg,.cc-qr img{display:block;width:188px;height:188px;padding:10px;border-radius:14px;background:#fff}.cc-qr figcaption{margin-top:9px;font-size:14.5px;line-height:1.35;color:#c6cdf0}
+@media (max-width:640px){.cc{grid-template-columns:minmax(0,1fr)}.cc-qr{display:none}}

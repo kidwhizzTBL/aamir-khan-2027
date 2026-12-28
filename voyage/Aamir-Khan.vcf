@@ -1,0 +1,20 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Khan;Aamir;;;
+FN:Aamir Khan
+TITLE:CIO Advisory Enterprise Architect\, Data and AI Architect
+item1.TEL;TYPE=CELL:+447956831696
+item1.X-ABLabel:WhatsApp (London)
+item2.TEL;TYPE=CELL;TYPE=VOICE;TYPE=PREF:+971529376647
+item2.X-ABLabel:Mobile (Dubai)
+EMAIL;TYPE=INTERNET;TYPE=PREF:aamir@aamir.uk.com
+item3.URL:https://www.aamir.uk.com
+item3.X-ABLabel:Website
+item4.URL:https://www.linkedin.com/in/kidwhizz
+item4.X-ABLabel:LinkedIn
+item5.ADR;TYPE=WORK:;;;Dubai;;;United Arab Emirates
+item5.X-ABLabel:Dubai
+item6.ADR;TYPE=WORK:;;;London;;;United Kingdom
+item6.X-ABLabel:London
+NOTE:Based in Dubai and London.
+END:VCARD

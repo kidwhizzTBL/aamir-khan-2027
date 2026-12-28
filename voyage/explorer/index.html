@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB" data-v="1">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>3D architecture explorer. Aamir Khan</title>
+<meta name="description" content="Nine sites, 21 applications, 46 interfaces and 77 security components of an invented company, on one 3D map. Select anything to see what it needs, what protects it, and what stops if it stops.">
+<meta property="og:type" content="website"><meta property="og:title" content="One organisation. Nothing hidden. Aamir Khan"><meta property="og:description" content="A 3D architecture explorer: sites, servers, data, interfaces and security. The company is invented."><meta property="og:url" content="https://kidwhizztbl.github.io/aamir-khan-2027/voyage/explorer/"><meta property="og:image" content="https://kidwhizztbl.github.io/aamir-khan-2027/voyage/explorer/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../aamir.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..115,400..760&display=swap">
+<link rel="stylesheet" href="explorer.css?v=1"><link rel="stylesheet" href="../contact.css?v=1">
+</head>
+<body class="noleft">
+<div id="stage"></div><div id="labels"></div><div id="title"></div>
+
+<header id="top">
+  <a class="home" href="../" title="Back to the website"><img src="../aamir.png" alt="" width="36" height="36"><span><b>Aamir Khan</b><small>Back to the website</small></span></a>
+  <div id="views" role="group" aria-label="View"><button id="vEst" type="button" class="on">Sites</button><button id="vNet" type="button">Security</button><button id="tmBtn" type="button">Time machine</button><button type="button" data-cat="">Catalogue</button></div>
+  <nav id="crumbs" aria-label="Where you are"></nav>
+  <button type="button" class="search" data-find><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><span>Search</span><kbd>/</kbd></button>
+  <button type="button" class="tourb" data-tour>Tour</button>
+  <button type="button" class="cta" data-talk>Talk to me</button>
+</header>
+
+<button type="button" id="showL" class="tab l">Filters</button><button type="button" id="showR" class="tab r">Details</button>
+
+<aside class="panel" id="filters" aria-label="Filters"><div class="ph"><h2>Filters</h2><button type="button" id="reset" class="link">Clear all</button><button type="button" class="x" data-close="noleft" aria-label="Close the filters"></button></div>
+  <div class="kpis"><div class="kpi"><b id="kT">0</b><span>servers and devices</span></div><div class="kpi"><b id="kD">0</b><span>data stores</span></div><div class="kpi"><b id="kA">0</b><span>applications</span></div><div class="kpi"><b id="kS">0</b><span>sites</span></div><i hidden><b id="kP"></b><b id="kV"></b><b id="kC"></b><b id="kE"></b></i></div>
+  <div class="fr"><label for="q" class="vh">Find a component</label><input id="q" type="search" placeholder="Find a component" autocomplete="off"><label for="sites" class="vh">Go to a site</label><select id="sites"></select><label for="scheme">Colours show</label><select id="scheme"><option value="biz">business area</option><option value="layer">layer</option><option value="dec">decision</option><option value="env">environment</option><option value="time">status on this date</option></select></div>
+  <div id="facets"></div></aside>
+
+<aside class="panel" id="netpanel" aria-label="Security and connections"></aside>
+
+<aside class="panel" id="right" aria-label="Details"><div class="ph"><h2>Details</h2><button type="button" class="x" data-close="noright" aria-label="Close the details"></button></div>
+  <div id="inspector" tabindex="-1"><div class="nm">Start anywhere</div><p class="lead">Select a light on the globe to enter a site. Then select any server, database or application.</p><div class="opts"><button type="button" data-tour>Take the two-minute tour</button><button type="button" data-find>Search for something</button><button type="button" data-cat="flows">See all 46 interfaces</button><button type="button" data-cat="ctl">See the security controls</button></div><p class="nsm">OmniCorp is an invented company. This website uses no private or sensitive data.</p></div>
+  <details id="items"><summary>Items here <span id="lc"></span></summary><div id="list"></div></details></aside>
+
+<div id="camctl" role="group" aria-label="Camera"><button id="zIn" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zOut" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="resetBtn" type="button" aria-label="Start position"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button><button id="spinBtn" type="button" aria-pressed="true" aria-label="Turn the globe"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg></button><button id="gccBtn" type="button" aria-label="View from the top" title="From the top"><svg viewBox="0 0 24 24"><path d="M12 4 20 8l-8 4-8-4z"/><path d="M4 13l8 4 8-4"/></svg></button><button id="worldBtn" type="button" aria-label="View at an angle" title="At an angle"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg></button><button id="frontBtn" type="button" aria-label="View from the front" title="From the front"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12"/></svg></button><button id="sideBtn" type="button" aria-label="View from the side" title="From the side"><svg viewBox="0 0 24 24"><rect x="8" y="5" width="8" height="14"/></svg></button><button id="flowBtn" type="button" class="on" aria-label="Show or hide the data that moves" title="Data that moves"><svg viewBox="0 0 24 24"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></button><button id="upBtn2" type="button" aria-label="Go back" title="Back"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 0 12"/></svg></button></div>
+
+<div id="layerctl"><button type="button" id="lcHead">Layers and spacing</button><div class="lcBody"><div id="layerList"></div>
+  <label class="sl">Space between layers<input id="gap" type="range" min="0.5" max="2.6" step="0.05" value="1"></label>
+  <label class="sl">Space between equipment <b id="sp_hw_v">1.00×</b><input id="sp_hw" type="range" min="0.8" max="2.6" step="0.05" value="1"></label>
+  <label class="sl">Space between groups <b id="sp_grp_v">1.00×</b><input id="sp_grp" type="range" min="0.6" max="3" step="0.05" value="1"></label>
+  <label class="sl">Space inside a group <b id="sp_node_v">1.00×</b><input id="sp_node" type="range" min="0.6" max="3" step="0.05" value="1"></label>
+  <label class="sl">Number of labels <b id="sp_lbl_v">1.00×</b><input id="sp_lbl" type="range" min="0.3" max="3" step="0.05" value="1"></label>
+  <div class="row"><button type="button" id="spDeclutter">Spread</button><button type="button" id="spCompact">Compact</button><button type="button" id="spReset">Normal</button></div>
+  <label class="ck"><input type="checkbox" id="linksChk" checked> Lines between layers</label><label class="ck"><input type="checkbox" id="ghostChk" checked> Stopped items as shadows</label></div></div>
+<div id="hotspots"></div><div id="trace"></div><div id="legend"></div>
+
+<div id="timebar"><div id="tbDate"><b id="tbD"></b><span id="tbP"></span></div><div id="track"><div id="futureBand"></div><div id="ticks"></div><input id="tbRange" type="range" aria-label="Date"><div id="yrs"></div></div><div id="tbBtns"><button id="playBtn" type="button">Play</button><button id="nowBtn" type="button">Today</button></div></div>
+
+<nav id="dock" aria-label="Panels"><button type="button" data-sheet="views">Views</button><button type="button" data-find>Search</button><button type="button" data-sheet="details">Details</button><button type="button" data-sheet="time">Time</button><button type="button" data-talk class="wa">Talk</button></nav>
+
+<div id="tm"><div id="tmCanvas"></div><div id="tmTop"><b>Time machine</b><span id="tmDate"></span></div><div id="tmRuler"></div><div id="tmArrows"><button id="tmUp" type="button" aria-label="Earlier"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button id="tmDown" type="button" aria-label="Later"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div><div id="tmBar"><p class="info" id="tmInfo"></p><button id="tmCancel" type="button" class="ghost">Close</button><button id="tmRestore" type="button" class="cta"></button></div></div>
+
+<section id="tour" hidden aria-live="polite"><div class="tb"><i id="tourBar"></i></div><p id="tourN"></p><h2 id="tourH"></h2><p id="tourP"></p><div class="ta"><button type="button" id="tourX" class="link">End the tour</button><span></span><button type="button" id="tourTalk" class="cta" data-talk hidden>Talk to me</button><button type="button" id="tourB">Back</button><button type="button" id="tourF" class="cta">Next</button></div></section>
+
+<dialog id="intro" aria-labelledby="inH"><p class="kick">3D architecture explorer</p><h1 id="inH">One organisation. <span>Nothing hidden.</span></h1><p class="lead">Nine sites, 21 applications, 46 interfaces and 77 security components on one map. Select anything to see what it needs, what protects it, and what stops if it stops.</p><div class="act"><button type="button" class="cta" data-tour>Start the two-minute tour</button><button type="button" id="introX">Explore on my own</button></div><p class="fic"><b>OmniCorp is an invented company.</b> I made it to show what I can do, and the kind of work that I have done. This website uses no private or sensitive data.</p></dialog>
+
+<dialog id="find" aria-label="Search"><label class="vh" for="findQ">Search everything</label><input id="findQ" type="search" placeholder="Search: payment, London, robot, guardrails" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="findL"><ul id="findL" role="listbox"></ul></dialog>
+
+<dialog id="cat" aria-label="Catalogue"><div class="ch"><h2>Catalogue</h2><label class="vh" for="catQ">Search in this list</label><input id="catQ" type="search" placeholder="Search in this list" autocomplete="off"><span id="catN" aria-live="polite"></span><button type="button" id="catCsv">Download as CSV</button><button type="button" id="catX" class="x" aria-label="Close the catalogue"></button></div><div id="catTabs" role="tablist"></div><div id="catBody" tabindex="0"></div><p class="fic">Select a row to see it in 3D. OmniCorp is an invented company, and all values are examples. <a href="files/OmniCorp-3D-Architecture-Explorer-Proforma-AMKv1.0.md" download>Download the completed proforma</a></p></dialog>
+
+<dialog id="talk" aria-labelledby="tkH"><button type="button" id="talkX" class="x" aria-label="Close"></button><h2 id="tkH">Do you want a map like this?</h2><p class="lead">I am based in Dubai and London. Send me a message, and tell me about your organisation.</p><!--cc--><div class="cc"><div class="cc-main"><a class="go" href="https://wa.me/447956831696?text=Hello%20Aamir%2C%20I%20saw%20your%20website.%20I%20would%20like%20to%20talk%20to%20you." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.3 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.6-2-1-1 .8a4 4 0 0 1-1.7-1.700l.8-1-1-2z"/></svg><span><b>Message me on WhatsApp</b><small>London number: +44 7956 831 696</small></span></a><a href="../Aamir-Khan.vcf" download="Aamir-Khan.vcf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M19 8v6M16 11h6"/></svg><span><b>Save me in your contacts</b><small>Both numbers, email and website, in one tap</small></span></a><a href="tel:+971529376647"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L16 12.5l5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span><b>Call my Dubai mobile</b><small>+971 52 937 6647</small></span></a><a href="mailto:aamir@aamir.uk.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span><b>aamir@aamir.uk.com</b><small>Email</small></span></a><a href="https://www.aamir.uk.com"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 4 3.5 14 0 18M12 3c-3.5 4-3.5 14 0 18"/></svg><span><b>www.aamir.uk.com</b><small>Website</small></span></a></div><figure class="cc-qr"><img src="../whatsapp-qr.svg" width="188" height="188" alt="QR code that opens a WhatsApp chat with Aamir Khan"><figcaption>Point your phone here to open WhatsApp</figcaption></figure></div><!--/cc--></dialog>
+
+<div id="tip"></div><div id="fade"></div><div id="loading"><span>Loading the map</span></div>
+<div id="nogl" hidden><img src="poster.jpg" alt="A 3D model of a data centre in seven layers"><div><h1>This browser cannot show the 3D map</h1><p>Open the page on a newer phone or computer. You can also read the completed proforma.</p><p><a class="cta" href="files/OmniCorp-3D-Architecture-Explorer-Proforma-AMKv1.0.md" download>Download the proforma</a> <a href="../">Back to the website</a></p></div></div>
+<script>(function(){var c=document.createElement('canvas'),g=null;try{g=c.getContext('webgl2')}catch(e){}if(!g){document.getElementById('nogl').hidden=false;document.getElementById('loading').remove();document.body.classList.add('nogl')}})()</script>
+<script type="module">if(!document.body.classList.contains('nogl'))import('./explorer.js?v=1')</script>
+</body></html>
