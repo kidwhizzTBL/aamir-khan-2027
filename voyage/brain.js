@@ -14,7 +14,7 @@
   /* ---------- data ---------- */
   function load() {
     if (load.go) return load.go;
-    return load.go = fetch('brain.json?v=8').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    return load.go = fetch('brain.json?v=9').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       N = d.n.map(function (a, i) { by[a[0]] = i; return { id: a[0], type: a[1], name: a[2], sub: a[3], text: a[4], url: a[5], P: a[6], p: a[6].slice(), g: a[6], a: 0, ga: 1, nb: [], sx: 0, sy: 0, s: 1, z: 0 }; });
       E = d.e.map(function (e) { N[e[0]].nb.push({ i: e[1], x: e[2] || '' }); N[e[1]].nb.push({ i: e[0], x: e[2] || '' }); return e; }); TR = d.t;
       for (var i = 0; i < 16; i++) pulses.push({ e: Math.floor(Math.random() * E.length), f: Math.random() });
@@ -63,6 +63,7 @@
   function draw1(i) {
     mode = 'note'; cur = i; path = []; from = -1; gz = W < 760 ? 1.02 : 1.18; arrange(); var n = N[i]; hash(n.id); panel.textContent = ''; bar(); head(KIND[n.type], n.type, n.name, n.sub, n.text);
     var act = el('div', 'nact'); if (n.url) { var here = n.type === 'project', l = el('a', 'btn', here ? 'See it in 3D' : n.type === 'article' ? 'Read the article' : 'See the certificate'); l.href = n.url; if (!here) { l.target = '_blank'; l.rel = 'noopener'; } act.appendChild(l); }
+    var F = window.__fleet, sh = F && (n.type === 'work' ? F.ship(n.id) : n.type === 'tech' || n.type === 'area' ? F.has(n.id) : ''); if (sh) { var fb = el('button', 'more', n.type === 'work' ? 'See this ship' : 'Show it on the ships'); fb.type = 'button'; fb.onclick = function () { n.type === 'work' ? F.go(sh) : F.thread(n.id, true); }; act.appendChild(fb); }
     var c = el('button', 'more', 'Connect this to something else'); c.type = 'button'; c.onclick = function () { connect(i); }; act.appendChild(c); panel.appendChild(act);
     var g = function (ty) { return n.nb.filter(function (b) { return N[b.i].type === ty; }); }, w = n.type === 'work' || n.type === 'project';
     group(w ? (n.type === 'work' ? 'What I did there' : 'Built on') : 'Where I used it', w ? g('tech') : g('work')); group(n.type === 'project' ? 'Where' : 'Projects', n.type === 'project' ? g('work') : g('project')); if (!w) group(n.type === 'area' ? 'Technologies and skills' : 'Connected to', g('tech')); group('Courses and certifications', g('course')); group('Articles I’ve written', g('article')); group('Part of', g('area'));
