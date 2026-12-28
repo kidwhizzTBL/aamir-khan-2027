@@ -421,3 +421,9 @@ li:first-child>.lk{border-top:0}.lks [hidden]{display:none}
 #contact .cc{max-width:900px}.dawn .cc a{background:#0c1538;border-color:#0c1538}.dawn .cc a:hover{background:#1b2759}.dawn .cc .go{background:#ffb454;border-color:#ffb454}.dawn .cc .go:hover{background:#ffc67d}.dawn .cc-qr figcaption{color:var(--ink)}
 @media (max-width:850px){.exh{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1360px) and (min-width:851px){.top nav{gap:clamp(12px,1.6vw,26px)}}
+/* working with people */
+.crewgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,100px);align-items:center}#crew{display:none;width:100%;height:auto}.live #crew{display:block}
+.habits{margin-top:clamp(20px,2.4vw,34px)}.habits li{border-top:1px solid #343c78}.habits li:last-child{border-bottom:1px solid #343c78}.habits h3{font-size:clamp(20px,1.7vw,25px);line-height:1.2}.habits div{padding:0 0 20px}.habits:not(.live *) h3{padding:16px 0 8px}
+.habits button{width:100%;min-height:56px;padding:14px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}.habits button:hover,.habits [aria-expanded=true]{color:var(--amber)}
+.habits p{max-width:34em;color:#eef3f4}.habits .gain{margin-top:8px;font-weight:620;color:var(--cream)}.habits [hidden]{display:none}.live .habits div{animation:rise .45s var(--ease)}
+@media (max-width:1000px){.crewgrid{grid-template-columns:minmax(0,1fr)}#crew{max-width:520px;margin:auto;order:-1}.crewgrid>div{display:contents}.crewgrid h2,.crewgrid .intro{order:-2}.crewgrid h2{margin-bottom:-14px}}
