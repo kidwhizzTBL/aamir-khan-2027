@@ -19,7 +19,7 @@
     { where: $('stand'), wrap: 1, on: $('stand'), g: 'drag', t: 'Drag through the covers', s: 'Tap the front cover to read it', at: ['right:var(--pad);top:6px', 'left:50%;translate:-50% 0;top:-6px'], demo: function () { many($('stand'), 'ArrowRight', 3, 420); }, ok: function () { return window.__press; } },
     { where: document.querySelector('#learning .scene'), on: $('tower'), g: 'drag', t: 'Drag to turn the tower', s: 'Tap a card to see the course', at: ['right:var(--pad);bottom:76px', 'left:16px;top:74px'], demo: function () { many($('tower'), 'ArrowRight', 3, 900); }, ok: function () { return window.__rooms; } }
   ] : page === 'atlas' ? [
-    { where: document.querySelector('#explore .stick'), zone: $('explore'), on: $('voyage') || document.querySelector('.voyage'), g: 'tap', t: 'Tap an item on the map', s: 'Drag to turn it', at: ['right:var(--pad);bottom:104px', 'right:16px;top:74px'], demo: function () { sway(window.__atlas.A); }, ok: function () { return window.__atlas; } }
+    { where: document.querySelector('#explore .stick'), zone: $('explore'), on: $('voyage') || document.querySelector('.voyage'), g: 'tap', t: 'Tap an item on the map', s: 'Drag to turn it', at: ['right:var(--pad);bottom:158px', 'right:16px;top:124px'], demo: function () { sway(window.__atlas.A); }, ok: function () { return window.__atlas; } }
   ] : [
     { where: document.querySelector('.leg .stick'), zone: document.querySelector('.leg'), on: document.querySelector('.voyage'), g: 'drag', t: 'Drag to turn the estate', s: 'Scroll down to build it', at: ['right:var(--pad);bottom:104px', 'right:16px;top:74px'], demo: function () { many(document.body, 'ArrowLeft', 3, 260); }, ok: function () { return window.__at; } }
   ];

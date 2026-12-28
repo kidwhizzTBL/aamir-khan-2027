@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141a47'/%3E%3Ccircle cx='21' cy='12' r='4.5' fill='%23ffb454'/%3E%3Cpath d='M4 19h24l-4 6H8z' fill='%23fdf6ec'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="../style.css?v=16"><link rel="stylesheet" href="atlas.css?v=2">
+<link rel="stylesheet" href="../style.css?v=16"><link rel="stylesheet" href="atlas.css?v=2"><link rel="stylesheet" href="full.css?v=1">
 <link rel="stylesheet" href="../hints.css?v=1">
 </head>
 <body>
@@ -23,7 +23,7 @@
 <div class="sea"><div class="stage"><canvas id="stack" role="img" aria-label="A 3D model of an organisation. Eight layers are above each other: network and security, cloud and storage, data, connections, applications, channels, business, and change projects. Lines of light show how data moves between them."></canvas><div class="scrim"></div><div id="tags" aria-hidden="true"></div></div></div>
 <section class="leg hero" id="start"><div class="stick"><div class="card"><h1>Eight layers. <span>One organisation.</span></h1>
 <p class="lede">Most companies have this information. It is in separate files, teams and heads. I put it on one living map, so that people can see how the whole organisation works. Scroll down, and watch it grow.</p>
-<p class="act"><a class="btn" href="#network">Grow the map</a><a class="txt" href="#explore">Explore it yourself</a></p></div></div></section>
+<p class="act"><a class="btn" href="#network">Grow the map</a><a class="txt" href="#map" data-map="">Open the full map</a></p></div></div></section>
 <section class="leg" id="network" style="--k:#8fa4ff"><div class="stick"><article class="card"><p class="lay">Layer 1: network and security</p><h2>It starts in the ground</h2><p class="body">Networks connect each site. Security decides who and what can come in. Nobody sees this layer until it stops.</p><p class="gives">It carries all the layers above it.</p></article></div></section>
 <section class="leg" id="cloud" style="--k:#6cc4ff"><div class="stick"><article class="card"><p class="lay">Layer 2: cloud and storage</p><h2>Then it gets a place to run</h2><p class="body">Three cloud suppliers and computers in the shops grow from the network. Each one has a job, a region and a recovery time.</p><p class="gives">It gives power and memory to the data.</p></article></div></section>
 <section class="leg" id="data" style="--k:#5cdcc9"><div class="stick"><article class="card"><p class="lay">Layer 3: data</p><h2>Memory becomes meaning</h2><p class="body">Customers, orders, payments, stock and people. Each set has one name, one class and one source.</p><p class="gives">It gives the same facts to each application.</p></article></div></section>
@@ -40,6 +40,7 @@
 <label class="vh" for="find">Find an item</label><select class="sel" id="find"><option value="">Find one of 57 items</option></select>
 <div class="info" aria-live="polite"><h3 id="it"></h3><p class="l" id="il"></p><p id="if"></p><ul class="rel" id="ir"></ul></div>
 <div class="zoom"><label for="open">Open the layers</label><input type="range" id="open" min="0" max="100" value="58" aria-label="Open the layers"><button type="button" class="q" id="zout" aria-label="Zoom out">−</button><button type="button" class="q" id="zin" aria-label="Zoom in">+</button><button type="button" id="zall">Reset</button></div></article></div></section>
+<button type="button" class="openmap" data-map=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>Open the full map</button>
 <nav class="rail" aria-label="Parts of the map"><ol><li><a href="#network"><span>Network</span></a></li><li><a href="#cloud"><span>Cloud</span></a></li><li><a href="#data"><span>Data</span></a></li><li><a href="#connections"><span>Connections</span></a></li><li><a href="#applications"><span>Applications</span></a></li><li><a href="#channels"><span>Channels</span></a></li><li><a href="#business"><span>Business</span></a></li><li><a href="#projects"><span>Projects</span></a></li><li><a href="#flow"><span>Follow</span></a></li><li><a href="#change"><span>Change</span></a></li><li><a href="#explore"><span>Explore</span></a></li></ol><i class="boat" aria-hidden="true"></i></nav>
 </div>
 
@@ -54,6 +55,6 @@
 <p class="small">OmniCorp, the company on this map, is an invented example. Its people, systems and numbers are not real. In my work, I use tools such as LeanIX, Signavio and Neo4j to make maps like this one.</p></div></div>
 <footer><div class="wrap">© Aamir Khan, Dubai and London. Views my own. OmniCorp is an invented company. This website uses no private or sensitive data. <a href="../explorer/" style="color:inherit">Open the 3D explorer</a></div></footer></section>
 </main>
-<script src="../three.min.js?v=4" defer></script><script src="data.js?v=1" defer></script><script src="stack.js?v=2" defer></script><script src="page.js?v=1" defer></script>
-<script src="../hints.js?v=1" defer></script>
+<script src="../three.min.js?v=4" defer></script><script src="data.js?v=1" defer></script><script src="stack.js?v=3" defer></script><script src="page.js?v=2" defer></script><script src="deep.js?v=1" defer></script><script src="full.js?v=1" defer></script>
+<script src="../hints.js?v=2" defer></script>
 </body></html>
