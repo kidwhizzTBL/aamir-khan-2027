@@ -434,3 +434,4 @@ li:first-child>.lk{border-top:0}.lks [hidden]{display:none}
 .speed{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;width:100%;max-width:520px;min-height:48px;font-weight:600}.speed input{width:100%;height:32px;accent-color:#ffb454;cursor:ew-resize}.tout{margin-top:12px;color:#dbe1fa;min-height:1.6em}.tout.good{color:var(--amber);font-weight:640}.task .btn{margin-top:14px}
 @media (max-width:1000px){.crewgrid{grid-template-columns:minmax(0,1fr)}.crewbox{order:-1}.crewgrid>div:not(.crewbox){display:contents}.crewgrid h2,.crewgrid .intro{order:-2}.crewgrid h2{margin-bottom:-14px}.say{max-width:190px;font-size:15px}}
 @media (max-width:560px){.steer button span{display:none}.steer button{width:56px;padding:0;justify-content:center}}
+.ship img{object-position:50% 50%}
