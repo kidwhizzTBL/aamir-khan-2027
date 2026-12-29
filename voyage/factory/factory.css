@@ -63,3 +63,4 @@
 .pick [aria-pressed=true]:hover{background:#ffc67c;color:#23153a}
 #detail .job>.tbl{max-width:none}
 .fbox.flat::before{display:none}.voyage:not(.live) .stage,.no3d .stage{background:linear-gradient(#0b103300 70%,#0b1033),url(poster.jpg) 70% 50%/cover}.no3d #floortags,.no3d #ftags{display:none}
+@media (max-width:850px),(max-aspect-ratio:17/20){.no3d .stick{align-items:center}.no3d .card::before{display:none}.no3d .leg.hero .stick{align-items:flex-end;min-height:92vh}.no3d .leg .card{padding:18px;border-radius:16px;background:#0c1538e6}.no3d .stage{background:linear-gradient(#0b103300 30%,#0b1033 62%),url(poster.jpg) 62% 0/auto 52vh no-repeat,#0b1033}}

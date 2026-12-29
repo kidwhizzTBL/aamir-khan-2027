@@ -29,7 +29,7 @@ window.FACTORY = {
       room: ['Product owners', 'Business leads', 'The person who will run the office of the factory'],
       keep: ['An intake form and a score that you can see', 'A list of ideas in order of priority'],
       gate: 'Do we have three ideas that are worth the build?' },
-    { id: 'crew', rail: 'Crew', k: '#ff94b6', phase: 2, when: 'Days 31 to 38', title: 'Small crews, real owners',
+    { id: 'crews', rail: 'Crew', k: '#ff94b6', phase: 2, when: 'Days 31 to 38', title: 'Small crews, real owners',
       body: 'I set up two or three small crews. Each crew has business people and technical people at the same table. The business owns the result. Champions in each team help their colleagues to use it.',
       me: ['Design the crews and the role of each person', 'Coach the product owners', 'Train the first group of champions'],
       you: ['Give people real time for this work', 'Choose champions whom others already trust'],
