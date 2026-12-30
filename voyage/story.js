@@ -85,7 +85,7 @@
   (function () {
     var f = $('talk'), msg = $('tmsg'), own = false;
     function val(n) { var c = f.querySelector('input[name=' + n + ']:checked'); return c ? c.value : ''; }
-    function fill() { if (own) return; msg.value = 'Hello Aamir,\n\nI want to speak to you about ' + val('why') + '.\n' + '\nBest time: ' + val('when') + '.\nBest method: ' + val('how') + '.\n\nRegards,\n'; link(); }
+    function fill() { if (own) return; msg.value = 'Hello Aamir,\n\n' + (val('why') === 'chat' ? 'I would like to have a chat with you' : 'I want to speak to you about ' + val('why')) + '.\n' + '\nBest time: ' + val('when') + '.\nBest method: ' + val('how') + '.\n\nRegards,\n'; link(); }
     function link() { $('twa').href = 'https://wa.me/447956831696?text=' + encodeURIComponent(msg.value); $('tsend').href = 'mailto:aamir@aamir.uk.com?subject=' + encodeURIComponent('Message from your website') + '&body=' + encodeURIComponent(msg.value); }
     f.addEventListener('change', function (e) { if (e.target !== msg) fill(); }); msg.addEventListener('input', function () { own = true; link(); }); f.addEventListener('submit', function (e) { e.preventDefault(); });
     $('tcopy').onclick = function () { copy(msg.value, $('tcopy'), 'Copy the message'); }; fill(); f.hidden = false;
