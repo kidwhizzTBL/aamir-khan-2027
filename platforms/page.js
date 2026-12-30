@@ -1,45 +1,20 @@
 /* The page: panel of the stage, the borders, the overlap, the agent check and the role chooser. */
 (function () {
   'use strict';
-  var D = window.PLAT, IC = window.ICON, SC = window.SCENE || {}, $ = function (i) { return document.getElementById(i); }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, A = null, H = null; document.documentElement.classList.add('js');
+  var D = window.PLAT, IC = window.ICON, $ = function (i) { return document.getElementById(i); }; document.documentElement.classList.add('js');
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (t === 'button') e.type = 'button'; return e; }
   function ic(n, c) { var s = el('span', 'icw' + (c ? ' ' + c : '')); s.innerHTML = IC.svg(n); return s; }
-  function wake() { if (A) A.wake(120); }
 
-  /* ================= the stage ================= */
-  var st = { p: 0, view: 0, step: 0, layer: -1, after: false }, panel = $('fpanel'), box = $('fbox'), tabs = [].slice.call(document.querySelectorAll('#ptabs button')), VN = [['Meet it', 'eye'], ['Follow a request', 'flow'], ['Look inside', 'blocks'], ['My value', 'target']], timer = 0;
-  function stop() { clearInterval(timer); timer = 0; }
-  function draw(focus) {
-    var p = D.P[st.p]; box.style.setProperty('--k', p.c); tabs.forEach(function (b, i) { b.setAttribute('aria-pressed', i === st.p); }); panel.textContent = '';
-    var vs = el('div', 'views'); vs.setAttribute('role', 'group'); vs.setAttribute('aria-label', 'Four ways to see ' + p.n); VN.forEach(function (v, i) { var b = el('button'); b.innerHTML = IC.svg(v[1]) + '<span>' + v[0] + '</span>'; b.setAttribute('aria-pressed', i === st.view); b.onclick = function () { act.view(i); var x = panel.querySelectorAll('.views button')[i]; x.focus({ preventScroll: true }); }; vs.append(b); }); panel.append(vs);
-    var body = el('div', 'vbody'); body.setAttribute('aria-live', 'polite'); panel.append(body); [meet, flow, inside, value][st.view](p, body); wake(); if (focus) { var f = panel.querySelector(focus); if (f) f.focus({ preventScroll: true }); }
-  }
+  /* ================= each platform in short ================= */
+  var st = { p: 0 }, panel = $('fpanel2'), tabs = [].slice.call(document.querySelectorAll('#ptabs button')), KEY = ['ms', 'aws', 'gg', 'sap', 'dbx'];
   function row(icon, k, x) { var d = el('div', 'irow'); d.append(ic(icon)); var t = el('div'); t.append(el('b', 0, k), el('p', 0, x)); d.append(t); return d; }
-  function next(t, f, cls) { var b = el('button', cls || 'btn', t); b.onclick = f; return b; }
-  function meet(p, b) { var h = el('h3', 0, p.n + ' is ' + p.like + '.'); b.append(h, el('p', 'saying', p.say), row('spark', 'Strong at', p.best), row('eye', 'Be careful', p.watch), row('question', 'Ask the supplier', p.q), row('target', 'What I do first', p.first)); var a = el('p', 'act'); a.append(next('Follow a request', function () { act.view(1); })); b.append(a); }
-  function flow(p, b) {
-    var s = p.f[st.step]; b.append(el('p', 'quoted', p.ask)); var d = el('div', 'fdots'); p.f.forEach(function (x, i) { var q = el('button'); q.innerHTML = IC.svg(x[0]); q.title = x[1]; q.setAttribute('aria-label', 'Step ' + (i + 1) + ': ' + x[2]); q.setAttribute('aria-pressed', i === st.step); if (i < st.step) q.className = 'past'; q.onclick = function () { stop(); act.step(i, 1); }; d.append(q); }); b.append(d);
-    var c = el('div', 'stepc'), t = el('div', 'steph'); t.append(ic(s[0], 'big')); var w = el('div'); w.append(el('span', 0, 'Step ' + (st.step + 1) + ' of 7, ' + s[1]), el('h3', 0, s[2])); t.append(w); c.append(t, el('p', 0, s[3])); var m = el('div', 'minebox'); m.append(ic('person')); var q = el('p'); q.append(el('b', 0, 'What I do here'), document.createTextNode(s[4])); m.append(q); c.append(m); b.append(c);
-    var a = el('p', 'act'), n = next(st.step < 6 ? 'Next step' : 'See my value', function () { stop(); if (st.step < 6) act.step(st.step + 1, '.act .btn'); else act.view(3); }); a.append(n); if (!calm) a.append(next(timer ? 'Stop' : st.step === 6 ? 'Play again' : 'Play all', function () { if (timer) { stop(); draw('.act .more'); } else { if (st.step === 6) st.step = 0; timer = setInterval(function () { if (st.step >= 6 || st.view !== 1) { stop(); draw(); } else act.step(st.step + 1); }, 4200); draw('.act .more'); if (A) A.show(); } }, 'more')); b.append(a);
+  function plat(i) {
+    st.p = i; var p = D.P[i], k = KEY[i]; panel.style.setProperty('--k', p.c); tabs.forEach(function (b, j) { b.setAttribute('aria-pressed', i === j); }); panel.textContent = ''; var a = el('div'), v = el('div'), u = el('ol', 'vals'), q = el('p', 'act');
+    a.append(el('h3', 0, p.n + ' is ' + p.like + '.'), el('p', 'saying', p.say), row('spark', 'Strong at', p.best), row('eye', 'Be careful', p.watch), row('question', 'Ask the supplier', p.q), row('target', 'What I do first', p.first)); v.append(el('h3', 0, 'What I change for you'));
+    p.v.forEach(function (x) { var li = el('li'), d = el('div'); li.append(ic('shield')); d.append(el('s', 0, x[0]), el('b', 0, x[1]), el('p', 0, 'We measure: ' + x[2].charAt(0).toLowerCase() + x[2].slice(1))); li.append(d); u.append(li); }); v.append(u);
+    if (window.__pm) { var b1 = el('button', 'btn', 'Open the ' + p.n + ' map'), b2 = el('button', 'txt', 'Follow a request'); b1.onclick = function () { window.__pm.start(k); }; b2.onclick = function () { window.__pm.start(k, 'request'); }; q.append(b1, b2); v.append(q); } panel.append(a, v);
   }
-  function inside(p, b) {
-    if (st.layer < 0) { b.append(el('h3', 0, 'Nine parts, the same for all five'), el('p', 'saying', 'I draw each supplier in the same way. Then you can compare them. Select a part.')); var u = el('ul', 'partlist'); D.layers.forEach(function (l, i) { var li = el('li'), q = el('button'); q.append(ic(l[2]), el('b', 0, l[0]), el('span', 0, p.L[i].length + ' services')); q.onclick = function () { act.layer(i, '.back'); }; li.append(q); u.append(li); }); b.append(u); return; }
-    var l = D.layers[st.layer], t = el('div', 'steph'); t.append(ic(l[2], 'big')); var w = el('div'); w.append(el('span', 0, p.n), el('h3', 0, l[0])); t.append(w); b.append(t, el('p', 'saying', l[1])); var s = el('ul', 'svc2'); p.L[st.layer].forEach(function (x) { var li = el('li'), d = el('div'); li.append(ic(x[2])); d.append(el('b', 0, x[0]), el('span', 0, x[1])); if (x[3]) d.append(el('em', 0, 'In phased release')); li.append(d); s.append(li); }); b.append(s); var a = el('p', 'act'); a.append(next('All nine parts', function () { act.layer(-1); }, 'more back')); if (st.layer < 8) a.append(next('Next: ' + D.layers[st.layer + 1][0], function () { act.layer(st.layer + 1, '.back'); }, 'more')); b.append(a);
-  }
-  function value(p, b) {
-    b.append(el('h3', 0, st.after ? 'After: one clear order' : 'Before: a tangle')); var g = el('div', 'pick sw'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Before or after'); ['Before', 'After'].forEach(function (t, i) { var q = el('button', 0, t); q.setAttribute('aria-pressed', !!i === st.after); q.onclick = function () { if (!!i !== st.after) act.flip(); panel.querySelectorAll('.sw button')[i].focus({ preventScroll: true }); }; g.append(q); }); b.append(g);
-    var u = el('ol', 'vals'); p.v.forEach(function (x) { var li = el('li'); if (!st.after) li.append(ic('stop', 'red'), el('p', 0, x[0])); else { li.append(ic('shield')); var d = el('div'); d.append(el('b', 0, x[1]), el('p', 0, 'We measure: ' + x[2].charAt(0).toLowerCase() + x[2].slice(1))); li.append(d); } u.append(li); }); b.append(u); var a = el('p', 'act'); a.append(st.after ? next('Meet ' + D.P[(st.p + 1) % 5].n, function () { act.open((st.p + 1) % 5); }) : next('Show what I change', act.flip)); if (st.after) { var l = el('a', 'txt', 'Talk to me about ' + p.n); l.href = 'https://wa.me/447956831696?text=' + encodeURIComponent('Hello Aamir, I saw your platforms page. I would like to talk about ' + p.n + '.'); l.target = '_blank'; l.rel = 'noopener'; a.append(l); } b.append(a);
-  }
-  var act = {
-    open: function (i) { stop(); st.p = i; st.view = 0; st.step = 0; st.layer = -1; st.after = false; draw(); if (A) A.enter(); }, view: function (i) { stop(); st.view = i; if (i === 1) st.step = 0; if (i === 2) st.layer = -1; if (i === 3) st.after = false; draw(); if (A) A.show(); },
-    step: function (i, f) { st.step = i; draw(f === 1 ? '.fdots [aria-pressed=true]' : f); }, layer: function (i, f) { st.layer = i; draw(f); }, flip: function () { st.after = !st.after; if (A && st.after) A.burst(window.FK.V(0, 8, 0), 60, [0x5cdcc9, 0xffb454, 0xfdf0dc]); draw(); }
-  };
-  tabs.forEach(function (b, i) { b.onclick = function () { act.open(i); }; });
-  function go(i) { act.open(i); $('platformset').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); }
-  try { H = SC.hero && SC.hero($('herocv'), $('hero'), $('herotags'), go); } catch (e) { console.warn('3D view unavailable', e); } try { A = SC.stage && SC.stage($('floorcv'), box, $('floortags'), st, act); } catch (e) { console.warn('3D view unavailable', e); A = null; }
-  if (!H) $('hero').classList.add('flat'); if (!A) box.classList.add('flat'); draw();
-  var ht = box.querySelector('.hint'); if (A && ht) { new IntersectionObserver(function (e) { ht.classList.toggle('on', e[e.length - 1].isIntersecting); }, { threshold: .3 }).observe(box); ht.onclick = function () { act.view((st.view + 1) % 4); ht.classList.add('used'); }; box.addEventListener('pointerdown', function () { ht.classList.add('used'); }); }
-  document.querySelectorAll('[data-open]').forEach(function (a) { a.onclick = function (e) { e.preventDefault(); go(+a.dataset.open); }; });
+  tabs.forEach(function (b, i) { b.onclick = function () { plat(i); }; }); plat(0);
 
   /* ================= seven borders ================= */
   var bi = 0, fixed = false, bl = $('bline'), bs = [].slice.call(bl.querySelectorAll('button'));
@@ -67,5 +42,5 @@
   function role(i) { var r = D.roles[i], o = $('roleout'); [].forEach.call(rb.children, function (b, j) { b.setAttribute('aria-pressed', i === j); }); o.textContent = ''; [['question', 'You ask', r[2], 'q'], ['hand', 'I do', r[3] + '.', ''], ['box', 'You get', r[4] + '.', ''], ['gauge', 'We measure', r[5] + '.', 'm']].forEach(function (x) { var li = el('li', x[3]); li.append(ic(x[0], 'big'), el('span', 0, x[1]), el('p', 0, x[2])); o.append(li); }); $('rolewa').href = 'https://wa.me/447956831696?text=' + encodeURIComponent('Hello Aamir, I saw your platforms page. ' + r[0] + '. My question: ' + r[2]); } role(0);
 
   var py = scrollY, top = document.querySelector('.top'); addEventListener('scroll', function () { var y = scrollY; if (Math.abs(y - py) > 6) { top.classList.toggle('away', y > py && y > 300); py = y; } }, { passive: true });
-  window.__plat = { act: act, st: st, A: function () { return A; }, H: function () { return H; }, border: border };
+  window.__plat = { open: plat, border: border };
 })();

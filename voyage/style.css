@@ -436,6 +436,11 @@ li:first-child>.lk{border-top:0}.lks [hidden]{display:none}
 @media (max-width:560px){.steer button span{display:none}.steer button{width:56px;padding:0;justify-content:center}}
 .ship img{object-position:50% 50%}
 /* one more menu item: smaller screens show fewer */
-@media (max-width:1340px){header.top nav a[href="#cv"],header.top nav a[href="#learning"]{display:none}}
-@media (max-width:1160px){header.top nav a[href="#writing"],header.top nav a[href="#brain"]{display:none}}
+@media (max-width:1700px){header.top nav a[href="#governance"]{display:none}}
+@media (max-width:1560px){header.top nav a[href="#cv"],header.top nav a[href="#learning"]{display:none}}
+@media (max-width:1300px){header.top nav a[href="#writing"],header.top nav a[href="#brain"]{display:none}}
 @media (max-width:1040px){header.top nav a[href="#governance"],header.top nav a[href="#companies"],header.top nav a[href="explorer/"]{display:none}}
+/* the map of the AI platforms */
+#platforms{position:relative;padding:0;min-height:min(100vh,940px);display:flex;align-items:center;overflow:hidden;background:#0b1033}.pfpic{position:absolute;inset:0;display:block}.pfpic img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}.pfpic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1033f0 0,#0b1033c9 26%,#0b103300 52%),linear-gradient(#0b1033 0,#0b103300 14% 84%,#0b1033)}
+.pftext{position:relative;width:min(43vw,620px);margin-left:max(var(--pad),calc((100% - 1400px)/2 + var(--pad)));padding:90px 0}.pftext h2 span{display:block;color:var(--amber)}.pfgo{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}.pfgo a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 15px;border-radius:11px;border:1.5px solid #6771bd;background:#141a47d9;color:var(--cream);text-decoration:none;font-weight:640;font-size:16px}.pfgo a::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--k)}.pfgo a:hover{border-color:var(--k)}
+@media (max-width:850px){#platforms{display:block;min-height:0}.pfpic{position:relative;height:auto;aspect-ratio:1.02}.pfpic img{object-position:86% 50%}.pfpic::after{background:linear-gradient(#0b1033 0,#0b103300 14% 76%,#0b1033)}.pftext{width:auto;margin:0;padding:8px var(--pad) 70px}}

@@ -1,9 +1,9 @@
 /* The living map: eight glass layers, 57 small models and 63 links with moving data. Three.js r160, all geometry generated here. */
 (function () {
   'use strict';
-  var T = window.THREE, D = window.ATLAS; if (!T || !D) return;
-  var HEX = [0x6c86ff, 0x46b4ff, 0x4fd6c2, 0xb39bff, 0xff7fa8, 0xff9a6b, 0xffb454, 0xfff1d8], CSS = ['#8fa4ff', '#6cc4ff', '#5cdcc9', '#b9a4ff', '#ff94b6', '#ffa57c', '#ffb454', '#fff1d8'];
-  var NAMES = ['Network and security', 'Cloud and storage', 'Data', 'Connections', 'Applications', 'Channels', 'Business', 'Change projects'];
+  var T = window.THREE; if (!T) return;
+  var HEX0 = [0x6c86ff, 0x46b4ff, 0x4fd6c2, 0xb39bff, 0xff7fa8, 0xff9a6b, 0xffb454, 0xfff1d8], CSS0 = ['#8fa4ff', '#6cc4ff', '#5cdcc9', '#b9a4ff', '#ff94b6', '#ffa57c', '#ffb454', '#fff1d8'];
+  var NAMES0 = ['Network and security', 'Cloud and storage', 'Data', 'Connections', 'Applications', 'Channels', 'Business', 'Change projects'];
   var PW = 42, PD = 17.5, SC = 1.34;
   function clamp(x, a, b) { return Math.min(b, Math.max(a, x)); }
   function sm(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
@@ -73,8 +73,8 @@
   } };
 
   window.createAtlas = function (canvas, opt) {
-    opt = opt || {}; var small = Math.min(innerWidth, innerHeight) < 620, dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75), R;
-    try { R = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
+    opt = opt || {}; var D = opt.data || window.ATLAS; if (!D) return null; var CSS = opt.css || CSS0, NAMES = opt.names || NAMES0, HEX = opt.css ? opt.css.map(function (c) { return parseInt(c.slice(1), 16); }) : HEX0, LN = D.layers.length, MID = (LN - 1) / 2, ROW = (Math.ceil(LN / 2) - 1) / 2, small = Math.min(innerWidth, innerHeight) < 620, dpr = Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75), R;
+    try { R = opt.renderer || new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
     R.setPixelRatio(dpr); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; R.setClearColor(0, 0);
     var scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 1, 900), W = 1, H = 1, portrait = false;
     scene.add(new T.HemisphereLight(0xcfd6ff, 0x3a2a78, 1.7)); var sun = new T.DirectionalLight(0xffdcb0, 2.6); sun.position.set(-30, 60, 40); scene.add(sun); var rim = new T.DirectionalLight(0x8f7bff, 1.6); rim.position.set(40, 10, -40); scene.add(rim);
@@ -98,7 +98,7 @@
     var slab = new T.ExtrudeGeometry(rr(PW, PD, 1.6), { depth: .34, bevelEnabled: false, curveSegments: 8 }).rotateX(-PI / 2).translate(0, -.34, 0), lip = new T.ExtrudeGeometry(rr(PW + .16, PD + .16, 1.68), { depth: .12, bevelEnabled: false, curveSegments: 8 }).rotateX(-PI / 2).translate(0, -.28, 0), rimG = (function () { var o = rr(PW + .3, PD + .3, 1.75); o.holes.push(rr(PW - .02, PD - .02, 1.6)); return new T.ExtrudeGeometry(o, { depth: .16, bevelEnabled: false, curveSegments: 8 }).rotateX(-PI / 2).translate(0, -.26, 0); })();
 
     var nodes = [], by = {}, layers = D.layers.map(function (l, i) {
-      var g = new T.Group(), body = new T.Group(), n = l.length, two = n > 5, back = two ? Math.ceil(n / 2 - .01) : n, list; if (i === 6) back = 6;
+      var g = new T.Group(), body = new T.Group(), n = l.length, two = n > 5, back = two ? Math.ceil(n / 2 - .01) : n, list; if (i === 6 && !opt.data) back = 6;
       list = l.map(function (d, j) { var r = two && j >= back ? 1 : 0, m = r ? n - back : back, q = r ? j - back : j, sp = Math.min(two ? 6.6 : 8, 39.5 / m); return by[d[0]] = { id: d[0], name: d[1], fact: d[2], model: d[3], step: d[4], layer: i, x: (q - (m - 1) / 2) * sp, z: two ? (r ? 3.2 : -5.5) : -.9, k: 0, lit: 1, on: 1 }; });
       var mat = new T.MeshBasicMaterial({ color: new T.Color(0x15174f).lerp(new T.Color(HEX[i]), .1), transparent: true, opacity: .93, toneMapped: false }), edge = new T.MeshBasicMaterial({ color: HEX[i], transparent: true, toneMapped: false }), top = new T.MeshBasicMaterial({ map: plateTex(i, list), transparent: true, depthWrite: false, toneMapped: false });
       var a = new T.Mesh(slab, mat), b = new T.Mesh(lip, edge), c = new T.Mesh(new T.PlaneGeometry(PW, PD).rotateX(-PI / 2).translate(0, .015, 0), top); var fr = new T.Mesh(rimG, new T.MeshBasicMaterial({ color: HEX[i], transparent: true, toneMapped: false })); fr.visible = false; body.add(a, b, c, fr); c.renderOrder = 1;
@@ -109,15 +109,15 @@
     var SEG = small ? 34 : 52, rg = (function () { var k = [], ix = []; for (var i = 0; i <= SEG; i++) { k.push(i / SEG, -1, i / SEG, 1); if (i < SEG) { var a = i * 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } } var g = new T.BufferGeometry(); g.setAttribute('k', new T.Float32BufferAttribute(k, 2)); g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(k.length / 2 * 3), 3)); g.setIndex(ix); return g; })();
     var links = D.links.map(function (l, i) {
       var a = by[l[0]], b = by[l[1]], u = { a: { value: new T.Vector3() }, b: { value: new T.Vector3() }, c0: { value: new T.Vector3() }, c1: { value: new T.Vector3() }, w: { value: .5 }, ca: { value: new T.Color(CSS[a.layer]) }, cb: { value: new T.Color(CSS[b.layer]) }, o: { value: 0 }, t: { value: 0 }, h: { value: hash(i + .5) }, s: { value: .16 + hash(i) * .1 }, g: { value: 1 } };
-      var m = new T.Mesh(rg, new T.ShaderMaterial({ uniforms: u, vertexShader: RV, fragmentShader: RF, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending })); m.frustumCulled = false; m.renderOrder = 3; scene.add(m); return { a: a, b: b, words: l[2], step: l[3], u: u, m: m, o: 0, want: 0 };
+      var m = new T.Mesh(rg, new T.ShaderMaterial({ uniforms: u, vertexShader: RV, fragmentShader: RF, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending })); m.frustumCulled = false; m.renderOrder = 3; scene.add(m); return { a: a, b: b, words: l[2], step: l[3], u: u, m: m, o: 0, want: 0, hid: !!l[4], tag: l[5] };
     });
 
     /* what the page asks for, and what the scene shows now */
-    var S = { grow: 8, gap: 5, step: 3, az: -.5, el: .36, dist: 150, y: .5, x: 0, focus: -1, sel: null, trace: null, breathe: 0, spin: 0, free: false, shape: 'stack', spread: 1, glass: .93, hide: {}, out: -1, inside: null, links: true, z: 0, ox: null, oy: 0, lean: 15, tagmax: 1e4 }, C = { grow: 0, gap: 1.2, step: 3, az: -.95, el: .5, dist: 190, y: 4, x: 0, z: 0, spread: 1, glass: .93, ox: null, oy: 0 }, FR = { st: 0, fl: 0 }, IN = null, drag = { az: 0, el: 0, z: 1, a: 0, e: 0, zz: 1 }, clock = 0, first = true;
+    var S = { grow: LN, gap: 5, step: 3, az: -.5, el: .36, dist: 150, y: .5, x: 0, focus: -1, sel: null, trace: null, breathe: 0, spin: 0, free: false, shape: 'stack', spread: 1, glass: .93, hide: {}, out: -1, inside: null, links: true, z: 0, ox: null, oy: 0, lean: 15, tagmax: 1e4 }, C = { grow: 0, gap: 1.2, step: 3, az: -.95, el: .5, dist: 190, y: 4, x: 0, z: 0, spread: 1, glass: .93, ox: null, oy: 0 }, FR = { st: 0, fl: 0 }, IN = null, drag = { az: 0, el: 0, z: 1, a: 0, e: 0, zz: 1 }, clock = 0, first = true;
     function resize() { W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; portrait = W / H < .85; R.setSize(W, H, false); cam.aspect = W / H; var off = opt.offset === undefined ? .19 : opt.offset; if (S.free) cam.setViewOffset(W, H, W * (C.ox || 0), H * C.oy, W, H); else if (portrait) cam.setViewOffset(W, H, 0, H * (opt.lift || .2), W, H); else cam.setViewOffset(W, H, -W * off, 0, W, H); cam.updateProjectionMatrix(); }
     var P = new T.Vector3(), Q = new T.Vector3(), look = new T.Vector3();
     /* where a layer stands: one above the other, on stairs, or side by side on one floor */
-    function spot(i, gap, sp, st, fl, out) { var k = 1 - st - fl; return [fl * (i % 2 ? .5 : -.5) * PW * sp * 1.07 + st * (i - 3.5) * S.lean * sp, i * gap * k + st * (i * gap * .72), st * (3.5 - i) * PD * sp * (S.lean ? .8 : 1.02) + fl * (1.5 - (i >> 1)) * PD * sp * (1 + 5.2 / PD / sp) + k * out * PD * sp * 1.04]; }
+    function spot(i, gap, sp, st, fl, out) { var k = 1 - st - fl; return [fl * (i % 2 ? .5 : -.5) * PW * sp * 1.07 + st * (i - MID) * S.lean * sp, i * gap * k + st * (i * gap * .72), st * (MID - i) * PD * sp * (S.lean ? .8 : 1.02) + fl * (ROW - (i >> 1)) * PD * sp * (1 + 5.2 / PD / sp) + k * out * PD * sp * 1.04]; }
     /* the parts of one component, on a round stage above its layer */
     var PSP = [[-8.4, -1.2], [-3.7, 5.6], [3.7, 5.6], [8.4, -1.2]], RISE = 13;
     function inside(id, parts) {
@@ -136,7 +136,7 @@
     function drop(I) { scene.remove(I.g); I.g.traverse(function (m) { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); }); I.rings.forEach(function (r) { scene.remove(r.q); r.q.material.dispose(); }); }
     function render(dt, still) {
       dt = Math.min(dt, .06); clock += still ? 0 : dt; var e = still ? 1 : 1 - Math.exp(-dt * 2.6), f = still ? 1 : 1 - Math.exp(-dt * 5), i;
-      C.grow = still ? S.grow : C.grow + clamp(S.grow - C.grow, -dt * 9, dt * (first ? 4.2 : 2)); if (C.grow > 7.98) first = false;
+      C.grow = still ? S.grow : C.grow + clamp(S.grow - C.grow, -dt * 9, dt * (first ? 4.2 : 2)); if (C.grow > LN - .02) first = false;
       var ee = still ? 1 : S.free ? 1 - Math.exp(-dt * (S.quick ? 14 : 4.2)) : e; ['gap', 'az', 'el', 'dist', 'y', 'x', 'z'].forEach(function (k) { C[k] += (S[k] - C[k]) * ee; }); ['spread', 'glass'].forEach(function (k) { C[k] += (S[k] - C[k]) * f; }); FR.st += ((S.shape === 'stairs' ? 1 : 0) - FR.st) * (still ? 1 : f * .7); FR.fl += ((S.shape === 'flat' ? 1 : 0) - FR.fl) * (still ? 1 : f * .7);
       if (S.free) { if (C.ox === null) C.ox = -(opt.offset === undefined ? .19 : opt.offset); C.ox += (S.ox - C.ox) * f; C.oy += (S.oy - C.oy) * f; cam.setViewOffset(W, H, W * C.ox, H * C.oy, W, H); } C.step += still ? S.step - C.step : clamp(S.step - C.step, -dt * 1.1, dt * 1.1);
       drag.a += (drag.az - drag.a) * f; drag.e += (drag.el - drag.e) * f; drag.zz += (drag.z - drag.zz) * f;
@@ -152,7 +152,7 @@
         });
       });
       links.forEach(function (l) {
-        var u = l.u, a = l.a, b = l.b, vis = Math.min(sm(.75, 1, layers[a.layer].v), sm(.75, 1, layers[b.layer].v)) * layers[a.layer].show * layers[b.layer].show * (ins ? 0 : 1) * (C.step >= l.step - .35 ? 1 : 0), on = tr ? (tr[a.id] && tr[b.id] && (!S.pairs || S.pairs[a.id + b.id] || S.pairs[b.id + a.id]) ? 1.7 : S.links ? .05 : 0) : !S.links ? 0 : S.focus < 0 ? (S.free ? (S.shape === 'flat' ? .26 : .45) : .62) : a.layer === S.focus || b.layer === S.focus ? 1 : .14;
+        var u = l.u, a = l.a, b = l.b, vis = Math.min(sm(.75, 1, layers[a.layer].v), sm(.75, 1, layers[b.layer].v)) * layers[a.layer].show * layers[b.layer].show * (ins ? 0 : 1) * (C.step >= l.step - .35 ? 1 : 0), on = tr ? (tr[a.id] && tr[b.id] && (!S.pairs || S.pairs[a.id + b.id] || S.pairs[b.id + a.id]) ? 1.7 : S.links && !l.hid ? .05 : 0) : !S.links || l.hid ? 0 : S.focus < 0 ? (S.free ? (S.shape === 'flat' ? .26 : .45) : .62) : a.layer === S.focus || b.layer === S.focus ? 1 : .14;
         l.o += (vis * on - l.o) * f; l.m.visible = l.o > .01; if (!l.m.visible) return; var hot = tr && on > 1; u.o.value = l.o; u.t.value = clock * (hot ? 1.9 : 1); u.w.value = (hot ? 1.05 : .62) * (S.free ? clamp(C.dist / 120, .22, 1.2) : 1); l.m.material.depthTest = !hot; l.m.renderOrder = hot ? 6 : 3; u.g.value = 1.01;
         var up = b.w.y - a.w.y, same = Math.abs(a.layer - b.layer) === 0; u.a.value.copy(a.w); u.b.value.copy(b.w); if (S.free && Math.abs(up) < 5) { var ar = Math.min(13, 3 + P.copy(a.w).distanceTo(b.w) * .16); u.c0.value.copy(a.w).lerp(b.w, .22).y += ar; u.c1.value.copy(b.w).lerp(a.w, .22).y += ar; } else if (same) { u.c0.value.copy(a.w).y += 5; u.c1.value.copy(b.w).y += 5; } else { var bow = Math.abs(a.layer - b.layer) > 1 ? 1.16 : 1; u.c0.value.set(a.w.x * bow, a.w.y + up * .42, a.w.z * bow); u.c1.value.set(b.w.x * bow, b.w.y - up * .42, b.w.z * bow); }
         if (S.flip && S.flip[a.id + b.id]) { P.copy(u.a.value); u.a.value.copy(u.b.value); u.b.value.copy(P); P.copy(u.c0.value); u.c0.value.copy(u.c1.value); u.c1.value.copy(P); }
@@ -185,8 +185,9 @@
     function project(o, up) { P.copy(o.w); P.y += up || 4.2; P.project(cam); return { x: (P.x + 1) / 2 * W, y: (1 - P.y) / 2 * H, on: P.z < 1 }; }
     function corner(l, x, z) { return P.set(PW / 2 * x * l.g.scale.x, 0, PD / 2 * z * l.g.scale.z).applyAxisAngle(l.g.up, l.g.rotation.y).add(l.g.position).project(cam); }
     function edgeOf(i, left) { var l = layers[i], a, x, y; if (S.free && S.shape === 'flat') { a = corner(l, -1, 1); return { x: (a.x + 1) / 2 * W - 6, y: (1 - a.y) / 2 * H + (W < 851 ? 0 : 10), v: l.v }; } a = corner(l, left ? -1 : 1, 1); x = a.x; y = a.y; if (!left) { a = corner(l, 1, -1); if (a.x > x) { x = a.x; y = a.y; } } return { x: (x + 1) / 2 * W, y: (1 - y) / 2 * H, v: l.v }; }
-    function near(id, deep) { var out = {}; out[id] = 1; links.forEach(function (l) { if (l.a.id === id) out[l.b.id] = 1; if (l.b.id === id) out[l.a.id] = 1; }); return out; }
+    function near(id, deep) { var out = {}; out[id] = 1; links.forEach(function (l) { if (l.hid) return; if (l.a.id === id) out[l.b.id] = 1; if (l.b.id === id) out[l.a.id] = 1; }); return out; }
     resize();
-    return { inside: inside, pickLayer: pickLayer, pickPart: pickPart, partAt: partAt, under: under, ground: ground, axes: axes, box: box, fit: fit, home: home, IN: function () { return IN; }, RISE: RISE, size: function () { return { w: W, h: H }; }, S: S, C: C, drag: drag, render: render, resize: resize, pick: pick, project: project, edgeOf: edgeOf, near: near, nodes: nodes, by: by, links: links, layers: layers, names: NAMES, css: CSS, lower: function () { if (dpr > 1) { dpr = Math.max(1, dpr - .35); R.setPixelRatio(dpr); resize(); } }, retext: function () { layers.forEach(function (l, i) { l.mats[2].map.dispose(); l.mats[2].map = plateTex(i, l.list); }); } };
+    function dispose() { if (IN) drop(IN); old.forEach(drop); scene.traverse(function (m) { if (m.geometry) m.geometry.dispose(); if (m.material) { if (m.material.map) m.material.map.dispose(); m.material.dispose(); } }); }
+    return { renderer: R, dispose: dispose, inside: inside, pickLayer: pickLayer, pickPart: pickPart, partAt: partAt, under: under, ground: ground, axes: axes, box: box, fit: fit, home: home, IN: function () { return IN; }, RISE: RISE, size: function () { return { w: W, h: H }; }, S: S, C: C, drag: drag, render: render, resize: resize, pick: pick, project: project, edgeOf: edgeOf, near: near, nodes: nodes, by: by, links: links, layers: layers, names: NAMES, css: CSS, lower: function () { if (dpr > 1) { dpr = Math.max(1, dpr - .35); R.setPixelRatio(dpr); resize(); } }, retext: function () { layers.forEach(function (l, i) { l.mats[2].map.dispose(); l.mats[2].map = plateTex(i, l.list); }); } };
   };
 })();
