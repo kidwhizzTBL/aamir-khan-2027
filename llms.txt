@@ -22,6 +22,7 @@ Contact: aamir@aamir.uk.com, WhatsApp +44 7956 831 696, https://www.linkedin.com
 
 ## Guides and 3D models
 
+- [AI visibility](https://kidwhizztbl.github.io/aamir-khan-2027/ai-visibility/): five layers that help AI assistants find and name you
 - [The living map](https://kidwhizztbl.github.io/aamir-khan-2027/voyage/atlas/): eight layers of one organisation
 - [Five AI platforms](https://kidwhizztbl.github.io/aamir-khan-2027/platforms/): Microsoft, AWS, Google, SAP and Databricks, and how they connect
 - [AI factory](https://kidwhizztbl.github.io/aamir-khan-2027/voyage/factory/): nine stops and 90 days from idea to production
