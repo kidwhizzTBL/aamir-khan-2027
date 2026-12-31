@@ -30,6 +30,8 @@ Contact: aamir@aamir.uk.com, WhatsApp +44 7956 831 696, https://www.linkedin.com
 - [AI factory](https://kidwhizztbl.github.io/aamir-khan-2027/voyage/factory/): nine stops and 90 days from idea to production
 - [Guide to enterprise architecture](https://kidwhizztbl.github.io/aamir-khan-2027/ea/)
 - [Guide to data governance](https://kidwhizztbl.github.io/aamir-khan-2027/governance/)
+- [Index of this website](https://kidwhizztbl.github.io/aamir-khan-2027/find/): all services, guides, maps and pages, with a search and an A to Z
+- [36 recommendations](https://kidwhizztbl.github.io/aamir-khan-2027/voices/): short quotes from managers, clients, suppliers and colleagues on LinkedIn
 - [Architecture that earns its keep](https://kidwhizztbl.github.io/aamir-khan-2027/architecture/): an interactive guide to the TOGAF stack: the wheel, 33 parts in 8 layers, workflows, what-if tests, the review board, reuse, the roadmap and the value
 - [The architecture map](https://kidwhizztbl.github.io/aamir-khan-2027/architecture/map/): the same 33 parts on one full-screen 3D map
 - [Guide to cyber security](https://kidwhizztbl.github.io/aamir-khan-2027/security/): 24 technologies, security flows, attacks, one server and four waves

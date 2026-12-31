@@ -1,0 +1,7 @@
+/* 36 voices */
+.voice{padding:20px 24px!important;min-height:150px}.voice p{font-size:clamp(21px,1.75vw,28px);font-weight:620;line-height:1.28}.voice footer,.vq footer{padding:0;margin:8px 0 0;background:none;text-align:left;color:#ffd9a0;font-size:15.5px;font-weight:600}
+.vall{position:relative;z-index:2;pointer-events:auto;padding:clamp(60px,8vw,120px) clamp(20px,4.6vw,76px);background:linear-gradient(#0b103300,#12164b 90px,#0b1033)}.vall h2{font-size:clamp(30px,3.2vw,50px)}.vsv{margin-top:70px}
+.vh3{display:flex;align-items:center;gap:14px;margin:40px 0 14px;font-size:27px}.vh3 .gi{width:66px;height:66px}.vh3 small{color:#ffc77c;font-size:.8em;margin-left:6px}
+.vlist{columns:3 320px;column-gap:14px}.vq{break-inside:avoid;margin:0 0 14px;padding:16px 20px;border-radius:4px 20px 20px 20px;background:linear-gradient(155deg,#3d46a6,#20276f)}.vq p{font-size:19px;font-weight:600;line-height:1.32}
+@media (max-width:899px){.voice{min-height:0}.vh3{font-size:22px}}
+.no3d #start{background:linear-gradient(90deg,#0b1033 30%,#0b103366 60%,#0b103300),url(poster.jpg) 70% 40%/cover}
