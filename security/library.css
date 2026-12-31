@@ -1,0 +1,1235 @@
+/* The library: all 24 capabilities, setup steps, products, sources. */
+.lib {
+  --night: #0b1033;
+  --night2: #141a47;
+  --cream: #fdf6ec;
+  --mist: #c5cbe6;
+  --amber: #ffb454;
+  --teal: #5cf0dc;
+  --coral: #ff7f6b;
+  --line: #343c78;
+  --edge: #5a64ad;
+  --ink: #10233a;
+}
+
+
+.lib,
+.lib * {
+  box-sizing: border-box;
+}
+
+dialog.lib {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--night);
+  color: var(--cream);
+  font-family: Archivo, "Arial", sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color-scheme: dark;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.lib:not([open]) {
+  display: none;
+}
+
+dialog.lib[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.lib::backdrop {
+  background: #06091ee6;
+}
+
+.lib.lib-fallback {
+  z-index: 2147483000;
+}
+
+.lib a {
+  color: var(--amber);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.lib a:hover {
+  color: #ffd89a;
+}
+
+.lib button,
+.lib input,
+.lib select {
+  font: inherit;
+  font-size: 16px;
+}
+
+.lib button,
+.lib select,
+.lib input[type="search"] {
+  min-height: 46px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+.lib button {
+  padding: 9px 15px;
+  background: var(--night2);
+  color: var(--cream);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.lib button:hover {
+  background: #222b64;
+  border-color: var(--amber);
+}
+
+.lib button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.lib :is(a, button, input, select, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.lib :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--cream);
+  font-weight: 680;
+  font-stretch: 118%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lib h1 {
+  margin: 0 0 18px;
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+}
+
+.lib h2 {
+  margin: 0 0 22px;
+  font-size: clamp(27px, 2.8vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.lib h3 {
+  margin: 0 0 14px;
+  font-size: 23px;
+  line-height: 1.25;
+}
+
+.lib h4,
+.lib h5,
+.lib h6 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.lib p {
+  max-width: 76ch;
+  margin: 0 0 16px;
+  overflow-wrap: anywhere;
+}
+
+.lib ul,
+.lib ol {
+  margin: 0;
+  padding-left: 25px;
+}
+
+.lib li {
+  padding-left: 3px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.lib-header {
+  position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  border-bottom: 1px solid var(--edge);
+  background: var(--night2);
+}
+
+.lib-header-inner {
+  max-width: 1400px;
+  margin: auto;
+  padding: 14px clamp(20px, 4.6vw, 66px) 0;
+}
+
+.lib-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.lib-brand {
+  flex: 0 1 245px;
+  min-width: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lib-brand span {
+  display: block;
+  color: var(--mist);
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.lib-search-form {
+  display: flex;
+  flex: 1 1 340px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lib input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 13px;
+  background: var(--night);
+  color: var(--cream);
+}
+
+.lib input::placeholder {
+  color: var(--mist);
+  opacity: 1;
+}
+
+.lib-close {
+  flex: 0 0 auto;
+}
+
+.lib-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 13px 0 11px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) var(--night2);
+}
+
+.lib-tabs a {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-height: 46px;
+  align-items: center;
+  padding: 8px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--mist);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lib-tabs a:hover {
+  color: var(--cream);
+  border-color: var(--edge);
+}
+
+.lib-tabs a[aria-current="page"] {
+  color: #2a1230;
+  border-color: #ffd08a;
+  background: linear-gradient(130deg, #ffd08a, #ff9f62);
+  box-shadow: inset 0 1px #ffffff99;
+}
+
+.lib-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--edge) var(--night);
+  scrollbar-gutter: stable;
+}
+
+.lib-main {
+  width: 100%;
+  max-width: 1400px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 36px clamp(20px, 4.6vw, 66px) 70px;
+}
+
+.lib-main:focus,
+.lib-main:focus-visible {
+  outline: none;
+}
+
+.lib-page-head {
+  padding-bottom: 18px;
+}
+
+.lib-kicker,
+.lib-meta,
+.lib-muted,
+.lib-caption {
+  color: var(--mist);
+  font-size: 15px;
+}
+
+.lib-kicker {
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+.lib-lead {
+  max-width: 65ch;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.lib-actions,
+.lib-cap-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lib-actions {
+  margin-top: 8px;
+}
+
+.lib-actions button {
+  padding: 6px 12px;
+}
+
+.lib-cap-links a,
+.lib-action-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--night2);
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.lib-cap-links a:hover,
+.lib-action-link:hover {
+  background: #222b64;
+  border-color: var(--amber);
+}
+
+.lib-toc {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 30px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--edge);
+  background: var(--night);
+  scrollbar-width: thin;
+}
+
+.lib-toc button {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.lib-section,
+.lib-item,
+.lib-vendor-entry,
+.lib-details,
+.lib :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: 104px;
+}
+
+.lib-section {
+  margin-top: 54px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.lib-section > :last-child,
+.lib-item > :last-child,
+.lib-field > :last-child {
+  margin-bottom: 0;
+}
+
+.lib-section:first-of-type {
+  margin-top: 28px;
+}
+
+.lib-reading {
+  max-width: 82ch;
+}
+
+.lib-note {
+  max-width: 82ch;
+  margin: 20px 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--amber);
+  background: var(--night2);
+}
+
+.lib-note p:last-child {
+  margin-bottom: 0;
+}
+
+.lib-warning {
+  color: var(--coral);
+}
+
+.lib-good {
+  color: var(--teal);
+}
+
+.lib-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.lib-filter {
+  display: block;
+  min-width: 0;
+  font-size: 15px;
+  color: var(--mist);
+}
+
+.lib-filter select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  padding: 9px 30px 9px 10px;
+  background: var(--night2);
+  color: var(--cream);
+}
+
+.lib-domain {
+  margin-top: 40px;
+}
+
+.lib-domain > h2 {
+  color: var(--amber);
+  font-size: 27px;
+}
+
+.lib-cap-row,
+.lib-search-result,
+.lib-item,
+.lib-vendor-entry {
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lib-cap-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.5fr);
+  gap: 25px;
+}
+
+.lib-cap-row h3 {
+  font-size: 20px;
+}
+
+.lib-cap-row h3 a {
+  display: inline-block;
+  padding: 5px 0;
+}
+
+.lib-cap-row p:last-child {
+  margin-bottom: 0;
+}
+
+.lib-cap-row .lib-meta {
+  margin-top: 8px;
+}
+
+.lib-fields {
+  margin: 0;
+}
+
+.lib-field {
+  display: grid;
+  grid-template-columns: minmax(125px, 175px) minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lib-field:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lib-field dt {
+  font-size: 15px;
+  color: var(--mist);
+  font-weight: 600;
+}
+
+.lib-field dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.lib-field dd p:last-child {
+  margin-bottom: 0;
+}
+
+.lib-field dd .lib-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.lib-field dd .lib-field {
+  grid-template-columns: minmax(85px, 125px) minmax(0, 1fr);
+}
+
+.lib-subgroup {
+  margin: 25px 0;
+}
+
+.lib-steps {
+  max-width: 82ch;
+  counter-reset: lib-step;
+  padding-left: 0 !important;
+  list-style: none;
+}
+
+.lib-steps > li {
+  position: relative;
+  min-height: 54px;
+  margin: 0;
+  padding: 22px 0 22px 56px;
+  border-top: 1px solid var(--line);
+  counter-increment: lib-step;
+}
+
+.lib-steps > li::before {
+  content: counter(lib-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 23px;
+  color: var(--amber);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.lib-proof {
+  color: var(--mist);
+  font-size: 16px;
+}
+
+.lib-proof strong {
+  color: var(--cream);
+}
+
+.lib-table-box {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--edge) var(--night);
+}
+
+.lib table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.lib caption {
+  padding: 14px 16px;
+  background: var(--night2);
+  color: var(--mist);
+  font-size: 15px;
+  text-align: left;
+}
+
+.lib th,
+.lib td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.lib thead th {
+  background: var(--night2);
+  color: var(--cream);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lib tbody th {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.lib tr:last-child > :is(th, td) {
+  border-bottom: 0;
+}
+
+.lib td p {
+  margin-bottom: 8px;
+}
+
+.lib td p:last-child {
+  margin-bottom: 0;
+}
+
+.lib-market-table {
+  min-width: 1000px;
+}
+
+.lib-matrix {
+  min-width: 980px;
+  table-layout: fixed;
+}
+
+.lib-matrix th:first-child {
+  width: 24%;
+}
+
+.lib-kpi-table {
+  min-width: 620px;
+}
+
+.lib-vendor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 28px;
+}
+
+.lib-vendor {
+  min-width: 0;
+  padding-top: 22px;
+  border-top: 2px solid var(--edge);
+}
+
+.lib-vendor h3 {
+  color: var(--amber);
+}
+
+.lib-vendor h4 {
+  margin: 30px 0 14px;
+}
+
+.lib-product {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.lib-step-mark {
+  display: inline-block;
+  margin: 6px 0 0 4px;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.lib-coverage > strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.lib-details {
+  margin: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.lib-details > summary {
+  padding: 16px 8px;
+  color: var(--amber);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lib-details > summary:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.lib-details > .lib-fields {
+  padding: 8px 8px 20px;
+}
+
+.lib-record-table {
+  min-width: 720px;
+}
+
+.lib-record-table .lib-cap-links {
+  min-width: 170px;
+}
+
+.lib-record-table p {
+  margin-bottom: 8px;
+}
+
+.lib-diagram-section,
+.lib-roadmap-chart {
+  margin: 12px 0 36px;
+}
+
+.lib-diagram-box {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--edge) var(--night);
+}
+
+.lib-diagram {
+  display: block;
+  width: 100%;
+  min-width: 1240px;
+  height: auto;
+  font-family: inherit;
+  font-size: 17px;
+}
+
+.lib-diagram text {
+  fill: var(--cream);
+}
+
+.lib-diagram-heading {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.lib-diagram-panel {
+  fill: var(--night2);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.lib-diagram-control {
+  fill: var(--night);
+  stroke: var(--edge);
+  stroke-width: 1.5;
+}
+
+.lib-diagram-cap {
+  cursor: pointer;
+}
+
+.lib-diagram-cap:hover .lib-diagram-control,
+.lib-diagram-cap:focus .lib-diagram-control {
+  fill: #222b64;
+  stroke: var(--amber);
+  stroke-width: 3;
+}
+
+.lib-diagram-cap text {
+  fill: var(--amber);
+}
+
+.lib-roadmap-table {
+  min-width: 1000px;
+  table-layout: fixed;
+}
+
+.lib-roadmap-table th:first-child {
+  width: 28%;
+}
+
+.lib-roadmap-table .lib-meta {
+  margin: 6px 0 0;
+}
+
+.lib-wave-start,
+.lib-wave-run {
+  display: block;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.lib-wave-start {
+  background: var(--amber);
+  color: var(--night);
+  font-weight: 700;
+}
+
+.lib-wave-run {
+  border-top: 4px solid var(--teal);
+  color: var(--teal);
+}
+
+.lib-vendor .lib-table-box {
+  border-radius: 0;
+  border-right: 0;
+  border-left: 0;
+}
+
+.lib-module-table {
+  table-layout: fixed;
+}
+
+.lib-module-table th,
+.lib-module-table td {
+  padding: 12px 9px;
+}
+
+.lib-vendor .lib-steps > li {
+  padding-left: 38px;
+}
+
+.lib-vendor .lib-steps > li::before {
+  font-size: 16px;
+}
+
+.lib-docs {
+  margin-top: 16px !important;
+}
+
+.lib-docs a,
+.lib-source-list a {
+  overflow-wrap: anywhere;
+}
+
+.lib-source-list {
+  padding: 0 !important;
+  list-style: none;
+}
+
+.lib-source-list li {
+  margin: 0;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.lib-source-list a {
+  display: inline-block;
+  min-height: 30px;
+}
+
+.lib-prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 54px;
+  padding-top: 25px;
+  border-top: 1px solid var(--edge);
+}
+
+.lib-prev-next a {
+  flex: 1 1 260px;
+  padding: 16px;
+}
+
+.lib-prev-next span {
+  display: block;
+  font-size: 15px;
+  color: var(--mist);
+}
+
+.lib-search-result h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.lib-match {
+  max-width: 84ch;
+  margin: 14px 0;
+}
+
+.lib-match-label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--mist);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.lib mark {
+  padding: 0 2px;
+  border-radius: 2px;
+  background: #ffd08a;
+  color: #23153a;
+}
+
+.lib-empty {
+  max-width: 76ch;
+  padding: 24px 0;
+  color: var(--mist);
+}
+
+.lib-footer {
+  margin-top: 64px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--mist);
+  font-size: 15px;
+}
+
+.lib-footer p {
+  margin-bottom: 7px;
+}
+
+.lib-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.lib [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1000px) {
+  .lib-brand {
+    flex-basis: 180px;
+  }
+
+  .lib-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lib-filters > button {
+    justify-self: start;
+  }
+
+  .lib-vendor-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .lib-vendor {
+    max-width: 82ch;
+  }
+}
+
+@media (max-width: 600px) {
+  .lib-header-inner {
+    padding: 12px 20px 0;
+  }
+
+  .lib-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lib-brand {
+    flex: 1 1 180px;
+    font-size: 16px;
+  }
+
+  .lib-brand span {
+    font-size: 15px;
+  }
+
+  .lib-close {
+    order: 1;
+  }
+
+  .lib-search-form {
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  .lib-tabs {
+    padding-top: 10px;
+    padding-bottom: 9px;
+  }
+
+  .lib-tabs a {
+    padding-right: 11px;
+    padding-left: 11px;
+    font-size: 15px;
+  }
+
+  .lib-main {
+    padding: 26px 20px 45px;
+  }
+
+  .lib-lead {
+    font-size: 18px;
+  }
+
+  .lib-toc {
+    margin-bottom: 24px;
+  }
+
+  .lib-section {
+    margin-top: 40px;
+  }
+
+  .lib-cap-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lib-cap-row h3 {
+    margin-bottom: 4px;
+  }
+
+  .lib-field,
+  .lib-field dd .lib-field {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .lib-filters {
+    gap: 14px 10px;
+  }
+
+  .lib-filters > button {
+    grid-column: 1 / -1;
+  }
+
+  .lib-note {
+    padding: 14px 16px;
+  }
+
+  .lib-steps > li {
+    padding-left: 43px;
+  }
+
+  .lib th,
+  .lib td {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib,
+  .lib * {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body.lib-open {
+    position: static !important;
+    width: auto !important;
+    overflow: visible !important;
+    background: white !important;
+  }
+
+  body.lib-open * {
+    visibility: hidden !important;
+  }
+
+  body.lib-open .lib,
+  body.lib-open .lib * {
+    visibility: visible !important;
+  }
+
+  body.lib-open dialog.lib[open] {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: white !important;
+    color: #10233a !important;
+    font-size: 16px;
+  }
+
+  .lib::backdrop {
+    display: none;
+  }
+
+  .lib .lib-header,
+  .lib .lib-toc,
+  .lib .lib-actions,
+  .lib .lib-filters,
+  .lib .lib-prev-next,
+  .lib .lib-sr,
+  .lib button {
+    display: none !important;
+  }
+
+  .lib .lib-scroll,
+  .lib .lib-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .lib :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, span, th, td, a) {
+    color: #10233a !important;
+  }
+
+  .lib :is(h1, h2, h3, h4, h5, h6) {
+    break-after: avoid;
+  }
+
+  .lib .lib-section {
+    margin-top: 28px;
+    padding-top: 20px;
+  }
+
+  .lib .lib-table-box {
+    overflow: visible !important;
+    border-color: #a9b2bd;
+  }
+
+  .lib table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed;
+    font-size: 15px;
+  }
+
+  .lib th,
+  .lib td {
+    padding: 8px;
+    border-color: #a9b2bd;
+  }
+
+  .lib thead {
+    display: table-header-group;
+  }
+
+  .lib tr {
+    break-inside: avoid;
+  }
+
+  .lib .lib-vendor-grid {
+    display: block;
+  }
+
+  .lib .lib-vendor {
+    max-width: none;
+    margin-top: 30px;
+  }
+
+  .lib .lib-cap-links a,
+  .lib .lib-action-link,
+  .lib .lib-note,
+  .lib caption,
+  .lib thead th {
+    background: #f1f3f5 !important;
+    box-shadow: none !important;
+    border-color: #a9b2bd;
+  }
+
+  .lib .lib-cap-links a {
+    min-height: 0;
+    padding: 4px 8px;
+  }
+
+  .lib a {
+    text-decoration: underline;
+  }
+
+  .lib a[target="_blank"]::after {
+    content: " (" attr(href) ")";
+    font-size: 15px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  .lib .lib-source-list a[target="_blank"]::after {
+    content: none;
+  }
+
+  .lib mark {
+    background: #ffe0ad !important;
+    color: #10233a !important;
+  }
+
+  .lib .lib-diagram-box {
+    overflow: visible !important;
+    break-inside: avoid;
+  }
+
+  .lib .lib-diagram {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .lib .lib-diagram text {
+    fill: #10233a !important;
+  }
+
+  .lib .lib-diagram-panel,
+  .lib .lib-diagram-control {
+    fill: #f1f3f5;
+    stroke: #64748b;
+  }
+
+  .lib .lib-wave-start {
+    background: #ffe0ad !important;
+  }
+
+  .lib .lib-wave-run {
+    border-color: #087f74;
+  }
+}
+
+
+.lib .lpic{float:left;width:58px;height:58px;margin:0 14px 6px 0;background:center/contain no-repeat}
+.lib h1 .lpic{width:92px;height:92px;margin:-14px 18px 0 0}
+/* warm header and the same buttons as the voyage */
+dialog.lib{background:linear-gradient(#1c2268,#120f3f 420px,#0b1033 900px) fixed}
+.lib .lib-cap-row{border-radius:16px}
