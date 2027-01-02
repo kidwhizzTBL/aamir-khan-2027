@@ -31,7 +31,7 @@
   go.onclick = function () { ride(at + 1); if (at === 6) plug.focus({ preventScroll: true }); }; $('diveU').onclick = function () { ride(-1); go.focus({ preventScroll: true }); }; plug.onclick = pull; paint(); root.classList.add('on');
   link.addEventListener('click', function (e) { if (calm || !api.enter || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); var u = link.href; api.enter(); root.classList.add('enter'); setTimeout(function () { location.href = u; }, 850); });
   addEventListener('pageshow', function (e) { if (e.persisted) { root.classList.remove('enter'); if (api.back) api.back(); } });
-  window.__dive = api; api.go = ride; api.plug = pull;
+  window.__dive = api; api.light = light; api.go = ride; api.plug = pull;
 
   /* ---------------- the 3D ---------------- */
   var on3 = false, vis = false; function flat() { root.classList.add('flat'); }
