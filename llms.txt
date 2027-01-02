@@ -32,6 +32,7 @@ Contact: aamir@aamir.uk.com, WhatsApp +44 7956 831 696, https://www.linkedin.com
 - [Guide to data governance](https://kidwhizztbl.github.io/aamir-khan-2027/governance/)
 - [Index of this website](https://kidwhizztbl.github.io/aamir-khan-2027/find/): all services, guides, maps and pages, with a search and an A to Z
 - [36 recommendations](https://kidwhizztbl.github.io/aamir-khan-2027/voices/): short quotes from managers, clients, suppliers and colleagues on LinkedIn
+- [AI in enterprise architecture](https://kidwhizztbl.github.io/aamir-khan-2027/ai-in-architecture/): AI holds the pencil and a person signs the drawing. 11 books, 99 tasks, six jobs, three stop rules and a game
 - [Architecture that earns its keep](https://kidwhizztbl.github.io/aamir-khan-2027/architecture/): an interactive guide to the TOGAF stack: the wheel, 33 parts in 8 layers, workflows, what-if tests, the review board, reuse, the roadmap and the value
 - [The architecture map](https://kidwhizztbl.github.io/aamir-khan-2027/architecture/map/): the same 33 parts on one full-screen 3D map
 - [Guide to cyber security](https://kidwhizztbl.github.io/aamir-khan-2027/security/): 24 technologies, security flows, attacks, one server and four waves
