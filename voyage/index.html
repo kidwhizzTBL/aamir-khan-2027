@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="style.css?v=29"><link rel="stylesheet" href="contact.css?v=1"><link rel="stylesheet" href="decide.css?v=1"><link rel="stylesheet" href="hints.css?v=1">
+<link rel="stylesheet" href="style.css?v=29"><link rel="stylesheet" href="contact.css?v=1"><link rel="stylesheet" href="decide.css?v=1"><link rel="stylesheet" href="dive.css?v=1"><link rel="stylesheet" href="hints.css?v=1">
 </head>
 <body>
 <a class="skip" href="#brief">Skip the 3D views</a>
@@ -83,13 +83,16 @@
   <div class="pftext"><h2>Five AI platforms. <span>One living map.</span></h2><p class="intro">More than 150 services from Microsoft, AWS, Google, SAP and Databricks, on layers that you can open, widen and enter. See what each one does, how it does it, and how it connects to the others.</p><p class="act"><a class="btn" href="../platforms/#map=all">Open the platforms map</a><a class="txt" href="../platforms/">See what I change</a></p>
   <p class="pfgo"><a href="../platforms/#map=ms" style="--k:#6cc4ff">Microsoft</a><a href="../platforms/#map=aws" style="--k:#ffa57c">AWS</a><a href="../platforms/#map=gg" style="--k:#5cdcc9">Google</a><a href="../platforms/#map=sap" style="--k:#ffb454">SAP</a><a href="../platforms/#map=dbx" style="--k:#ff94b6">Databricks</a></p></div></section>
 
-<section class="night" id="explorer"><div class="wrap exp">
-  <a class="expic" href="explorer/" aria-label="Open the 3D architecture explorer"><img src="explorer/poster.jpg?v=2" width="1300" height="731" alt="A data centre in 3D. Seven glass floors rise above the servers, from equipment to business areas." loading="lazy"></a>
-  <div class="exh"><div><h2>Go down to the server</h2><p class="intro">Start with a globe. Finish with one database, the people who need it, and the controls that protect it.</p>
-  <p class="act"><a class="btn" href="explorer/">Open the 3D explorer</a><a class="txt" href="explorer/#tour">Take the two-minute tour</a></p></div>
-  <ul class="lines exl"><li><a href="explorer/#app=erp"><b>What stops if the ERP stops?</b><span>See who feels it, and how long the recovery takes.</span></a></li><li><a href="explorer/#journey=buy"><b>Follow one payment</b><span>From a phone to the ledger, with each check on the way.</span></a></li><li><a href="explorer/#data=cust"><b>Follow the customer record</b><span>Its owner, its class and each system that uses it.</span></a></li><li><a href="explorer/#catalogue=flows"><b>Read all 46 interfaces</b><span>Search, sort and download them.</span></a></li></ul></div>
-  <p class="fic"><b>OmniCorp is an invented company.</b> I made it to show what I can do, and the kind of work that I have done. This website uses no private or sensitive data. You can also <a href="explorer/files/OmniCorp-3D-Architecture-Explorer-Proforma-AMKv1.0.md" download>download the completed proforma</a> or <a href="explorer/files/OmniCorp-3D-Architecture-Explorer-AMKv1.0.html" download>the explorer as one file</a>.</p>
-</div></section>
+<section class="night" id="explorer"><div class="dive" id="dive">
+  <div class="diveS"><a class="expic" href="explorer/" tabindex="-1" aria-hidden="true"><img src="explorer/poster.jpg?v=2" width="1300" height="731" alt="" loading="lazy"></a><canvas id="diveC" role="img" aria-label="Seven round floors in 3D, one below the other: a globe, the business, applications, connections, data, a data centre and one open server. A glass lift goes down next to them."></canvas><div id="diveT"></div></div>
+  <div class="diveB"><h2>Go down to the server</h2>
+    <div class="diveC" aria-live="polite"><h3 id="diveH"></h3><p id="diveW"></p></div>
+    <div id="diveL" role="group" aria-label="Floors"></div>
+    <div class="diveA"><button type="button" class="btn" id="diveG"><span>Take the lift down</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v14M4 10.500l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn" id="diveP" hidden>Pull the plug</button><a class="txt" id="diveA" href="explorer/">Open the 3D explorer</a><button type="button" id="diveU" hidden>See all floors</button></div></div>
+  <div class="diveF" aria-hidden="true"></div></div>
+  <div class="wrap exp"><div class="exh"><ul class="lines exl"><li><a href="explorer/#app=erp"><b>What stops if the ERP stops?</b><span>See who feels it, and how long the recovery takes.</span></a></li><li><a href="explorer/#journey=buy"><b>Follow one payment</b><span>From a phone to the ledger, with each check on the way.</span></a></li><li><a href="explorer/#data=cust"><b>Follow the customer record</b><span>Its owner, its class and each system that uses it.</span></a></li><li><a href="explorer/#catalogue=flows"><b>Read all 46 interfaces</b><span>Search, sort and download them.</span></a></li></ul></div>
+  <p class="fic"><b>OmniCorp is an invented company.</b> I made it to show what I can do, and the kind of work that I have done. This website uses no private or sensitive data. You can also <a href="explorer/files/OmniCorp-3D-Architecture-Explorer-Proforma-AMKv1.0.md" download>download the completed proforma</a> or <a href="explorer/files/OmniCorp-3D-Architecture-Explorer-AMKv1.0.html" download>the explorer as one file</a>.</p></div>
+</section>
 
 <section class="night" id="companies">
   <div class="wrap fhead"><h2>Where I added value</h2><p class="intro">Drag the ships, or select a company. Tap the sail to turn the ship, and tap a chest to open its story. Then follow one skill from ship to ship.</p></div>
@@ -254,6 +257,6 @@
 <script src="rooms.js?v=2" defer></script>
 <script src="press.js?v=1" defer></script>
 <script src="brain.js?v=12" defer></script>
-<script src="decide.js?v=1" defer></script><script src="story.js?v=10" defer></script><script src="factory/view.js?v=1" defer></script><script src="people3d.js?v=2" defer></script><script src="../governance/sea.js?v=2" defer></script><script src="../security/parts.js?v=1" defer></script><script src="../security/icons.js?v=1" defer></script><script src="../architecture/icons.js?v=1" defer></script><script src="../architecture/data.js?v=1" defer></script><script src="../architecture/map/data.js?v=1" defer></script><script src="earn.js?v=1" defer></script><script src="hints.js?v=4" defer></script>
+<script src="decide.js?v=1" defer></script><script src="story.js?v=10" defer></script><script src="factory/view.js?v=1" defer></script><script src="people3d.js?v=2" defer></script><script src="../governance/sea.js?v=2" defer></script><script src="../security/parts.js?v=1" defer></script><script src="../security/icons.js?v=1" defer></script><script src="../architecture/icons.js?v=1" defer></script><script src="../architecture/data.js?v=1" defer></script><script src="../architecture/map/data.js?v=1" defer></script><script src="earn.js?v=1" defer></script><script src="dive.js?v=1" defer></script><script src="hints.js?v=4" defer></script>
 </body>
 </html>
